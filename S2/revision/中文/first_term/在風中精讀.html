@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>在風中精讀｜中二中文科考試溫習</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#e8eff2; --bg2:#dbe7ec; --card:#f7fafb; --card2:#eef4f6;
+  --ink:#122b36; --muted:#4b6672; --line:#b9ccd3;
+  --teal:#0b6e7d; --teal-d:#074b57; --sea:#0a3d52;
+  --amber:#e8a013; --red:#c93b2e; --green:#1d7a4f;
+  --direct:#0b6e7d; --indirect:#b45a12;
+  --shadow:0 10px 30px rgba(10,61,82,.13);
+  --radius:18px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0a1a21; --bg2:#0e242e; --card:#122a34; --card2:#17333f;
+    --ink:#e6f0f3; --muted:#a7bfc8; --line:#2b4a56;
+    --teal:#3fb6c6; --teal-d:#7fd3de; --sea:#08141a;
+    --amber:#f2b53a; --red:#f0766a; --green:#5cc98d;
+    --direct:#3fb6c6; --indirect:#f0a35e;
+    --shadow:0 10px 30px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto} *{animation:none!important;transition:none!important}}
+body{margin:0;background:linear-gradient(180deg,var(--bg2),var(--bg) 340px);color:var(--ink);
+  font-family:"Noto Sans TC",system-ui,sans-serif;line-height:1.65;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+h1,h2,h3,.serif{font-family:"Noto Serif TC",serif;line-height:1.3}
+button{font:inherit;cursor:pointer;min-height:40px}
+a{color:var(--teal-d)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px 72px}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:linear-gradient(140deg,var(--sea),#0b5a6b 70%,#0e7c86);
+  color:#eef7f9;border-radius:0 0 28px 28px;padding:34px 22px 30px;margin:0 -18px}
+@media(min-width:760px){.hero{padding:48px 44px 40px}}
+.hero .wind{position:absolute;inset:0;opacity:.5;pointer-events:none}
+.hero>*{position:relative}
+.eyebrow{display:inline-flex;gap:8px;flex-wrap:wrap;font-size:.85rem;font-weight:700}
+.eyebrow span{border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:3px 12px}
+.eyebrow .signal{background:var(--red);border-color:var(--red);color:#fff}
+.hero h1{font-size:clamp(2.6rem,9vw,4.6rem);margin:.35em 0 .1em;font-weight:900;letter-spacing:.04em}
+.hero .author{font-size:1.05rem;opacity:.92;margin:0}
+.hero .lede{max-width:42em;margin:16px 0 0;font-size:1.02rem}
+.hero-grid{display:grid;gap:12px;margin-top:24px}
+@media(min-width:760px){.hero-grid{grid-template-columns:repeat(3,1fr)}}
+.hero-grid div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:14px 16px}
+.hero-grid b{display:block;font-size:.85rem;letter-spacing:.08em;color:#ffd98a;margin-bottom:4px}
+.hero-grid p{margin:0;font-size:.95rem}
+
+/* nav */
+nav.toc{position:sticky;top:0;z-index:20;display:flex;gap:8px;flex-wrap:wrap;
+  padding:12px 0;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px)}
+nav.toc a{text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);
+  border-radius:999px;padding:8px 14px;font-size:.92rem;font-weight:700;min-height:40px;display:inline-flex;align-items:center}
+nav.toc a:hover{border-color:var(--teal);color:var(--teal-d)}
+
+section{margin-top:44px;scroll-margin-top:76px}
+.sec-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.sec-head .no{font-family:"Noto Serif TC",serif;font-weight:900;color:var(--teal);font-size:1.1rem}
+.sec-head h2{font-size:clamp(1.5rem,4.5vw,2rem);margin:0}
+.sec-sub{color:var(--muted);margin:0 0 18px;max-width:46em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+.grid2{display:grid;gap:16px}@media(min-width:820px){.grid2{grid-template-columns:1fr 1fr}}
+.grid3{display:grid;gap:16px}@media(min-width:820px){.grid3{grid-template-columns:repeat(3,1fr)}}
+.tag{display:inline-block;font-size:.8rem;font-weight:900;border-radius:999px;padding:2px 10px;vertical-align:middle}
+.tag.d{background:color-mix(in srgb,var(--direct) 16%,transparent);color:var(--direct);border:1px solid var(--direct)}
+.tag.i{background:color-mix(in srgb,var(--indirect) 16%,transparent);color:var(--indirect);border:1px solid var(--indirect)}
+.tag.r{background:color-mix(in srgb,var(--red) 14%,transparent);color:var(--red);border:1px solid var(--red)}
+.quote{font-family:"Noto Serif TC",serif;font-size:1.08rem;background:var(--card2);border-radius:12px;padding:12px 16px;margin:10px 0}
+.key{background:color-mix(in srgb,var(--amber) 16%,var(--card));border:1px solid var(--amber);border-radius:14px;padding:14px 18px}
+.key b:first-child{color:var(--indirect)}
+ul.tight{margin:8px 0;padding-left:1.25em} ul.tight li{margin:4px 0}
+.small{font-size:.9rem;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:.96rem}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--teal-d);white-space:nowrap}
+.tbl-wrap{overflow:hidden;border:1px solid var(--line);border-radius:var(--radius);background:var(--card);box-shadow:var(--shadow)}
+@media(max-width:640px){
+  table,thead,tbody,tr,td,th{display:block}
+  thead{display:none}
+  tr{padding:8px 4px;border-bottom:1px solid var(--line)}
+  td,th{border:none;padding:4px 12px}
+  td:first-child{font-weight:900;color:var(--teal-d)}
+}
+
+/* route stepper */
+.route{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 16px}
+.route button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);
+  border-radius:999px;padding:8px 16px;font-weight:700}
+.route button[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+.route .arrow{color:var(--muted);font-weight:900}
+.stop-panel{min-height:190px}
+.stop-panel h3{margin:0 0 4px;font-size:1.35rem}
+.stop-nav{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.btn{border:none;border-radius:12px;padding:10px 20px;font-weight:900;background:var(--teal);color:#fff}
+.btn.ghost{background:transparent;color:var(--teal-d);border:1.5px solid var(--teal)}
+.btn:disabled{opacity:.4;cursor:default}
+.progress{height:8px;background:var(--card2);border-radius:99px;overflow:hidden;margin-top:14px}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--amber));width:0;transition:width .35s}
+
+/* flashcards */
+.flash{perspective:900px;min-height:190px}
+.flash button{width:100%;height:100%;min-height:190px;border:1px solid var(--line);border-radius:var(--radius);
+  background:var(--card);color:var(--ink);padding:20px;text-align:center;box-shadow:var(--shadow);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.flash .word{font-family:"Noto Serif TC",serif;font-size:1.9rem;font-weight:900}
+.flash .hint{font-size:.85rem;color:var(--muted)}
+.flash .def{display:none;font-size:1rem}
+.flash.flipped .def{display:block}
+.flash.flipped .hint{display:none}
+.flash.flipped button{background:color-mix(in srgb,var(--teal) 12%,var(--card));border-color:var(--teal)}
+
+/* quiz */
+.q{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin-bottom:14px;box-shadow:var(--shadow)}
+.q h3{margin:0 0 10px;font-size:1.05rem;font-family:"Noto Sans TC",sans-serif;font-weight:700}
+.q .opts{display:grid;gap:8px}
+@media(min-width:700px){.q .opts{grid-template-columns:1fr 1fr}}
+.q .opts button{text-align:left;border:1.5px solid var(--line);background:var(--card2);color:var(--ink);
+  border-radius:12px;padding:10px 14px}
+.q .opts button:hover{border-color:var(--teal)}
+.q .opts button.right{border-color:var(--green);background:color-mix(in srgb,var(--green) 15%,var(--card));font-weight:700}
+.q .opts button.wrong{border-color:var(--red);background:color-mix(in srgb,var(--red) 13%,var(--card))}
+.q .why{display:none;margin-top:12px;border-radius:12px;padding:12px 16px;background:var(--card2);font-size:.95rem}
+.q.done .why{display:block}
+.scorebar{position:sticky;bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:15;
+  background:var(--sea);color:#fff;border-radius:16px;padding:14px 18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;box-shadow:var(--shadow)}
+.scorebar b{font-size:1.25rem}
+.scorebar .btn{background:var(--amber);color:#3a2703;margin-left:auto}
+
+/* reveal */
+details{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:6px 20px;margin-bottom:12px;box-shadow:var(--shadow)}
+summary{cursor:pointer;font-weight:700;padding:12px 0;min-height:40px}
+details .ans{padding:0 0 16px}
+.marks{color:var(--red);font-weight:900}
+.check li{margin:8px 0}
+footer{margin-top:56px;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line);padding-top:18px}
+@media print{
+  nav.toc,.scorebar,.stop-nav,.btn{display:none!important}
+  body{background:#fff} .card,.q,details{box-shadow:none}
+  .q .why{display:block} .flash .def{display:block}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <svg class="wind" viewBox="0 0 1000 360" preserveAspectRatio="none" aria-hidden="true">
+    <g fill="none" stroke="#bfe6ec" stroke-width="3" stroke-linecap="round">
+      <path d="M-20 70 C 220 30, 420 110, 700 60 S 980 90, 1040 60"/>
+      <path d="M-20 150 C 260 110, 480 190, 760 140 S 980 170, 1040 140" opacity=".7"/>
+      <path d="M-20 240 C 240 200, 520 280, 800 230 S 990 255, 1040 230" opacity=".5"/>
+      <path d="M120 320 C 360 285, 620 345, 900 305" opacity=".35"/>
+    </g>
+    <g fill="#ffd98a"><circle cx="830" cy="70" r="5"/><circle cx="880" cy="120" r="4"/><circle cx="760" cy="300" r="4"/></g>
+  </svg>
+  <div class="eyebrow"><span>中二中文科</span><span>單元三「今昔香港」</span><span class="signal">十號風球</span></div>
+  <h1>在風中</h1>
+  <p class="author">也斯（梁秉鈞，1949–2013）・景物描寫（二）精讀</p>
+  <p class="lede">十號風球下，作者與朋友走出家門，沿街走到碼頭看海。考試唔係要你背晒全文，而係識分<strong>直接／間接描寫</strong>、<strong>步移法／定點描寫法</strong>，並識用原文證據答題。呢頁幫你一次過溫晒。</p>
+  <div class="hero-grid">
+    <div><b>一分鐘主旨</b><p>記述颱風襲港時外出的經過，描寫街上凌亂、招牌危險、樹木折斷、海上巨浪、路人舉步維艱，表現颱風的強大威力。</p></div>
+    <div><b>必考手法</b><p>直接描寫 vs 間接描寫；步移法（全篇行程）＋定點描寫法（碼頭近觀／遠觀）。</p></div>
+    <div><b>答題關鍵</b><p>每個判斷都要跟一個原文例子：手法＋例子＋效果，缺一不可。</p></div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="目錄">
+  <a href="#route">① 步移路線</a><a href="#paragraphs">② 段意主旨</a><a href="#methods">③ 四大手法</a>
+  <a href="#rhetoric">④ 修辭感官</a><a href="#words">⑤ 詞彙閃卡</a><a href="#feelings">⑥ 感情線</a>
+  <a href="#quiz">⑦ 模擬試題</a><a href="#longq">⑧ 長答自測</a><a href="#checklist">⑨ 考前清單</a>
+</nav>
+
+<!-- 1 route -->
+<section id="route">
+  <div class="sec-head"><span class="no">①</span><h2>跟作者行一次：步移法路線</h2></div>
+  <p class="sec-sub">撳每一站，睇嗰度見到咩、用邊種描寫。記熟次序——「依次到過甚麼地方」係常見試題，標準答案由<strong>簷下</strong>開始。</p>
+  <div class="route" id="routeBtns" role="group" aria-label="路線各站"></div>
+  <div class="card stop-panel" id="stopPanel" aria-live="polite"></div>
+  <div class="progress" aria-hidden="true"><i id="routeBar"></i></div>
+  <div class="stop-nav">
+    <button class="btn ghost" id="prevStop">← 上一站</button>
+    <button class="btn" id="nextStop">下一站 →</button>
+  </div>
+  <div class="key" style="margin-top:16px"><b>考試句式（步移法，4分）：</b>作者在颱風時外出，依次經過簷下、大廈內、橫街、海邊空地、馬路上、公園、碼頭和碼頭附近，將沿途景物依次描寫出來（2分）；例如……（舉兩站例子，各1分）。好處：讀者如跟隨作者腳步，身歷其境，印象深刻、有條理。</div>
+</section>
+
+<!-- 2 paragraphs -->
+<section id="paragraphs">
+  <div class="sec-head"><span class="no">②</span><h2>段意與主旨</h2></div>
+  <p class="sec-sub">全文14段，歸納成8個意義段。段意題通常7分：每段一句，講「寫咩＋點寫」。</p>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>段落</th><th>段意</th><th>記法</th></tr></thead>
+    <tbody>
+      <tr><td>第1段</td><td>作者走到樓下，感受到風勢強勁。</td><td><span class="tag d">直接</span></td></tr>
+      <tr><td>第2段</td><td>朋友複述瓦煲飛舞、雨傘折斷，間接描寫風的威力。</td><td><span class="tag i">間接</span></td></tr>
+      <tr><td>第3–4段</td><td>街上風勢猛烈，路人狼狽，側面反映風力強勁。</td><td><span class="tag i">間接為主</span></td></tr>
+      <tr><td>第5–8段</td><td>由鐵門轉入橫街，寫橫街、海濱、路上所見的混亂情境。</td><td>步移推進</td></tr>
+      <tr><td>第9段</td><td>公園樹葉被吹落街道，樹枝連葉被吹下。</td><td><span class="tag i">間接</span></td></tr>
+      <tr><td>第10–11段</td><td>碼頭看海：大輪船與風浪搏鬥，漁民工具綁在鐵欄上。</td><td>定點描寫</td></tr>
+      <tr><td>第12–13段</td><td>碼頭附近折斷的樹與凌亂不堪的大街。</td><td>感情轉折</td></tr>
+      <tr><td>第14段</td><td>風勢減弱，市面活動逐漸恢復。</td><td>收結</td></tr>
+    </tbody>
+  </table></div>
+  <div class="card" style="margin-top:16px">
+    <h3 style="margin-top:0">主旨（4分，逐分拆俾你睇）</h3>
+    <p>本文記述作者在一次颱風襲港期間外出的經過<span class="marks">（1分）</span>，描寫街上一片凌亂、垃圾滿地、店鋪招牌岌岌可危、樹木折斷、海上翻起巨浪<span class="marks">（1分）</span>，以及路人冒着風雨前進、舉步維艱等景象<span class="marks">（1分）</span>，藉此表現颱風的強大威力<span class="marks">（1分）</span>。</p>
+    <p class="small">口訣：<strong>經過 → 景象（物）→ 景象（人）→ 威力</strong>。漏咗最後一句「表現威力」，就冇咗主旨的落點。</p>
+  </div>
+</section>
+
+<!-- 3 methods -->
+<section id="methods">
+  <div class="sec-head"><span class="no">③</span><h2>四大手法：考試核心</h2></div>
+  <p class="sec-sub">判斷口訣：<strong>寫風本身＝直接；寫風造成的影響＝間接。跟住腳步行＝步移；企定一點望＝定點。</strong></p>
+  <div class="grid2">
+    <div class="card">
+      <h3 style="margin-top:0"><span class="tag d">直接描寫</span> 正面寫風</h3>
+      <p>直接描繪描寫對象本身的狀態。</p>
+      <div class="quote">「風喧嘩，風振動，風拍打你的臉」（第1段）</div>
+      <div class="quote">「風是兇猛的」（第3段）／「風呼呼地刮過」（第6段）</div>
+      <ul class="tight"><li>用感官正面感受：聽到喧嘩、感到拍打。</li><li>答題要點：指出風的動作／聲音／力量本身。</li></ul>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0"><span class="tag i">間接描寫</span> 側面烘托</h3>
+      <p>不直接寫風，透過事物、環境、人的反應反映風勢——即「側面描寫」。</p>
+      <ul class="tight">
+        <li><strong>事物：</strong>瓦煲被吹起飛舞、傘一撐即折（第2段）；招牌晃動／半吊空中、白色膠片散地（第8段）；樹枝被撕下（第9段）。</li>
+        <li><strong>環境：</strong>滿地垃圾、碎磚玻璃掉下（第6段）；垃圾桶橫臥（第13段）。</li>
+        <li><strong>人：</strong>腳步踉蹌、躲入鐵閘、探頭又縮回、扮被吹回（第4段）；朋友跳舞被迫退回（第7段）。</li>
+      </ul>
+      <p class="small">好處：以影響力與破壞力表現風勢，比單說「風好大」更具體、更突出對象特點。</p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">步移法 <span class="small">（答案須是三個字）</span></h3>
+      <p>作者邊行邊寫，按沿途經過地點依次描寫景物。全篇骨架就係一條路線（見①）。</p>
+      <ul class="tight"><li>好處：讀者如跟隨作者腳步，身歷其境。</li><li>景象有條理、層層推進，印象深刻。</li></ul>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">定點描寫法 <span class="small">（答案須是五個字）</span></h3>
+      <p>在固定地點（<strong>碼頭</strong>，第10–12段）按一定順序觀察：</p>
+      <ul class="tight">
+        <li><strong>近觀：</strong>巴士停開呆在那兒、巨浪濺起鹹水沫、漁民竹簍籮子綁鐵欄、附近折斷的樹。</li>
+        <li><strong>遠觀：</strong>海浪向同一方向洶湧滾動、大輪船逆風浪前行。</li>
+      </ul>
+      <p class="small">陷阱：步移與定點唔係二選一——全篇步移，碼頭一段定點，兩者並用。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4 rhetoric -->
+<section id="rhetoric">
+  <div class="sec-head"><span class="no">④</span><h2>修辭與感官描寫</h2></div>
+  <div class="grid2">
+    <div class="card"><h3 style="margin-top:0">擬人＋排比（第1段）</h3>
+      <div class="quote">「風喧嘩，風振動，風拍打你的臉，叫你措手不及。」</div>
+      <ul class="tight">
+        <li><strong>擬人：</strong>風「拍打」人臉，像人出手攻擊，傳神寫出風一下一下大力吹來的情境，生動易感。</li>
+        <li><strong>排比：</strong>三個「風……」短句連排，加強咄咄逼人的氣勢，讀者彷彿親身感受風力。</li>
+      </ul></div>
+    <div class="card"><h3 style="margin-top:0">比喻（第3段）</h3>
+      <div class="quote">雨「像尖尖的針刺」，刺到臉上、刺進耳朵。</div>
+      <ul class="tight">
+        <li>以<strong>針刺</strong>比喻雨：形象化呈現雨點打在臉上的痛感。</li>
+        <li>雨乘強風而來，力度加強，比喻令觸覺更具體。</li>
+        <li>同句「刺到臉上，刺進耳朵」兼用<strong>排比</strong>。</li>
+      </ul></div>
+    <div class="card"><h3 style="margin-top:0">設問 <span class="small">（答案須是兩個字）</span></h3>
+      <div class="quote">「走嗎？走的。」／「怎麼辦？我們記起……」</div>
+      <p>自問自答：先令讀者疑惑，再揭曉答案，突出颱風下行動的猶疑，令文章有起伏，吸引注意、加深印象。</p></div>
+    <div class="card"><h3 style="margin-top:0">擬人寫樹（第9、12段）</h3>
+      <ul class="tight">
+        <li>樹在風中「掙扎」、折「了腰」——擬人，賦予樹生命與意志。</li>
+        <li>效果見⑥感情線：由讚嘆生命力到惋惜。</li>
+      </ul></div>
+  </div>
+  <div class="tbl-wrap" style="margin-top:16px"><table>
+    <thead><tr><th>感官</th><th>例子</th><th>寫出甚麼</th></tr></thead>
+    <tbody>
+      <tr><td>聽覺</td><td>風喧嘩；風呼呼地刮過</td><td>風聲之大</td></tr>
+      <tr><td>觸覺</td><td>風拍打臉；雨像針刺臉和耳朵</td><td>風雨打在身上的痛感</td></tr>
+      <tr><td>視覺</td><td>招牌晃動、膠片散地、樹葉落街、巨浪翻騰</td><td>破壞的畫面</td></tr>
+      <tr><td>味覺</td><td>濺上來的水沫是鹹的（第10段）</td><td>海浪之高、近在咫尺</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small">多感官好處：由聽、觸、視、味多角度寫風，令讀者如親臨其境，風的威力更立體、具體。</p>
+</section>
+
+<!-- 5 words -->
+<section id="words">
+  <div class="sec-head"><span class="no">⑤</span><h2>詞彙閃卡</h2></div>
+  <p class="sec-sub">撳卡翻面睇解釋。先自己講一次意思，再翻——咁先記得入腦。</p>
+  <div class="grid3" id="flashGrid"></div>
+</section>
+
+<!-- 6 feelings -->
+<section id="feelings">
+  <div class="sec-head"><span class="no">⑥</span><h2>感情線與深層意思</h2></div>
+  <p class="sec-sub">高分位唔止寫「風好大」，仲要睇到作者對人與自然的關懷。</p>
+  <div class="grid3">
+    <div class="card"><h3 style="margin-top:0">🌿 對樹：讚嘆 → 惋惜</h3>
+      <ul class="tight">
+        <li>第9段：樹上葉子仍「搖動，掙扎」——<strong>讚嘆</strong>頑強生命力。</li>
+        <li>第12段：折口露出淺棕色與樹液泡沫，「它也是有生命的」——<strong>惋惜</strong>。樹平日已呼吸汽車廢氣，颱風下再被吹斷，雙重受害。</li>
+      </ul></div>
+    <div class="card"><h3 style="margin-top:0">🎣 對漁民：生計停頓</h3>
+      <p>小漁船不見了，竹簍、籮子綁在鐵欄上——漁民避風不能出海，<strong>生計停頓</strong>。加上「海鮮和蔬菜都要漲價」，寫颱風對民生的影響。</p></div>
+    <div class="card"><h3 style="margin-top:0">🚌 對城市：交通停頓</h3>
+      <p>巴士停開、碼頭通道上鎖、大輪船要開摩打逆風浪——交通受阻，市民出行不便，顯示颱風對日常生活的全面影響。結尾咖啡店重開、人們回街，寫城市復原。</p></div>
+  </div>
+  <div class="key" style="margin-top:16px"><b>評價題點答（例：應否十號風球外出）：</b>先表態（1分）→ 引課文危機作證據：招牌岌岌可危、碎磚玻璃掉下（1分）→ 推論後果：受傷要救援，連累救護人員冒險（1分）→ 總結立場（1分）。立場自由，但必須有證據。</div>
+</section>
+
+<!-- 7 quiz -->
+<section id="quiz">
+  <div class="sec-head"><span class="no">⑦</span><h2>模擬試題（即時批改）</h2></div>
+  <p class="sec-sub">12題，涵蓋手法判斷、路線次序、近觀遠觀、修辭感官。答完即刻知啱錯同原因。</p>
+  <div id="quizBox"></div>
+  <div class="scorebar"><span>得分</span><b id="score">0 / 12</b><span id="scoreMsg">未開始</span>
+    <button class="btn" id="resetQuiz">重新作答</button></div>
+</section>
+
+<!-- 8 long questions -->
+<section id="longq">
+  <div class="sec-head"><span class="no">⑧</span><h2>長答自測（先寫，後睇答案）</h2></div>
+  <p class="sec-sub">喺紙上寫完先展開對答案，逐分對照自己漏咗邊個得分點。</p>
+  <details><summary>1. 作者怎樣運用間接描寫刻畫颱風的強勁？試舉例說明。<span class="marks">（4分）</span></summary>
+    <div class="ans"><p>作者透過行人的反應和事物的破壞側面反映風勢（1分）。行人方面：有人腳步踉蹌、躲入鐵閘暫避、探頭又縮回、扮成被風吹回（1分）；朋友走出路中心跳舞，因風大退回（1分）。事物方面：瓦煲被吹起飛舞、傘一撐即折、招牌半吊空中、樹枝被撕下（1分）。</p></div></details>
+  <details><summary>2. 作者怎樣運用定點描寫法？試舉例說明。<span class="marks">（4分）</span></summary>
+    <div class="ans"><p>作者在碼頭固定位置觀察，按近觀、遠觀順序描寫（2分）。近觀：巴士停開、海浪掀起巨浪濺起鹹水沫、漁民竹器綁在鐵欄（1分）。遠觀：海浪向同一方向洶湧滾動、大輪船逆風浪前行（1分）。</p></div></details>
+  <details><summary>3. 「雨像尖尖的針刺」運用比喻有甚麼好處？<span class="marks">（3分）</span></summary>
+    <div class="ans"><p>形象生動地呈現雨水打到臉上的動態（1分）；雨乘強勁風勢，拍打力度加強，像針刺一樣（1分）；具體呈現雨打在臉上的痛感，令讀者感同身受（1分）。</p></div></details>
+  <details><summary>4. 作者描寫被風吹斷的樹，流露甚麼感情？<span class="marks">（3分）</span></summary>
+    <div class="ans"><p>惋惜之情（1分）。樹木平日已飽受汽車廢氣污染（1分），颱風下又被吹折，折口露出樹液泡沫，奄奄一息，作者強調「它也是有生命的」，流露同情與惋惜（1分）。</p></div></details>
+  <details><summary>5. 碼頭「小漁船都不見了，竹簍籮子綁在鐵欄上」意味甚麼？<span class="marks">（2分）</span></summary>
+    <div class="ans"><p>颱風下海浪洶湧，漁民為安全避風，不能出海捕魚（1分）；景象意味颱風令漁民生計停頓（1分）。</p></div></details>
+</section>
+
+<!-- 9 checklist -->
+<section id="checklist">
+  <div class="sec-head"><span class="no">⑨</span><h2>考前清單與陷阱</h2></div>
+  <div class="grid2">
+    <div class="card"><h3 style="margin-top:0">✅ 入試場前確認識答</h3>
+      <ul class="tight check">
+        <li>主旨4分句（經過→物→人→威力）</li>
+        <li>8個意義段段意</li>
+        <li>路線次序：簷下→大廈內→橫街→海邊空地→馬路上→公園→碼頭→碼頭附近</li>
+        <li>直接／間接各舉2例；步移／定點各舉2例</li>
+        <li>擬人、排比、比喻、設問的例子與效果</li>
+        <li>碼頭近觀（巴士、巨浪、竹器、折樹）vs 遠觀（海浪方向、大輪船）</li>
+        <li>對樹的感情：讚嘆生命力＋惋惜</li>
+      </ul></div>
+    <div class="card"><h3 style="margin-top:0">⚠️ 常見失分陷阱</h3>
+      <ul class="tight check">
+        <li>字數要求：步移法（3字）、定點描寫法（5字）、設問（2字）——寫多寫少都冇分。</li>
+        <li>「瓦煲飛舞、傘折斷」係<strong>間接</strong>描寫，唔好因為寫得生動就當直接。</li>
+        <li>判斷題「一直喺室外」係<strong>錯</strong>：作者入過咖啡店。</li>
+        <li>交通工具只提巴士同大輪船；小漁船係「不見了」，唔計出現。</li>
+        <li>只寫手法名稱、冇例子同效果——最多得一半分。</li>
+        <li>版本字眼以自己課本為準（唔同版次個別詞語或有出入）。</li>
+      </ul></div>
+  </div>
+</section>
+
+<footer>
+  <p>溫習重點整理自中二單元三「今昔香港——景物描寫（二）」講讀《在風中》（也斯）學習重點：直接／間接描寫、定點描寫法、步移法。課文引句僅作學習示例，原文請以課本為準。參考：<a href="https://skyforexcellence.com/s2-notes/s2-note-wind/" target="_blank" rel="noopener">卓星教育中二筆記《在風中》</a>。</p>
+  <p>溫完呢頁，再做一次⑦模擬試題拎滿分，就可以安心入試場。加油！💪</p>
+</footer>
+</div>
+
+<script>
+var stops=[
+ {name:"樓下",para:"第1–2段",tag:"d",tagText:"直接＋間接",scene:"整條街沒有人，只有風。風喧嘩、振動、拍打人臉，叫人措手不及——坐在家中想像不到。朋友說已是十號風球：瓦煲被吹起在空中飛舞，傘一撐起就折斷。",point:"第1段正面寫風（直接）；第2段借瓦煲與傘的遭遇寫風（間接）。一開篇兩種手法對照，必考。"},
+ {name:"簷下",para:"第3段",tag:"d",tagText:"直接＋比喻",scene:"在簷下還不覺怎樣，一走出來便滿懷風雨。風兇猛，雨不算大，卻像尖尖的針刺，刺到臉上、刺進耳朵。",point:"「風是兇猛的」直接描寫；雨比作針刺，觸覺具體。「走嗎？走的。」是設問。"},
+ {name:"大廈內",para:"第4–5段",tag:"i",tagText:"間接（寫人）",scene:"走過關門的店鋪，鐵絲網旁空曠，與風正面相對。有人腳步踉蹌，有人躲入鐵閘暫避；有人探頭又縮回，有人扮成被風吹回去。",point:"全段不直接寫風，靠行人狼狽反應側面烘托——間接描寫的示範段。"},
+ {name:"橫街",para:"第6段",tag:"i",tagText:"間接（寫物）",scene:"經大廈花園鐵門轉入橫街：滿地垃圾，頭上招牌岌岌可危，剛走過便掉下碎磚和玻璃片。",point:"垃圾、危險招牌、掉落碎片突出風的破壞力與威力。判斷題「差點被掉下物件打中」——正確。"},
+ {name:"海邊空地",para:"第6–7段",tag:"d",tagText:"直接＋間接",scene:"過馬路露出海洋，低鐵欄前一大片空地，風呼呼地刮過，只有我們、海洋、風。朋友走出路中心跳舞，像要被吹下海，退了回來。",point:"「風呼呼地刮過」直接；朋友跳舞退回間接寫風力，也寫出人在自然面前的渺小。"},
+ {name:"馬路上",para:"第8段",tag:"i",tagText:"間接（寫物）",scene:"對面店鋪招牌在風中晃動，有些已吹毀，有些半吊空中不住擺動，破碎的白色膠片散了一地。",point:"視覺描寫招牌與膠片，以破壞程度量度風力。"},
+ {name:"公園",para:"第9段",tag:"i",tagText:"間接＋擬人",scene:"鮮嫩青綠的樹葉濕漉漉落到街道，有些連枝帶葉像被硬生生撕下扔在地上；但樹上其餘的仍搖動、掙扎，自有它們的生命。",point:"樹葉樹枝寫破壞；「掙扎」擬人，讚嘆樹木頑強生命力。"},
+ {name:"碼頭",para:"第10–11段",tag:"d",tagText:"定點描寫",scene:"巴士停開呆在那兒，通道上鎖。近看巨浪濺起鹹水沫，漁民竹簍籮子綁在鐵欄；遠看海浪同向洶湧，大輪船開摩打逆風浪前行，小漁船不見了。",point:"企定碼頭，近觀／遠觀有序——定點描寫法。竹器意味漁民生計停頓。"},
+ {name:"碼頭附近",para:"第12–13段",tag:"i",tagText:"間接＋感情",scene:"一株樹折了腰，樹葉垂到地面，折口露出淺棕色與樹液泡沫。轉出大街，一列垃圾桶橫臥在飄飛紙屑與破碎招牌之間。",point:"「折了腰」擬人；作者惋惜平日吸廢氣、今日被吹斷的樹。"},
+ {name:"咖啡店",para:"第14段",tag:"i",tagText:"收結",scene:"推門走進剛開始營業的小咖啡店，喝咖啡、吃新鮮出爐的熱蛋撻。回到街上時風已差不多過去，人們逐漸走到街上來。",point:"由狂風到平靜，寫市面恢復。判斷題「一直喺室外」因此是錯的。"}
+];
+var cur=0, btnBox=document.getElementById('routeBtns'), panel=document.getElementById('stopPanel');
+stops.forEach(function(s,i){
+  if(i>0){var a=document.createElement('span');a.className='arrow';a.textContent='→';btnBox.appendChild(a);}
+  var b=document.createElement('button');b.textContent=s.name;b.setAttribute('aria-pressed',i===0?'true':'false');
+  b.onclick=function(){cur=i;renderStop();};
+  btnBox.appendChild(b);
+});
+function renderStop(){
+  var s=stops[cur];
+  var btns=btnBox.querySelectorAll('button');
+  btns.forEach(function(b,i){b.setAttribute('aria-pressed',i===cur?'true':'false');});
+  panel.innerHTML='<h3>'+(cur+1)+'. '+s.name+' <span class="small">'+s.para+'</span> <span class="tag '+s.tag+'">'+s.tagText+'</span></h3>'
+    +'<p>'+s.scene+'</p><div class="key"><b>考試點：</b>'+s.point+'</div>';
+  document.getElementById('routeBar').style.width=((cur+1)/stops.length*100)+'%';
+  document.getElementById('prevStop').disabled=cur===0;
+  document.getElementById('nextStop').disabled=cur===stops.length-1;
+}
+document.getElementById('prevStop').onclick=function(){if(cur>0){cur--;renderStop();}};
+document.getElementById('nextStop').onclick=function(){if(cur<stops.length-1){cur++;renderStop();}};
+renderStop();
+
+var words=[
+ ["措手不及","來不及應付，形容事情突然發生。例：風迎面打來，叫你措手不及。"],
+ ["喧嘩","聲音大而嘈雜。文中寫風聲大作。"],
+ ["踉蹌","走路不穩、搖搖晃晃。例：腳步踉蹌。"],
+ ["岌岌可危","形容非常危險、快要倒下。例：岌岌可危的招牌。"],
+ ["洶湧","水勢猛烈翻騰。例：海浪洶湧滾動。"],
+ ["舉步維艱","行走困難，每一步都很吃力。寫路人冒風雨前進。"],
+ ["凌亂／狼狽","凌亂：雜亂無秩序（街上一片凌亂）。狼狽：窘迫慌張的樣子（行人狼狽）。"],
+ ["掙扎","用力抵抗、力圖擺脫。文中擬人寫樹在風中掙扎，顯生命力。"],
+ ["生計停頓","維持生活的營生被迫停止。漁民不能出海，生計停頓。"]
+];
+var fg=document.getElementById('flashGrid');
+words.forEach(function(w){
+  var d=document.createElement('div');d.className='flash';
+  d.innerHTML='<button type="button" aria-label="翻卡：'+w[0]+'"><span class="word">'+w[0]+'</span>'
+    +'<span class="hint">撳一下睇解釋</span><span class="def">'+w[1]+'</span></button>';
+  d.querySelector('button').onclick=function(){d.classList.toggle('flipped');};
+  fg.appendChild(d);
+});
+
+var quiz=[
+ {q:"第1段「風喧嘩，風振動，風拍打你的臉」屬於哪種描寫？",opts:["直接描寫","間接描寫","定點描寫法","步移法"],a:0,why:"正面寫風本身的聲音與動作，是直接描寫；同時兼用擬人與排比。"},
+ {q:"第2段寫瓦煲飛舞、雨傘折斷，作用是？",opts:["直接形容風聲","間接描寫風的威力","交代天氣報告","寫朋友的性格"],a:1,why:"透過風對事物的破壞側面反映風勢，屬間接描寫。"},
+ {q:"作者和朋友依次到過的地方，正確次序是？",opts:["橫街→簷下→大廈內→碼頭","簷下→大廈內→橫街→海邊空地→馬路上→公園→碼頭→碼頭附近","大廈內→簷下→公園→橫街→碼頭","簷下→公園→橫街→馬路上→碼頭"],a:1,why:"標準答案由簷下開始，依次經大廈內、橫街、海邊空地、馬路上、公園、碼頭、碼頭附近。"},
+ {q:"全篇按行程依次描寫沿途景物，這種方法叫？",opts:["定點描寫法","步移法","間接描寫","襯托法"],a:1,why:"邊行邊寫、景隨步移，叫步移法（答案須是三個字）。"},
+ {q:"第10–12段作者在哪裏觀察景物？用甚麼方法？",opts:["公園；步移法","碼頭；定點描寫法","橫街；直接描寫","咖啡店；間接描寫"],a:1,why:"在碼頭固定位置按近觀、遠觀描寫，是定點描寫法（五個字）。"},
+ {q:"在碼頭遠觀，作者看見甚麼？",opts:["巴士呆在那兒、竹簍綁鐵欄","海浪同向洶湧、大輪船逆風浪前行","折斷的樹、垃圾桶橫臥","招牌半吊空中、膠片散地"],a:1,why:"遠觀：海浪向同一方向洶湧滾動、大輪船逆風浪；其餘是近觀或別處景象。"},
+ {q:"「雨像尖尖的針刺」運用了甚麼修辭？比喻的本體是？",opts:["擬人；風","比喻；雨","排比；針","設問；耳朵"],a:1,why:"以針刺比喻雨，寫雨乘強風打在臉上的痛感；同句兼用排比。"},
+ {q:"「走嗎？走的。」運用了甚麼修辭技巧？",opts:["反問","設問","排比","頂真"],a:1,why:"自問自答是設問（兩個字），突出颱風下行動的猶疑，吸引讀者注意。"},
+ {q:"「濺上來的水沫是鹹的」運用了哪種感官描寫？",opts:["聽覺","嗅覺","味覺","觸覺"],a:2,why:"「鹹」是味覺，寫海浪之高、水沫濺到人身上。"},
+ {q:"判斷：「作者和朋友一直在室外觀察，直至風力減弱。」",opts:["正確","錯誤","無從判斷"],a:1,why:"錯誤——風力減弱前，他們曾走進咖啡店喝咖啡、吃蛋撻。"},
+ {q:"第9段寫樹葉仍「搖動，掙扎」，作者流露甚麼感情？",opts:["惋惜樹被吹斷","讚嘆樹木頑強的生命力","害怕颱風","埋怨汽車廢氣"],a:1,why:"「自有它們的生命」讚嘆生命力；惋惜是第12段寫折樹時的感情，勿混淆。"},
+ {q:"作者提及巴士停開、大輪船逆風浪，目的是？",opts:["介紹交通工具","顯示颱風影響交通與民生","寫碼頭風景優美","襯托朋友勇敢"],a:1,why:"交通受阻、市民出行不便，顯示颱風對民生影響之大。"}
+];
+var box=document.getElementById('quizBox'), answered=0, score=0;
+function buildQuiz(){
+  box.innerHTML='';answered=0;score=0;updateScore();
+  quiz.forEach(function(item,qi){
+    var d=document.createElement('div');d.className='q';
+    var h='<h3>'+(qi+1)+'. '+item.q+'</h3><div class="opts">';
+    item.opts.forEach(function(o,oi){h+='<button type="button" data-oi="'+oi+'">'+'ABCD'[oi]+'. '+o+'</button>';});
+    h+='</div><div class="why"><strong>解說：</strong>'+item.why+'</div>';
+    d.innerHTML=h;
+    d.querySelectorAll('.opts button').forEach(function(b){
+      b.onclick=function(){
+        if(d.classList.contains('done'))return;
+        d.classList.add('done');answered++;
+        var oi=+b.getAttribute('data-oi');
+        if(oi===item.a){b.classList.add('right');score++;}
+        else{b.classList.add('wrong');d.querySelectorAll('.opts button')[item.a].classList.add('right');}
+        updateScore();
+      };
+    });
+    box.appendChild(d);
+  });
+}
+function updateScore(){
+  document.getElementById('score').textContent=score+' / '+quiz.length;
+  var m=document.getElementById('scoreMsg');
+  if(answered===0)m.textContent='未開始';
+  else if(answered<quiz.length)m.textContent='已答 '+answered+' 題，繼續！';
+  else if(score===quiz.length)m.textContent='滿分！手法判斷已經好穩 🎉';
+  else if(score>=9)m.textContent='好勁，睇返錯題解說就齊晒。';
+  else if(score>=6)m.textContent='唔錯，翻上去溫③四大手法再試。';
+  else m.textContent='唔緊要，由①路線同③手法慢慢溫過。';
+}
+document.getElementById('resetQuiz').onclick=buildQuiz;
+buildQuiz();
+</script>
+</body>
+</html>
