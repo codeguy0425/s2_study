@@ -12,6 +12,7 @@
 | 🔬 科學 (Science) | [Science/](S2/revision/科學/) |
 | 🌍 地理 (Geography) | [Geography/](S2/revision/地理/) |
 | ⚖️ 公民教育 (MORAL) | [MORAL/](S2/revision/公民教育/) |
+| 📖 中文 (Chinese) | [中文/](S2/revision/中文/) |
 
 ## 📝 每科結構
 

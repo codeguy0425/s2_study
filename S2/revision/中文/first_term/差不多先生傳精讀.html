@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>差不多先生傳精讀｜胡適</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef0ee; --paper:#fbfbf9; --ink:#191c1f; --muted:#5c646b;
+  --red:#b5342a; --red-soft:#f7e3e0; --teal:#14665c; --teal-soft:#dcebe7;
+  --gold:#9a6b14; --gold-soft:#f3ead2; --line:#d8dcd8; --card:#ffffff;
+  --ok:#177245; --ok-soft:#dff0e4; --bad:#b5342a; --bad-soft:#f8e2df;
+  --shadow:0 10px 30px rgba(25,28,31,.08);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#121517; --paper:#191d20; --ink:#eceee9; --muted:#a7aea8;
+    --red:#e07a6d; --red-soft:#3a2320; --teal:#6fc3b4; --teal-soft:#1d2f2c;
+    --gold:#d9b45c; --gold-soft:#332b17; --line:#33393d; --card:#1e2327;
+    --ok:#7fd6a4; --ok-soft:#1d3326; --bad:#e88a7d; --bad-soft:#3a2320;
+    --shadow:0 10px 30px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC",system-ui,sans-serif;line-height:1.75;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+button{font:inherit;cursor:pointer;min-height:44px}
+.wrap{max-width:1060px;margin:0 auto;padding:20px 16px 64px}
+h1,h2,h3,.serif{font-family:"Noto Serif TC",serif}
+h2{font-size:clamp(24px,4vw,34px);margin:0 0 6px;line-height:1.3}
+h3{font-size:19px;margin:0 0 8px}
+p{margin:0 0 10px}
+section{margin-top:44px}
+.lede{color:var(--muted);max-width:46em;margin-bottom:18px}
+mark{background:linear-gradient(transparent 58%,var(--gold-soft) 58%);color:inherit;padding:0 2px}
+.q{font-family:"Noto Serif TC",serif;font-weight:700}
+
+/* hero — 民國報頭風 */
+.hero{background:var(--paper);border:2px solid var(--ink);box-shadow:var(--shadow);padding:26px 22px 22px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:6px;border:1px solid var(--line);pointer-events:none}
+.hero .kicker{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;letter-spacing:.18em;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:18px}
+.hero h1{font-size:clamp(38px,8vw,68px);font-weight:900;letter-spacing:.06em;margin:0;line-height:1.15;text-align:center}
+.hero .author{text-align:center;font-family:"Noto Serif TC",serif;font-size:18px;margin:10px 0 4px}
+.hero .motto{text-align:center;color:var(--red);font-family:"Noto Serif TC",serif;font-weight:700;font-size:clamp(17px,3.4vw,22px);margin:14px 0 18px}
+.seal{position:absolute;right:22px;top:64px;width:64px;height:64px;background:var(--red);color:#fff;font-family:"Noto Serif TC",serif;font-weight:900;
+  display:grid;place-items:center;text-align:center;line-height:1.25;font-size:17px;transform:rotate(4deg);border-radius:6px;opacity:.92}
+@media(max-width:560px){.seal{display:none}}
+.thesis{background:var(--red-soft);border:1px solid var(--red);padding:16px 18px;margin-top:6px}
+.thesis b{color:var(--red)}
+.formula{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin-top:18px;font-weight:700}
+.formula span{background:var(--card);border:1px solid var(--line);padding:6px 14px;border-radius:999px}
+.formula i{color:var(--red);font-style:normal;font-weight:900}
+
+/* nav */
+nav.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+nav.toc a{color:var(--ink);text-decoration:none;background:var(--paper);border:1px solid var(--line);padding:8px 16px;border-radius:999px;font-weight:700;font-size:15px;display:inline-flex;align-items:center;min-height:44px}
+nav.toc a:hover{border-color:var(--red);color:var(--red)}
+
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);padding:18px;box-shadow:var(--shadow)}
+.card .tag{display:inline-block;font-size:12px;font-weight:900;letter-spacing:.14em;color:var(--teal);background:var(--teal-soft);padding:2px 10px;border-radius:999px;margin-bottom:10px}
+.card.red .tag{color:var(--red);background:var(--red-soft)}
+.card.gold .tag{color:var(--gold);background:var(--gold-soft)}
+ul.tight{margin:6px 0;padding-left:1.25em}
+ul.tight li{margin:4px 0}
+.small{font-size:14px;color:var(--muted)}
+.exam{background:var(--gold-soft);border:1px dashed var(--gold);padding:12px 16px;margin-top:14px}
+.exam b{color:var(--gold)}
+
+/* 五件事路線 */
+.route{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+@media(max-width:720px){.route{grid-template-columns:repeat(2,1fr)}.route button:last-child{grid-column:span 2}}
+.route button{background:var(--card);border:1px solid var(--line);padding:14px 8px;text-align:center;color:var(--ink);transition:border-color .15s,background .15s}
+.route button .no{display:block;font-family:"Noto Serif TC",serif;font-weight:900;font-size:22px;color:var(--muted)}
+.route button .nm{font-weight:900;font-size:17px}
+.route button .sc{display:block;font-size:13px;color:var(--muted)}
+.route button[aria-pressed="true"]{border:2px solid var(--red);background:var(--red-soft)}
+.route button[aria-pressed="true"] .no{color:var(--red)}
+.stage{background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);padding:20px;margin-top:12px}
+.stage h3{font-size:22px}
+.meter{display:flex;align-items:center;gap:10px;margin:12px 0;font-size:14px;font-weight:700}
+.meter .bar{flex:1;height:12px;background:var(--line);border-radius:999px;overflow:hidden}
+.meter .fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--red));border-radius:999px;transition:width .35s}
+.stage .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:10px}
+.stage .cols div{background:var(--paper);border:1px solid var(--line);padding:12px 14px}
+.stage .cols h4{margin:0 0 4px;font-size:14px;letter-spacing:.1em;color:var(--teal)}
+
+/* 段意 */
+.para{display:grid;grid-template-columns:64px 1fr;gap:0;background:var(--card);border:1px solid var(--line);margin-bottom:8px}
+.para .n{font-family:"Noto Serif TC",serif;font-weight:900;font-size:20px;text-align:center;padding:14px 4px;border-right:1px solid var(--line);color:var(--red)}
+.para .b{padding:12px 16px}
+.para .b b{display:block}
+.para .b span{color:var(--muted);font-size:15px}
+.part{font-family:"Noto Serif TC",serif;font-weight:900;font-size:17px;margin:20px 0 10px;display:flex;align-items:center;gap:12px}
+.part::after{content:"";flex:1;border-top:2px solid var(--ink)}
+.part em{font-style:normal;color:var(--red)}
+
+/* 手法 */
+.method .big{font-family:"Noto Serif TC",serif;font-size:24px;font-weight:900;margin-bottom:6px}
+.evidence{border-left:4px solid var(--red);background:var(--paper);padding:10px 14px;margin:10px 0;font-family:"Noto Serif TC",serif}
+
+/* 閃卡 */
+.flash{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.fcard{perspective:700px;background:none;border:none;padding:0;min-height:128px}
+.finner{display:block;position:relative;width:100%;height:128px;transition:transform .45s;transform-style:preserve-3d}
+.fcard.flipped .finner{transform:rotateY(180deg)}
+.fface{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:12px;border:1px solid var(--line);background:var(--card);text-align:center}
+.fface.front .w{font-family:"Noto Serif TC",serif;font-size:26px;font-weight:900}
+.fface.front .hint{font-size:12px;color:var(--muted)}
+.fface.back{transform:rotateY(180deg);background:var(--teal-soft);font-size:14.5px;line-height:1.55}
+
+/* quiz */
+.qcard{background:var(--card);border:1px solid var(--line);padding:18px;margin-bottom:14px;box-shadow:var(--shadow)}
+.qcard .qt{font-weight:900;font-size:17px;margin-bottom:12px}
+.qcard .qt .qn{color:var(--red);font-family:"Noto Serif TC",serif;margin-right:6px}
+.opts{display:grid;gap:8px}
+.opts button{text-align:left;background:var(--paper);border:1px solid var(--line);padding:10px 14px;color:var(--ink);line-height:1.6}
+.opts button:hover{border-color:var(--teal)}
+.opts button.correct{background:var(--ok-soft);border-color:var(--ok);font-weight:700}
+.opts button.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.opts button:disabled{cursor:default;opacity:1}
+.why{display:none;margin-top:12px;background:var(--teal-soft);padding:12px 14px;font-size:15px}
+.why.show{display:block}
+.scorebar{position:sticky;top:10px;z-index:5;background:var(--ink);color:var(--bg);padding:12px 18px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-weight:900;box-shadow:var(--shadow);margin-bottom:16px}
+.scorebar button{background:none;border:1px solid currentColor;color:inherit;padding:4px 16px;border-radius:999px;font-weight:700}
+
+/* 長答 */
+details.long{background:var(--card);border:1px solid var(--line);margin-bottom:12px;box-shadow:var(--shadow)}
+details.long summary{cursor:pointer;padding:16px 18px;font-weight:900;font-size:17px;list-style:none;min-height:44px}
+details.long summary::-webkit-details-marker{display:none}
+details.long summary::before{content:"▸ ";color:var(--red)}
+details.long[open ] summary::before{content:"▾ "}
+details.long .ans{padding:0 18px 18px}
+.points{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.points span{background:var(--gold-soft);color:var(--gold);font-weight:700;font-size:13.5px;padding:3px 12px;border-radius:999px}
+
+/* 原文 */
+details.text{background:var(--paper);border:2px solid var(--ink);margin-top:14px}
+details.text summary{cursor:pointer;padding:16px 18px;font-family:"Noto Serif TC",serif;font-weight:900;font-size:18px;min-height:44px}
+details.text .body{padding:0 20px 20px;font-family:"Noto Serif TC",serif;font-size:16.5px}
+details.text .body p{text-indent:2em;margin-bottom:8px}
+details.text .body p .pn{color:var(--red);font-weight:900;text-indent:0;margin-right:.4em}
+
+.check{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.check li{background:var(--card);border:1px solid var(--line);padding:12px 16px 12px 44px;position:relative}
+.check li::before{content:"☐";position:absolute;left:14px;color:var(--red);font-size:18px}
+footer{margin-top:52px;border-top:2px solid var(--ink);padding-top:16px;color:var(--muted);font-size:14px;text-align:center}
+@media print{nav.toc,.scorebar button{display:none}body{background:#fff}section{margin-top:26px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="kicker"><span>中二中國語文 · 精讀溫習</span><span>諷刺小品</span></div>
+  <div class="seal">圓通<br>大師</div>
+  <h1>差不多先生傳</h1>
+  <p class="author">胡適</p>
+  <p class="motto">「凡事只要差不多，就好了。何必太精明呢？」</p>
+  <div class="thesis">
+    <p style="margin:0"><b>主旨速記：</b>胡適虛構「差不多先生」這個人物，借他一生五件愈來愈嚴重的糊塗事，<mark>諷刺國人凡事得過且過、不求精確、敷衍塞責的通病</mark>；結尾由一人推及全民——「人人都成了一個差不多先生」，中國成了「懶人國」，藉此<mark>呼籲做事認真、求真求確</mark>。</p>
+  </div>
+  <div class="formula" aria-label="主旨公式">
+    <span>一個虛構人物</span><i>＋</i><span>五件事遞進</span><i>＋</i><span>一句口頭禪</span><i>＝</i><span>諷刺國民性</span>
+  </div>
+</header>
+
+<nav class="toc" aria-label="目錄">
+  <a href="#route">五件事路線</a><a href="#paras">段意結構</a><a href="#person">人物形象</a>
+  <a href="#methods">必考手法</a><a href="#lines">關鍵句</a><a href="#vocab">詞彙閃卡</a>
+  <a href="#quiz">模擬試題</a><a href="#long">長答自測</a><a href="#checklist">考前清單</a>
+</nav>
+
+<section id="background">
+  <h2>先識背景：點解要寫呢個人？</h2>
+  <p class="lede">胡適（1891–1962），字適之，新文化運動領袖，提倡白話文，主張以科學、認真的態度改造國民性格。本文以淺白流暢的白話寫成，本身就是白話文的示範。</p>
+  <div class="grid g3">
+    <div class="card"><span class="tag">虛構人物</span><h3>唔係真人，係「典型」</h3><p>「差不多先生」並非真有其人，而是作者虛構的諷刺形象。因為人人似曾相識，諷刺才能指向每一個讀者——包括你同我。</p></div>
+    <div class="card red"><span class="tag">文體陷阱</span><h3>用「傳」寫馬虎鬼</h3><p>「傳」（讀 zyun6）是記載人物生平的嚴肅文體，本應為偉人立傳。胡適偏偏鄭重其事為一個糊塗人作傳，<b>形式愈莊重，內容愈荒謬</b>，反諷效果由此而生。</p></div>
+    <div class="card gold"><span class="tag">寫作目的</span><h3>針砭國民性</h3><p>作者觀察到社會普遍存在敷衍了事、不求精確的通病，借此文喚醒國人：小事糊塗可以釀成大禍，必須養成認真求實的精神。</p></div>
+  </div>
+</section>
+
+<section id="route">
+  <h2>五件事遞進路線</h2>
+  <p class="lede">全文骨幹就是五件事：範圍愈來愈大，後果愈來愈重。撳每一站，睇清楚「錯喺邊、點開脫、後果幾大」——呢條遞進線係考試最愛問嘅結構題。</p>
+  <div class="route" id="routeBtns" role="group" aria-label="五件事"></div>
+  <div class="stage" id="stageBox" aria-live="polite"></div>
+  <div class="exam"><b>考試角度：</b>問「五件事排列有何作用」，答三點——①遞進：由家事→學堂→錢舖→車站→病床，後果層層加重；②累積荒謬感：錯誤升級，態度不變；③鋪墊結局：由小錯到送命，證明「差不多」絕非無傷大雅。</div>
+</section>
+
+<section id="paras">
+  <h2>段意與結構（全篇 11 段）</h2>
+  <p class="lede">結構分三部分：立傳介紹 → 五件事 → 死後影響。記住呢個「起—承—結」框架，段意題就唔會亂。</p>
+
+  <div class="part"><em>第一部分（1–3段）</em>立傳：介紹其人</div>
+  <div class="para"><div class="n">1</div><div class="b"><b>設問開篇，點明身分</b><span>以「你知道中國最有名的人是誰？」設問，引出姓差名不多的差不多先生，指出他是「中國全國人的代表」——一開篇就暗示諷刺對象是全體國人。</span></div></div>
+  <div class="para"><div class="n">2</div><div class="b"><b>白描相貌：樣樣不精</b><span>眼看不清、耳聽不明、鼻口不講究、記性不精明、思想不細密——器官俱全卻樣樣不中用，為「凡事差不多」寫好生理註腳。</span></div></div>
+  <div class="para"><div class="n">3</div><div class="b"><b>口頭禪登場（全文綱領）</b><span>「凡事只要差不多，就好了。何必太精明呢？」此後每一件事都是這句話的註腳。</span></div></div>
+
+  <div class="part"><em>第二部分（4–8段）</em>生平：五件糊塗事</div>
+  <div class="para"><div class="n">4</div><div class="b"><b>買錯糖（童年·家事）</b><span>買紅糖變白糖，被罵仍搖頭開脫：「紅糖白糖不是差不多嗎？」</span></div></div>
+  <div class="para"><div class="n">5</div><div class="b"><b>認錯省（學堂）</b><span>分不清山西與陝西，答錯仍理直氣壯：「陝西同山西，不是差不多嗎？」</span></div></div>
+  <div class="para"><div class="n">6</div><div class="b"><b>寫錯字（錢舖做伙計）</b><span>「十」與「千」常常寫錯，被掌櫃罵仍笑嘻嘻賠小心：「只多一小撇，不是差不多嗎？」——在錢銀帳目上糊塗，後果已不輕。</span></div></div>
+  <div class="para"><div class="n">7</div><div class="b"><b>誤火車（出行辦事）</b><span>遲到兩分鐘錯過火車，反怪火車公司「太認真」：「八點三十分開，同八點三十二分開，不是差不多嗎？」</span></div></div>
+  <div class="para"><div class="n">8</div><div class="b"><b>請錯醫（性命攸關）</b><span>急病請醫，家人誤請西街牛醫王大夫；他明知錯了仍想「王大夫同汪大夫也差不多」，結果被用醫牛的方法治死，不上一點鐘一命嗚呼。</span></div></div>
+
+  <div class="part"><em>第三部分（9–11段）</em>結局：死後影響</div>
+  <div class="para"><div class="n">9</div><div class="b"><b>臨終遺言：執迷至死</b><span>斷斷續續說「活人同死人也差……不多……何必太……太認真呢？」說完這句「格言」才絕氣——到死仍宣講差不多主義。</span></div></div>
+  <div class="para"><div class="n">10</div><div class="b"><b>死後封號「圓通大師」</b><span>眾人稱讚他不肯認真、不肯算帳、不肯計較，是「有德行的人」，給他法號「圓通大師」——褒詞貶用，諷刺世風。</span></div></div>
+  <div class="para"><div class="n">11</div><div class="b"><b>點題收結：懶人國</b><span>無數人學他的榜樣，「人人都成了一個差不多先生。——然而中國從此就成為一個懶人國了。」由諷刺個人升格為批判國民性。</span></div></div>
+
+  <details class="text">
+    <summary>原文速覽（11 段，撳開對照段號溫習）</summary>
+    <div class="body">
+      <p><span class="pn">1</span>你知道中國最有名的人是誰？提起此人，人人皆曉，處處聞名。他姓差，名不多，是各省各縣各村人氏。你一定見過他，一定聽過別人談起他。差不多先生的名字天天掛在大家的口頭，因為他是中國全國人的代表。</p>
+      <p><span class="pn">2</span>差不多先生的相貌和你和我都差不多。他有一雙眼睛，但看的不很清楚；有兩隻耳朵，但聽的不很分明；有鼻子和嘴，但他對於氣味和口味都不很講究。他的腦子也不小，但他的記性卻不很精明，他的思想也不很細密。</p>
+      <p><span class="pn">3</span>他常常說：「凡事只要差不多，就好了。何必太精明呢？」</p>
+      <p><span class="pn">4</span>他小的時候，他媽叫他去買紅糖，他買了白糖回來。他媽罵他，他搖搖頭說：「紅糖白糖不是差不多嗎？」</p>
+      <p><span class="pn">5</span>他在學堂的時候，先生問他：「直隸省的西邊是哪一省？」他說是陝西。先生說：「錯了。是山西，不是陝西。」他說：「陝西同山西，不是差不多嗎？」</p>
+      <p><span class="pn">6</span>後來他在一個錢舖裡做伙計；他也會寫，也會算，只是總不會精細。十字常常寫成千字，千字常常寫成十字。掌櫃的生氣了，常常罵他。他只是笑嘻嘻地賠小心道：「千字比十字只多一小撇，不是差不多嗎？」</p>
+      <p><span class="pn">7</span>有一天，他為了一件要緊的事，要搭火車到上海去。他從從容容地走到火車站，遲了兩分鐘，火車已開走了。他白瞪著眼，望著遠遠的火車上的煤煙，搖搖頭道：「只好明天再走了，今天走同明天走，也還差不多。可是火車公司未免太認真了。八點三十分開，同八點三十二分開，不是差不多嗎？」他一面說，一面慢慢地走回家，心裡總不明白為什麼火車不肯等他兩分鐘。</p>
+      <p><span class="pn">8</span>有一天，他忽然得了急病，趕快叫家人去請東街的汪醫生。那家人急急忙忙地跑去，一時尋不著東街的汪大夫，卻把西街牛醫王大夫請來了。差不多先生病在床上，知道尋錯了人；但病急了，身上痛苦，心裡焦急，等不得了，心裡想道：「好在王大夫同汪大夫也差不多，讓他試試看罷。」於是這位牛醫王大夫走近床前，用醫牛的法子給差不多先生治病。不上一點鐘，差不多先生就一命嗚呼了。</p>
+      <p><span class="pn">9</span>差不多先生差不多要死的時候，一口氣斷斷續續地說道：「活人同死人也差……差……差不多……，……凡事只要差……差……不多……就……好了，……何……何……必……太……太認真呢？」他說完了這句格言，方才絕氣了。</p>
+      <p><span class="pn">10</span>他死後，大家都很稱讚差不多先生樣樣事情看得破，想得通；大家都說他一生不肯認真，不肯算帳，不肯計較，真是一位有德行的人。於是大家給他取個死後的法號，叫他做圓通大師。</p>
+      <p><span class="pn">11</span>他的名譽越傳越遠，越久越大。無數無數的人都學他的榜樣。於是人人都成了一個差不多先生。——然而中國從此就成為一個懶人國了。</p>
+    </div>
+  </details>
+</section>
+
+<section id="person">
+  <h2>人物形象：點刻畫一個「典型」？</h2>
+  <p class="lede">答人物題記住四個角度：相貌、語言、行為、他人評價。每點都要引原文做證據。</p>
+  <div class="grid g2">
+    <div class="card"><span class="tag">相貌描寫 · 白描</span><h3>器官俱全，樣樣不精</h3><p>「有一雙眼睛，但看的不很清楚；有兩隻耳朵，但聽的不很分明……記性卻不很精明，思想也不很細密。」四個「不很」連用，寫出他感官遲鈍、頭腦糊塗，是「差不多」性格的外在寫照。</p></div>
+    <div class="card red"><span class="tag">語言描寫</span><h3>口頭禪＋反問開脫</h3><p>每次闖禍都搬出同一句式：「……不是差不多嗎？」以反問把錯誤說成理所當然；「何必太精明呢」更把認真貶為多餘，是非標準完全顛倒。</p></div>
+    <div class="card gold"><span class="tag">行為／神態描寫</span><h3>搖搖頭、笑嘻嘻、從從容容</h3><p>被罵「搖搖頭」、被掌櫃罵「笑嘻嘻地賠小心」、趕火車「從從容容」、錯過後「慢慢地走回家」。錯誤不斷升級，態度始終如一——以不變寫荒謬。</p></div>
+    <div class="card"><span class="tag">側面描寫</span><h3>眾人的「稱讚」</h3><p>死後眾人讚他「看得破，想得通」「有德行」，封他「圓通大師」。這不單寫他，更寫社會風氣：糊塗被當美德，諷刺由個人擴大到世風。</p></div>
+  </div>
+  <div class="exam"><b>性格總結（背呢句）：</b>差不多先生為人馬虎糊塗、得過且過、不求精確，錯了不知悔改，反以「差不多」自我開脫，執迷至死；他是當時國人敷衍塞責通病的典型代表。</div>
+</section>
+
+<section id="methods">
+  <h2>必考寫作手法</h2>
+  <p class="lede">六種手法，答題時「手法名＋原文例子＋效果」三件套，缺一不可。</p>
+  <div class="grid g2">
+    <div class="card method red"><div class="big">① 借「傳」諷刺（反諷）</div><p>用為偉人立傳的莊重文體，寫一個馬虎鬼的生平：有名有姓、有籍貫（各省各縣各村）、有「格言」、有死後法號。</p><div class="evidence">形式鄭重 × 內容荒謬 → 愈一本正經，愈可笑可悲。</div></div>
+    <div class="card method"><div class="big">② 遞進</div><p>五件事由小到大、由輕到重層層推進：買糖（家事）→認省（學堂）→寫字（錢舖）→誤車（辦事）→請醫（送命）。</p><div class="evidence">證明「差不多」不是小毛病，而是可以致命的大病。</div></div>
+    <div class="card method"><div class="big">③ 重複</div><p>口頭禪「凡事只要差不多」和句式「不是差不多嗎？」反覆出現；「搖搖頭」亦多次重現。</p><div class="evidence">重複之中見變化：話不變，禍愈大，諷刺愈深。</div></div>
+    <div class="card method gold"><div class="big">④ 誇張</div><p>請牛醫用醫牛的法子醫人、不上一點鐘就死；臨終還說「活人同死人也差不多」。</p><div class="evidence">把馬虎的後果推到極端，荒謬感達到頂點，警醒讀者。</div></div>
+    <div class="card method red"><div class="big">⑤ 反語／褒詞貶用</div><p>「最有名的人」「全國人的代表」「格言」「有德行」「圓通大師」「名譽越傳越遠」——全是讚美之詞，實際全是貶斥。</p><div class="evidence">表面稱讚，實則批判；讀者愈讀愈覺不對勁，諷刺更入骨。</div></div>
+    <div class="card method"><div class="big">⑥ 設問開篇＋典型化</div><p>「你知道中國最有名的人是誰？」設問引起好奇；「各省各縣各村人氏」「和你和我都差不多」把他寫成無處不在的典型。</p><div class="evidence">讀者無法置身事外——諷刺的正是身邊人，甚至自己。</div></div>
+  </div>
+</section>
+
+<section id="lines">
+  <h2>關鍵句逐句拆</h2>
+  <p class="lede">呢五句係長答題嘅「彈藥庫」，背熟含意同作用。</p>
+  <div class="grid g2">
+    <div class="card"><span class="tag">第 1 段</span><p class="q">「他是中國全國人的代表。」</p><p><b>含意：</b>差不多先生不是個別人物，而是全體國人的縮影。<b>作用：</b>開篇點明諷刺對象，定下「由一人寫全民」的基調。</p></div>
+    <div class="card"><span class="tag">第 3 段</span><p class="q">「凡事只要差不多，就好了。何必太精明呢？」</p><p><b>含意：</b>得過且過的人生信條，把認真視為多餘。<b>作用：</b>全文綱領，五件事都是它的註腳；反覆出現加深諷刺。</p></div>
+    <div class="card"><span class="tag">第 9 段</span><p class="q">「活人同死人也差……不多……」</p><p><b>含意：</b>連生死都「差不多」，糊塗到極點。<b>作用：</b>誇張的高潮；執迷至死，證明此病無藥可救（除非自醒）。</p></div>
+    <div class="card"><span class="tag">第 10 段</span><p class="q">「真是一位有德行的人……叫他做圓通大師。」</p><p><b>含意：</b>「圓通」本指處事靈活周到，此處指馬虎圓滑；眾人把缺點當美德。<b>作用：</b>反語，諷刺社會風氣敗壞、是非不分。</p></div>
+    <div class="card red"><span class="tag">第 11 段 · 點題句</span><p class="q">「然而中國從此就成為一個懶人國了。」</p><p><b>含意：</b>人人學他，國家因懶散糊塗而衰敗。「然而」一轉，笑聲變警鐘。<b>作用：</b>卒章顯志，升華主旨，由諷刺個人到批判國民性。</p></div>
+    <div class="card gold"><span class="tag">答題公式</span><h3>手法題三步</h3><p>①指出手法 → ②引原文例子 → ③講效果／主旨。<br>例：「作者用<b>遞進</b>（①），五件事由買錯糖到請錯醫送命（②），層層加重，顯示差不多心態危害之大，深化諷刺（③）。」</p></div>
+  </div>
+</section>
+
+<section id="vocab">
+  <h2>詞彙閃卡</h2>
+  <p class="lede">撳卡翻面睇解釋。考試詞語解釋題多數喺呢度出，特別留意「傳」「圓通」「格言」呢類有諷刺味嘅詞。</p>
+  <div class="flash" id="flashBox"></div>
+</section>
+
+<section id="quiz">
+  <h2>模擬試題（12 題 · 即時批改）</h2>
+  <p class="lede">揀完即刻知啱錯同解釋。做晒之後睇分數，錯邊題就返去上面重溫邊部分。</p>
+  <div class="scorebar"><span id="scoreTxt">已答 0 / 12 · 答對 0</span><button type="button" id="resetQuiz">重新作答</button></div>
+  <div id="quizBox"></div>
+</section>
+
+<section id="long">
+  <h2>長答自測（5 題）</h2>
+  <p class="lede">先自己諗／寫低要點，再撳開模型答案對照。金色標籤係評分要點，答中幾多點就攞幾多分。</p>
+  <div id="longBox"></div>
+</section>
+
+<section id="checklist">
+  <h2>考前清單</h2>
+  <ul class="check">
+    <li>主旨一句講得出口：諷刺凡事得過且過、不求精確的通病，呼籲認真求實。</li>
+    <li>五件事順序背得出：買糖 → 認省 → 寫字 → 誤車 → 請醫，後果層層加重。</li>
+    <li>「傳」體反諷講得明：形式莊重、內容荒謬。</li>
+    <li>六種手法各舉一例：反諷、遞進、重複、誇張、反語、設問／典型化。</li>
+    <li>五句關鍵句的含意與作用（代表、口頭禪、活人死人、圓通大師、懶人國）。</li>
+    <li>人物性格總結＋原文證據（搖搖頭、笑嘻嘻、口頭禪）。</li>
+    <li>詞語解釋：傳、人氏、精明、細密、賠小心、未免、一命嗚呼、法號、圓通。</li>
+    <li>答題三步：手法名 → 原文例子 → 效果／主旨，唔好只複述情節。</li>
+  </ul>
+</section>
+
+<footer>《差不多先生傳》胡適 · 中二中文科精讀溫習<br>「凡事只要差不多」——考試，唔好差不多。</footer>
+</div>
+
+<script>
+var stages=[
+ {nm:"買錯糖",sc:"童年 · 家事",sev:1,what:"媽媽叫他買紅糖，他買了白糖回來。",say:"「紅糖白糖不是差不多嗎？」",cons:"被媽媽罵一頓，後果輕微——只是生活小失誤。",point:"錯在小事，已暴露病根：分不清紅白，錯了不悔，反而開脫。"},
+ {nm:"認錯省",sc:"學堂 · 讀書",sev:2,what:"先生問直隸省西邊是哪一省，他答陝西，正解是山西。",say:"「陝西同山西，不是差不多嗎？」",cons:"答錯問題，學業上不求甚解，知識含糊。",point:"由家事擴到學業：讀書也「差不多」，根基不穩。"},
+ {nm:"寫錯字",sc:"錢舖 · 工作",sev:3,what:"在錢舖做伙計，「十」與「千」常常寫錯，帳目不清。",say:"「千字比十字只多一小撇，不是差不多嗎？」",cons:"被掌櫃責罵；錢銀帳目出錯，隨時造成實際損失。",point:"一撇之差，金額差十倍——「小差別」可以有大後果。"},
+ {nm:"誤火車",sc:"出行 · 辦事",sev:4,what:"為要緊事趕火車去上海，從從容容，遲到兩分鐘，火車已開走。",say:"「八點三十分開，同八點三十二分開，不是差不多嗎？」",cons:"要緊事被耽誤一日；他反怪火車公司「太認真」。",point:"時間觀念糊塗，還把守時說成缺點，是非顛倒。"},
+ {nm:"請錯醫",sc:"急病 · 性命",sev:5,what:"急病請東街汪醫生，家人誤請西街牛醫王大夫；他明知錯了仍讓對方試試。",say:"「好在王大夫同汪大夫也差不多，讓他試試看罷。」",cons:"牛醫用醫牛的方法治人，不上一點鐘，一命嗚呼。",point:"「差不多」由習慣變成致命大病——遞進的最高點。"}
+];
+var routeBtns=document.getElementById('routeBtns'),stageBox=document.getElementById('stageBox');
+stages.forEach(function(s,i){
+  var b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed',i===0?'true':'false');
+  b.innerHTML='<span class="no">'+'一二三四五'[i]+'</span><span class="nm">'+s.nm+'</span><span class="sc">'+s.sc+'</span>';
+  b.onclick=function(){
+    routeBtns.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed','false')});
+    b.setAttribute('aria-pressed','true');renderStage(i);
+  };
+  routeBtns.appendChild(b);
+});
+function renderStage(i){
+  var s=stages[i];
+  stageBox.innerHTML='<h3>第'+'一二三四五'[i]+'件：'+s.nm+' <span class="small">（'+s.sc+'）</span></h3>'+
+   '<div class="meter"><span>嚴重程度</span><span class="bar"><span class="fill" style="display:block;width:'+(s.sev*20)+'%"></span></span><span>'+s.sev+' / 5</span></div>'+
+   '<div class="cols"><div><h4>發生咩事</h4><p>'+s.what+'</p></div>'+
+   '<div><h4>點開脫</h4><p class="q">'+s.say+'</p></div>'+
+   '<div><h4>後果</h4><p>'+s.cons+'</p></div>'+
+   '<div><h4>精讀要點</h4><p>'+s.point+'</p></div></div>';
+}
+renderStage(0);
+
+var vocab=[
+ ["傳","zyun6，記載人物生平事跡的文體。為馬虎人物鄭重立傳，本身就是反諷。"],
+ ["人氏","籍貫所在的人。「各省各縣各村人氏」= 他無處不在，是全國人的代表。"],
+ ["精明","精細明察。「何必太精明」是把認真貶為多餘。"],
+ ["細密","周密細緻。「思想不很細密」寫他頭腦糊塗。"],
+ ["學堂","舊時學校的稱呼。"],
+ ["直隸","舊省名，約今河北一帶。"],
+ ["伙計","店員、夥計。"],
+ ["掌櫃","店舖的主管、老闆。"],
+ ["賠小心","陪著小心道歉、說好話。「笑嘻嘻地賠小心」寫他毫不在乎。"],
+ ["從從容容","不慌不忙。趕火車仍從容，寫他毫無時間觀念。"],
+ ["白瞪著眼","乾瞪著眼，無可奈何地望著。"],
+ ["未免","實在是、不能不說是。「未免太認真」是反怪別人認真。"],
+ ["一命嗚呼","死了（帶詼諧諷刺味）。"],
+ ["絕氣","斷氣、死去。"],
+ ["格言","可作準則的話。此處反語：糊塗話被當人生格言。"],
+ ["法號","出家人或死後所取的別號。「圓通大師」是眾人給他的法號。"],
+ ["圓通","本指處事靈活周到；此處諷刺馬虎圓滑、是非不分。"],
+ ["名譽","名聲。「越傳越遠，越久越大」是反語，實指壞影響擴散。"],
+ ["榜樣","值得效法的人或事。此處反用：學他的壞榜樣。"],
+ ["懶人國","結尾點題：人人糊塗懶散，國家衰敗。"]
+];
+var flashBox=document.getElementById('flashBox');
+vocab.forEach(function(v){
+  var b=document.createElement('button');b.type='button';b.className='fcard';b.setAttribute('aria-label','詞語卡：'+v[0]);
+  b.innerHTML='<span class="finner"><span class="fface front"><span class="w">'+v[0]+'</span><span class="hint">撳卡睇解釋</span></span><span class="fface back">'+v[1]+'</span></span>';
+  b.onclick=function(){b.classList.toggle('flipped')};
+  flashBox.appendChild(b);
+});
+
+var quiz=[
+ {q:"《差不多先生傳》的作者是誰？文體屬於哪一類？",o:["魯迅；散文","胡適；諷刺小品（借傳體諷刺）","朱自清；記敘文","老舍；小說"],a:1,w:"胡適是新文化運動領袖，提倡白話文；本文借「傳」的形式寫諷刺小品。"},
+ {q:"開篇說差不多先生是「中國全國人的代表」，作用是？",o:["證明他真有其人","點明他是國人通病的典型，諷刺對象是全體國人","稱讚他地位崇高","交代他的籍貫"],a:1,w:"他是虛構的典型人物，諷刺指向所有得過且過的人。"},
+ {q:"第2段寫相貌連用「不很清楚／不很分明／不很精明」，屬於甚麼描寫？有何效果？",o:["環境描寫，烘托氣氛","白描，寫出他器官俱全卻樣樣不精，呼應性格","心理描寫，寫他內心掙扎","動作描寫，寫他身手敏捷"],a:1,w:"白描相貌為「凡事差不多」寫生理註腳。"},
+ {q:"五件事的正確順序是？",o:["認省→買糖→誤車→寫字→請醫","買糖→認省→寫字→誤車→請醫","買糖→寫字→認省→請醫→誤車","誤車→買糖→認省→寫字→請醫"],a:1,w:"買糖（家事）→認省（學堂）→寫字（錢舖）→誤車（辦事）→請醫（送命），遞進加重。"},
+ {q:"五件事如此排列，主要運用了甚麼手法？",o:["倒敍","遞進","插敍","對比"],a:1,w:"範圍愈大、後果愈重，層層遞進，荒謬感累積到送命為止。"},
+ {q:"「千字比十字只多一小撇，不是差不多嗎？」這句話最能顯示他甚麼問題？",o:["不識字","忽視小差別可造成大後果，錯了還自我開脫","算術太好","不滿掌櫃"],a:1,w:"在錢舖帳目上，一撇之差金額差十倍；他卻毫不在乎。"},
+ {q:"誤火車一事，他反怪火車公司「未免太認真」，顯示他？",o:["有時間觀念","是非顛倒，把守時認真當成缺點","勇於認錯","同情火車公司"],a:1,w:"自己遲到卻怪別人太認真，是價值觀完全倒置的諷刺。"},
+ {q:"請錯醫一事中，最誇張荒謬的情節是？",o:["家人跑得太慢","牛醫用醫牛的法子給人治病，不上一點鐘他就死了","汪醫生不在家","他病得太重"],a:1,w:"誇張把馬虎後果推至死亡，是遞進的高潮。"},
+ {q:"臨終遺言「活人同死人也差不多」的作用是？",o:["表示他看透生死、值得敬佩","寫他執迷至死，糊塗到極點，諷刺達到頂點","安慰家人","交代死因"],a:1,w:"到最後一口氣仍宣講差不多主義；「格言」是反語。"},
+ {q:"眾人封他為「圓通大師」、稱他「有德行」，運用了甚麼手法？",o:["比喻","反語／褒詞貶用","排比","誇張"],a:1,w:"表面稱讚，實則批判；更諷刺社會把糊塗當美德、是非不分。"},
+ {q:"結尾「中國從此就成為一個懶人國了」的作用是？",o:["交代歷史事實","卒章顯志，由諷刺個人升華為批判國民性","預言未來","純粹收尾，無深意"],a:1,w:"「然而」一轉，笑聲變警鐘，點明主旨。"},
+ {q:"下列哪一項最準確概括本文主旨？",o:["讚揚隨遇而安的人生態度","諷刺凡事得過且過、不求精確的通病，呼籲認真求實","批評火車公司不等人","講述一位名人的生平事跡"],a:1,w:"主旨：針砭敷衍塞責的國民性，呼喚認真求真的精神。"}
+];
+var quizBox=document.getElementById('quizBox'),scoreTxt=document.getElementById('scoreTxt');
+var answered=0,correct=0;
+function renderQuiz(){
+  quizBox.innerHTML='';answered=0;correct=0;updateScore();
+  quiz.forEach(function(item,qi){
+    var card=document.createElement('div');card.className='qcard';
+    var html='<div class="qt"><span class="qn">'+(qi+1)+'.</span>'+item.q+'</div><div class="opts">';
+    item.o.forEach(function(opt,oi){html+='<button type="button" data-oi="'+oi+'">'+'ABCD'[oi]+'. '+opt+'</button>';});
+    html+='</div><div class="why"></div>';
+    card.innerHTML=html;
+    var btns=card.querySelectorAll('.opts button'),why=card.querySelector('.why');
+    btns.forEach(function(btn){
+      btn.onclick=function(){
+        var oi=parseInt(btn.getAttribute('data-oi'),10);
+        btns.forEach(function(b){b.disabled=true});
+        btns[item.a].classList.add('correct');
+        if(oi===item.a){correct++;why.innerHTML='<b>答對。</b>'+item.w;}
+        else{btn.classList.add('wrong');why.innerHTML='<b>答錯，正確答案是 '+'ABCD'[item.a]+'。</b>'+item.w;}
+        why.classList.add('show');answered++;updateScore();
+      };
+    });
+    quizBox.appendChild(card);
+  });
+}
+function updateScore(){
+  var extra=answered===quiz.length?(' · 總分 '+correct+' / '+quiz.length+(correct>=10?'，好穩陣！':correct>=7?'，再溫多次錯題。':'，返去上面重溫再試。')):'';
+  scoreTxt.textContent='已答 '+answered+' / '+quiz.length+' · 答對 '+correct+extra;
+}
+document.getElementById('resetQuiz').onclick=renderQuiz;
+renderQuiz();
+
+var longs=[
+ {q:"胡適為甚麼用「傳」這種文體來寫差不多先生？試分析其諷刺效果。（4分）",
+  pts:["傳是嚴肅文體","形式與內容反差","一本正經寫荒謬","反諷效果"],
+  a:"「傳」本是記載偉人生平的莊重文體。胡適偏偏鄭重其事地為一個馬虎糊塗的人立傳：交代姓名籍貫、寫相貌、記「格言」、給死後法號，形式完全仿照偉人傳記；內容卻全是買錯糖、認錯省、請錯醫送命等荒謬事。形式愈鄭重，內容愈荒謬，反差愈大，諷刺愈強——讀者在笑聲中感到這種糊塗心態的可悲與可怕。"},
+ {q:"五件事的安排有何特點？試結合內容說明其作用。（4分）",
+  pts:["遞進結構","範圍擴大","後果加重","累積荒謬／深化主旨"],
+  a:"五件事按遞進排列：買錯糖（家事，挨罵）、認錯省（學堂，答錯）、寫錯字（錢舖，帳目出錯）、誤火車（辦事，耽誤要事）、請錯醫（性命，送命）。範圍由家庭擴大到社會，後果由輕微變成致命，層層加重。這安排證明「差不多」絕非無傷大雅的小毛病，而是可以釀成大禍的病根；荒謬感不斷累積，諷刺逐步深化，為結尾「懶人國」的警鐘作鋪墊。"},
+ {q:"「凡事只要差不多，就好了。何必太精明呢？」這句口頭禪在文中反覆出現，有何作用？（3分）",
+  pts:["全文綱領","刻畫性格","重複加深諷刺"],
+  a:"這句口頭禪是全文綱領：五件事都是它的註腳，每次闖禍他都以「不是差不多嗎？」開脫。它刻畫了主人公得過且過、不知悔改的性格——「只要……就好了」寫出敷衍心理，「何必太精明」把認真貶為多餘，是非顛倒。反覆出現形成重複手法：話始終不變，禍卻愈闖愈大，直到臨終仍念念不忘，諷刺層層加深。"},
+ {q:"差不多先生死後，眾人稱讚他「有德行」，封他為「圓通大師」。作者這樣寫有何用意？（4分）",
+  pts:["反語／褒詞貶用","糊塗被當美德","諷刺世風","由個人推向社會"],
+  a:"這是反語（褒詞貶用）：「看得破，想得通」「不肯認真、不肯算帳、不肯計較」明明是缺點，眾人卻當作德行，還給他「圓通大師」的法號。作者的用意不只諷刺差不多先生本人，更諷刺社會風氣：當糊塗被稱讚、被效法，問題就不再是個人，而是整個社會是非不分。這為結尾「人人都成了一個差不多先生」「懶人國」作鋪墊，把批判由個人推向國民性。"},
+ {q:"結尾「然而中國從此就成為一個懶人國了」有何含意和作用？試加以分析。（4分）",
+  pts:["然而一轉","由一人到全民","懶人國含意","卒章顯志／警醒"],
+  a:"「然而」一轉，語氣由戲謔變為沉痛警鐘。含意上，「無數無數的人都學他的榜樣，人人都成了一個差不多先生」寫糊塗心態蔓延全民；「懶人國」指國家因人人懶散敷衍、不求精確而衰敗。作用上，這是卒章顯志：把諷刺由一個虛構人物升華為對國民性的批判，點明主旨——作者真正要喚醒的，是每一個讀者認真求實的精神。"}
+];
+var longBox=document.getElementById('longBox');
+longs.forEach(function(item,i){
+  var d=document.createElement('details');d.className='long';
+  var pts=item.pts.map(function(p){return '<span>'+p+'</span>'}).join('');
+  d.innerHTML='<summary>'+(i+1)+'. '+item.q+'</summary><div class="ans"><div class="points">'+pts+'</div><p><b>模型答案：</b>'+item.a+'</p></div>';
+  longBox.appendChild(d);
+});
+</script>
+</body>
+</html>
