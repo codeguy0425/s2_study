@@ -1,0 +1,29 @@
+<!doctype html><html lang="zh-HK"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>成語默書 5 分鐘挑戰</title><style>body{font-family:system-ui,"Noto Sans TC",sans-serif;max-width:720px;margin:auto;padding:24px;line-height:1.8;color:#222;background:#fffaf0}h1{font-size:26px}.q{background:#fff;border:1px solid #ead9b0;border-radius:14px;padding:14px 18px;margin:12px 0}button{background:#8a5a00;color:#fff;border:0;border-radius:999px;padding:10px 18px;font-size:16px}.a{display:none;color:#8a5a00;font-weight:700}.show .a{display:inline}small{color:#666}</style></head><body>
+<h1>✍️ 成語默書 · 5 分鐘挑戰</h1><p>唔好偷睇精讀住。憑意思寫出成語，寫完先撳下面對答案。啱 16 個或以上，今日嗰 20 個就大致入腦喇。</p>
+<div id="qs"></div>
+<button onclick="document.body.classList.toggle('show')">顯示／遮住答案</button>
+<p><small>小提示：圖窮匕「見」讀 jin3；乍暖「還」寒讀 waan4；小時了了多數接「大未必佳」，唔係純讚美。</small></p>
+<script>
+const data=[
+["人多到肩膊碰肩膊、腳跟碰腳跟，形容非常擠迫","摩肩接踵"],
+["集合好多細小嘅嘢，可以變成有用嘅大嘢","集腋成裘"],
+["放棄根本、重要嘅事，去追求枝節小事","捨本逐末"],
+["事物嘅真實面貌／真相","廬山真面"],
+["事情真相完全顯露","水落石出"],
+["事情發展到最後，真正意圖／危機顯露","圖窮匕見"],
+["同惡人商量，要佢犧牲自己利益，冇可能成功","與虎謀皮"],
+["細個好聰明，大個未必有成就","小時了了"],
+["心情開朗，精神舒暢","心曠神怡"],
+["非常得意、沾沾自喜嘅樣","洋洋得意"],
+["雙方對立，唔可以同時存在","勢不兩立"],
+["心入面有事，食嘢都唔知咩味","食不知味"],
+["疑神疑鬼，將虛影當真威脅","杯弓蛇影"],
+["見到偉大事物，自覺渺小而感嘆","望洋興歎"],
+["受過驚嚇，之後少少動靜都好驚","驚弓之鳥"],
+["知道自己錯，就一定要改正","知過必改"],
+["另有一番境界／天地","別有天地"],
+["雲彩淡薄、微風輕柔，形容天氣清朗或心境淡泊","雲淡風輕"],
+["困境之中忽然出現轉機","柳暗花明"],
+["天氣忽然暖返，又忽然轉凍","乍暖還寒"]];
+document.getElementById('qs').innerHTML=data.map((d,i)=>`<div class="q">${i+1}. ${d[0]}<br>＿＿＿＿ <span class="a">→ ${d[1]}</span></div>`).join('');
+</script></body></html>
