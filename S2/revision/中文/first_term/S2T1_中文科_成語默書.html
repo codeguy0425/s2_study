@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark"><link rel="icon" href="data:,">
+<title>成語默書【二】｜中二中文科</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f1ea; --paper:#fffdf8; --ink:#1d2a33; --muted:#5d6b73;
+  --teal:#14505c; --teal2:#0d3a44; --amber:#d97c2b; --amber-soft:#f7e3cd;
+  --line:#ddd3c2; --good:#1e7a4c; --bad:#b3382e; --chip:#e9efe9;
+  --shadow:0 10px 30px rgba(29,42,51,.10);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#10181d;--paper:#182329;--ink:#ece5d8;--muted:#a7b3b8;--teal:#7fc4cf;--teal2:#a8d8de;--amber:#eda45c;--amber-soft:#3a2c1c;--line:#2e3d45;--good:#5fce96;--bad:#ff8a7a;--chip:#20313a;--shadow:0 10px 30px rgba(0,0,0,.35)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC",system-ui,sans-serif;line-height:1.75;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+h1,h2,h3,.serif{font-family:"Noto Serif TC",serif}
+a{color:var(--teal)}
+.wrap{max-width:1020px;margin:0 auto;padding:0 18px 70px}
+button{min-height:40px;font:inherit;cursor:pointer}
+
+/* hero */
+.hero{position:relative;margin:0 auto;max-width:1180px}
+.hero img{width:100%;height:min(56vh,520px);object-fit:cover;display:block}
+.hero .veil{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,28,34,.82) 0%,rgba(10,28,34,.25) 45%,transparent 70%)}
+.hero .cap{position:absolute;left:0;right:0;bottom:0;padding:26px 22px;color:#fdf6ea;max-width:1020px;margin:0 auto}
+.hero .tag{display:inline-block;background:var(--amber);color:#fff;font-weight:700;font-size:.82rem;padding:3px 12px;border-radius:999px;letter-spacing:.08em}
+.hero h1{margin:.25em 0 .1em;font-size:clamp(2.4rem,7vw,4rem);font-weight:900;line-height:1.15}
+.hero p{margin:0;font-size:clamp(.95rem,2.6vw,1.12rem);opacity:.95;max-width:640px}
+
+/* nav */
+nav.toc{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.toc .in{max-width:1020px;margin:0 auto;padding:8px 14px;display:flex;gap:6px;flex-wrap:wrap}
+nav.toc a{color:var(--ink);text-decoration:none;font-weight:700;font-size:.92rem;padding:8px 12px;border-radius:999px;min-height:38px;display:inline-flex;align-items:center}
+nav.toc a:hover{background:var(--amber-soft)}
+
+section{margin-top:44px}
+.sec-head{display:flex;align-items:baseline;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:8px;margin-bottom:18px}
+.sec-head .no{font-family:"Noto Serif TC",serif;font-weight:900;color:var(--amber);font-size:1.3rem}
+.sec-head h2{margin:0;font-size:clamp(1.45rem,4vw,1.9rem)}
+.sec-head span{color:var(--muted);font-size:.9rem;margin-left:auto;text-align:right}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px 22px;box-shadow:var(--shadow)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:760px){.grid2,.grid3{grid-template-columns:1fr}}
+.card h3{margin:.1em 0 .4em;font-size:1.15rem;color:var(--teal2)}
+.card p{margin:.35em 0}
+.big-quote{font-family:"Noto Serif TC",serif;font-size:clamp(1.15rem,3.4vw,1.5rem);font-weight:700;line-height:1.9}
+.hl{background:linear-gradient(transparent 62%,var(--amber-soft) 62%);padding:0 2px;font-weight:700}
+.chip{display:inline-block;background:var(--chip);border-radius:999px;padding:2px 12px;font-size:.85rem;font-weight:700;margin:2px 4px 2px 0}
+.formula{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-weight:900;font-size:1.02rem}
+.formula b{background:var(--teal);color:#fff;border-radius:10px;padding:6px 14px}
+@media(prefers-color-scheme:dark){.formula b{color:#0d2129}}
+.formula i{color:var(--amber);font-style:normal}
+
+/* route */
+.route{display:flex;gap:0;overflow:visible;flex-wrap:wrap}
+.stn{flex:1 1 140px;background:none;border:none;color:var(--ink);padding:6px 4px 10px;text-align:center;position:relative}
+.stn::before{content:"";position:absolute;top:21px;left:0;right:0;height:4px;background:var(--line)}
+.stn:first-child::before{left:50%}.stn:last-child::before{right:50%}
+.stn .dot{position:relative;z-index:1;width:34px;height:34px;margin:0 auto;border-radius:50%;background:var(--paper);border:3px solid var(--teal);display:grid;place-items:center;font-weight:900;font-size:.85rem}
+.stn .nm{display:block;margin-top:8px;font-weight:900;line-height:1.35}
+.stn .pg{display:block;color:var(--muted);font-size:.82rem}
+.stn.on .dot{background:var(--amber);border-color:var(--amber);color:#fff}
+.stn.flash .dot{border-style:dashed}
+.stn-panel{margin-top:14px}
+.stn-panel h3{margin:0 0 4px;font-size:1.25rem}
+.badge{display:inline-block;font-size:.8rem;font-weight:900;padding:2px 10px;border-radius:999px;background:var(--amber-soft);color:var(--amber);vertical-align:middle;margin-left:8px}
+.badge.mem{background:var(--chip);color:var(--teal)}
+
+/* table */
+.tbl{width:100%;border-collapse:collapse;background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+.tbl th,.tbl td{padding:13px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.tbl th{background:var(--teal);color:#fff}
+@media(prefers-color-scheme:dark){.tbl th{color:#0d2129}}
+.tbl tr:last-child td{border-bottom:none}
+.tbl td:first-child{font-weight:900;white-space:nowrap;color:var(--teal2)}
+@media(max-width:640px){.tbl td:first-child{white-space:normal}.tbl th,.tbl td{padding:11px 12px}}
+
+/* flashcards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.flash{perspective:700px;background:none;border:none;padding:0;text-align:center;color:var(--ink);display:block;width:100%}
+.flash .inner{display:block;position:relative;height:150px;transition:transform .5s;transform-style:preserve-3d}
+.flash.flip .inner{transform:rotateY(180deg)}
+.flash .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;border:1px solid var(--line);box-shadow:var(--shadow)}
+.flash .front{background:var(--paper)}
+.flash .front .w{font-family:"Noto Serif TC",serif;font-size:1.7rem;font-weight:900}
+.flash .front small{color:var(--muted)}
+.flash .back{background:var(--teal);color:#fff;transform:rotateY(180deg);font-size:.95rem;line-height:1.6}
+@media(prefers-color-scheme:dark){.flash .back{color:#0d2129}}
+
+/* quiz */
+.q{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:14px;box-shadow:var(--shadow)}
+.q h3{margin:0 0 10px;font-size:1.05rem;font-family:"Noto Sans TC",sans-serif;font-weight:700}
+.q h3 .qn{color:var(--amber);font-weight:900;margin-right:6px}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:11px 14px;color:var(--ink);line-height:1.55}
+.opt:hover{border-color:var(--amber)}
+.opt.right{border-color:var(--good);background:color-mix(in srgb,var(--good) 12%,var(--paper));font-weight:700}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--paper))}
+.q .why{display:none;margin-top:10px;padding:10px 14px;border-radius:10px;background:var(--amber-soft);font-size:.95rem}
+.q.done .why{display:block}
+.scorebar{position:sticky;bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:var(--teal2);color:#fdf6ea;border-radius:14px;padding:12px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;box-shadow:var(--shadow);font-weight:700}
+@media(prefers-color-scheme:dark){.scorebar{background:#23424d}}
+.scorebar button{background:var(--amber);color:#fff;border:none;border-radius:10px;padding:8px 16px;font-weight:900}
+
+/* long answers */
+details{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:6px 20px;margin-bottom:12px;box-shadow:var(--shadow)}
+summary{cursor:pointer;font-weight:700;padding:12px 0;min-height:44px}
+details .ans{border-top:1px dashed var(--line);padding:12px 0 16px}
+details .ans p{margin:.4em 0}
+.pt{display:inline-block;background:var(--amber);color:#fff;font-size:.78rem;font-weight:900;border-radius:6px;padding:1px 8px;margin-right:6px}
+
+/* checklist */
+.check{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.check li{background:var(--paper);border:1px solid var(--line);border-radius:12px}
+.check label{display:flex;gap:12px;align-items:flex-start;padding:13px 16px;cursor:pointer;min-height:48px}
+.check input{width:22px;height:22px;margin-top:3px;accent-color:var(--amber);flex:none}
+.check li:has(input:checked){opacity:.62}
+.check li:has(input:checked) span{text-decoration:line-through}
+footer{margin-top:52px;color:var(--muted);font-size:.88rem;border-top:1px solid var(--line);padding-top:16px}
+/* listen / TTS */
+.sec-head{flex-wrap:wrap}
+.listen-btn{display:inline-flex;align-items:center;gap:7px;border:1.5px solid var(--teal);
+  background:color-mix(in srgb,var(--teal) 10%,var(--paper));color:var(--teal2);
+  border-radius:999px;padding:7px 15px;font-weight:900;font-size:.92rem;min-height:38px}
+.listen-btn:hover{background:var(--teal);color:#fff}
+@media(prefers-color-scheme:dark){.listen-btn:hover{color:#0d2129}}
+.listen-btn svg{width:16px;height:16px;flex:none}
+.listen-btn.playing{background:var(--amber);border-color:var(--amber);color:#3a2703}
+.tracks{display:grid;gap:10px}
+@media(min-width:760px){.tracks{grid-template-columns:1fr 1fr}}
+.track{display:flex;align-items:center;gap:14px;text-align:left;width:100%;
+  background:var(--paper);border:1px solid var(--line);border-radius:16px;
+  padding:13px 16px;color:var(--ink);box-shadow:var(--shadow)}
+.track:hover{border-color:var(--teal)}
+.track.active{border-color:var(--amber);background:color-mix(in srgb,var(--amber) 13%,var(--paper))}
+.track .pbtn{flex:none;width:46px;height:46px;border-radius:50%;background:var(--teal);color:#fff;
+  display:flex;align-items:center;justify-content:center}
+@media(prefers-color-scheme:dark){.track .pbtn{color:#0d2129}}
+.track.active .pbtn{background:var(--amber);color:#3a2703}
+.track .pbtn svg{width:20px;height:20px}
+.track .tinfo{flex:1;min-width:0}
+.track .ttitle{font-weight:900;display:block}
+.track .tdesc{font-size:.88rem;color:var(--muted);display:block}
+.track .tdur{font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums;flex:none}
+.eq{display:none;gap:2.5px;align-items:flex-end;height:14px;flex:none}
+.track.playing .eq{display:flex}
+.eq i{width:3.5px;background:var(--amber);border-radius:2px;animation:eqb .9s ease-in-out infinite}
+.eq i:nth-child(2){animation-delay:.25s}.eq i:nth-child(3){animation-delay:.5s}
+@keyframes eqb{0%,100%{height:5px}50%{height:14px}}
+.dl-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.dl-btn{border:none;border-radius:12px;padding:10px 20px;font-weight:900;background:var(--teal);color:#fff}
+@media(prefers-color-scheme:dark){.dl-btn{color:#0d2129}}
+.dl-btn:disabled{opacity:.55;cursor:wait}
+.dl-status{font-size:.9rem;color:var(--muted)}
+.player{position:fixed;left:12px;right:12px;z-index:40;
+  bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  max-width:860px;margin:0 auto;background:var(--teal2);color:#fdf6ea;border-radius:18px;
+  padding:12px 16px;box-shadow:0 16px 40px rgba(0,0,0,.35);
+  display:none;align-items:center;gap:12px;flex-wrap:wrap}
+@media(prefers-color-scheme:dark){.player{background:#23424d}}
+.player.open{display:flex}
+.player .pp{flex:none;width:48px;height:48px;border-radius:50%;border:none;
+  background:var(--amber);color:#3a2703;display:flex;align-items:center;justify-content:center}
+.player .pp svg{width:22px;height:22px}
+.player .pinfo{flex:1;min-width:150px}
+.player .ptitle{font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.player .ptime{font-size:.82rem;opacity:.85;font-variant-numeric:tabular-nums}
+.player input[type=range]{flex:1 1 160px;accent-color:var(--amber);min-height:40px}
+.player .pctl{border:1.5px solid rgba(255,255,255,.5);background:transparent;color:#fff;
+  border-radius:999px;padding:6px 13px;font-weight:700;font-size:.9rem}
+.player .pctl:hover{border-color:#fff}
+body.player-open{padding-bottom:calc(120px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+body.player-open .scorebar{bottom:calc(118px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+@media(max-width:640px){
+  .player{gap:8px;padding:10px 12px}
+  .player .pinfo{min-width:104px}
+  .player input[type=range]{flex:1 1 84px}
+  .player .pctl{padding:6px 10px}
+  body.player-open{padding-bottom:calc(160px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  body.player-open .scorebar{bottom:calc(152px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+}
+@media print{nav.toc,.scorebar,.player,.listen-btn,.dl-row{display:none!important}.hero img{height:260px}body{background:#fff}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
+
+/* chengyu additions */
+.q{margin:14px 0}
+.q .sent{font-family:"Noto Serif TC",serif;font-size:1.18rem;font-weight:700;line-height:1.9}
+.blank{display:inline-block;min-width:7em;border-bottom:3px solid var(--amber);text-align:center;padding:0 6px;color:var(--amber)}
+.blank .ans{display:none}
+.q.show .blank .ans{display:inline}
+.q.show .blank .ph{display:none}
+.q .ansrow{display:none;margin-top:8px;gap:8px;flex-wrap:wrap}
+.q.show .ansrow{display:flex}
+.reveal{background:var(--teal);color:#fff;border:none;border-radius:999px;padding:7px 16px;font-weight:700}
+@media(prefers-color-scheme:dark){.reveal{color:#0d2129}}
+.idiom{font-size:1.5rem;font-weight:900;color:var(--teal2)}
+.jyutping{color:var(--amber);font-weight:700}
+.idiom-card dl{display:grid;grid-template-columns:76px 1fr;gap:6px 12px;margin:10px 0}
+.idiom-card dt{font-weight:900;color:var(--muted)}
+.idiom-card dd{margin:0}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.toolbar button{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:700}
+.toolbar button.on{background:var(--amber);color:#fff;border-color:var(--amber)}
+.hero2{background:linear-gradient(135deg,var(--teal2),var(--teal) 55%,var(--amber));color:#fdf6ea;padding:44px 22px}
+.hero2 .in{max-width:1020px;margin:0 auto}
+.hero2 h1{margin:.2em 0 .1em;font-size:clamp(2.2rem,6vw,3.6rem)}
+</style></head><body>
+<header class="hero2"><div class="in"><span class="tag" style="background:var(--amber);color:#fff;font-weight:700;padding:3px 12px;border-radius:999px">中二級中國語文科 · 單元二、三</span>
+<h1>成語默書【二】</h1><p>範圍：單元二（3-8）　單元三（1-4）&nbsp;·&nbsp;共 10 題 &nbsp;·&nbsp; 錯別字每個扣 5 分</p></div></header>
+<nav class="toc"><div class="in"><a href="#quiz">默書題目</a><a href="#answers">答案速覽</a><a href="#detail">成語詳解</a><a href="#tips">易錯位</a></div></nav>
+<main class="wrap">
+<section id="quiz"><div class="sec-head"><span class="no">一</span><h2>默書題目</h2><span>先自己寫，再撳「顯示答案」</span></div>
+<p class="card">把適當的成語填在橫線上。錯別字每個扣 5 分。&nbsp;姓名：＿＿＿＿ &nbsp;S.2（C）（27）&nbsp; 日期：＿＿＿＿ &nbsp; 分數：＿＿／100</p>
+<div class="toolbar"><button onclick="document.querySelectorAll('.q').forEach(e=>e.classList.add('show'))">全部顯示答案</button><button onclick="document.querySelectorAll('.q').forEach(e=>e.classList.remove('show'))">全部收起</button></div>
+<div class="card q" id="q1"><div class="sent">1. 他們之間的仇恨已經到了<span class="blank"><span class="ph">＿＿＿＿</span><span class="ans">勢不兩立</span></span>的地步，無法再和平共處了。</div>
+    <div class="ansrow"><span class="chip">答案：<b>勢不兩立</b></span><span class="chip">sai3 bat1 loeng5 laap6</span></div>
+    <button class="reveal" onclick="this.closest('.q').classList.toggle('show');this.textContent=this.closest('.q').classList.contains('show')?'收起答案':'顯示答案'">顯示答案</button></div>
+<div class="card q" id="q2"><div class="sent">2. 他久經歷練，就算正對如此困境，仍能保持<span class="blank"><span class="ph">＿＿＿＿</span><span class="ans">雲淡風輕</span></span>的樣子。</div>
+    <div class="ansrow"><span class="chip">答案：<b>雲淡風輕</b></span><span class="chip">wan4 daam6 fung1 hing1</span></div>
+    <button class="reveal" onclick="this.closest('.q').classList.toggle('show');this.textContent=this.closest('.q').classList.contains('show')?'收起答案':'顯示答案'">顯示答案</button></div>
+<div class="card q" id="q3"><div class="sent">3. 事實真相尚未揭曉，我們先不要<span class="blank"><span class="ph">＿＿＿＿</span><span class="ans">杯弓蛇影</span></span>，庸人自擾。</div>
+    <div class="ansrow"><span class="chip">答案：<b>杯弓蛇影</b></span><span class="chip">bui1 gung1 se4 jing2</span></div>
+    <button class="reveal" onclick="this.closest('.q').classList.toggle('show');this.textContent=this.closest('.q').classList.contains('show')?'收起答案':'顯示答案'">顯示答案</button></div>
+<div class="card q" id="q4"><div class="sent">4. 對於世間的林林總總，若不敢正面相對，勇於嘗試，那只能<span class="blank"><span class="ph">＿＿＿＿</span><span class="ans">望洋興歎</span></span>了。</div>
+    <div class="ansrow"><span class="chip">答案：<b>望洋興歎</b></span><span class="chip">mong6 joeng4 hing1 taan3</span></div>
+    <button class="reveal" onclick="this.closest('.q').classList.toggle('show');this.textContent=this.closest('.q').classList.contains('show')?'收起答案':'顯示答案'">顯示答案</button></div>
+<div class="card q" id="q5"><div class="sent">5. 春天的天氣<span class="blank"><span class="ph">＿＿＿＿</span><span class="ans">乍暖還寒</span></span>，早晚還涼，記得慢慢減衣，謹防感冒啊！</div>
+    <div class="ansrow"><span class="chip">答案：<b>乍暖還寒</b></span><span class="chip">zaa3 nyun5 waan4 hon4</span></div>
+    <button class="reveal" onclick="this.closest('.q').classList.toggle('show');this.textContent=this.closest('.q').classList.contains('show')?'收起答案':'顯示答案'">顯示答案</button></div>
+<div class="card q" id="q6"><div class="sent">6. 他深夜加班處理突發事件，心中牽掛著工作，竟然<span class="blank"><span class="ph">＿＿＿＿</span><span class="ans">食不知味</span></span>，連飯菜的味道都沒注意到。</div>
+    <div class="ansrow"><span class="chip">答案：<b>食不知味</b></span><span class="chip">sik6 bat1 zi1 mei6</span></div>
+    <button class="reveal" onclick="this.closest('.q').classList.toggle('show');this.textContent=this.closest('.q').classList.contains('show')?'收起答案':'顯示答案'">顯示答案</button></div>
+<div class="card q" id="q7"><div class="sent">7. 這座公園<span class="blank"><span class="ph">＿＿＿＿</span><span class="ans">別有天地</span></span>，迴廊畫影，奇石異卉，何似在人間？</div>
+    <div class="ansrow"><span class="chip">答案：<b>別有天地</b></span><span class="chip">bit6 jau5 tin1 dei6</span></div>
+    <button class="reveal" onclick="this.closest('.q').classList.toggle('show');this.textContent=this.closest('.q').classList.contains('show')?'收起答案':'顯示答案'">顯示答案</button></div>
+<div class="card q" id="q8"><div class="sent">8. 他已被嚇破膽了，稍有聲響，就好像<span class="blank"><span class="ph">＿＿＿＿</span><span class="ans">驚弓之鳥</span></span>一樣，不能自持。</div>
+    <div class="ansrow"><span class="chip">答案：<b>驚弓之鳥</b></span><span class="chip">ging1 gung1 zi1 niu5</span></div>
+    <button class="reveal" onclick="this.closest('.q').classList.toggle('show');this.textContent=this.closest('.q').classList.contains('show')?'收起答案':'顯示答案'">顯示答案</button></div>
+<div class="card q" id="q9"><div class="sent">9. 誰能不犯錯呢？只要<span class="blank"><span class="ph">＿＿＿＿</span><span class="ans">知過必改</span></span>，下次不再犯就好了。</div>
+    <div class="ansrow"><span class="chip">答案：<b>知過必改</b></span><span class="chip">zi1 gwo3 bit1 goi2</span></div>
+    <button class="reveal" onclick="this.closest('.q').classList.toggle('show');this.textContent=this.closest('.q').classList.contains('show')?'收起答案':'顯示答案'">顯示答案</button></div>
+<div class="card q" id="q10"><div class="sent">10. 眼看景氣日益衰退，公司的業績不斷下滑，沒有人知道何時才能<span class="blank"><span class="ph">＿＿＿＿</span><span class="ans">柳暗花明</span></span>，轉虧為盈。</div>
+    <div class="ansrow"><span class="chip">答案：<b>柳暗花明</b></span><span class="chip">lau5 am3 faa1 ming4</span></div>
+    <button class="reveal" onclick="this.closest('.q').classList.toggle('show');this.textContent=this.closest('.q').classList.contains('show')?'收起答案':'顯示答案'">顯示答案</button></div>
+</section>
+<section id="answers"><div class="sec-head"><span class="no">二</span><h2>答案速覽</h2><span>默書前先遮住答案，默寫一次</span></div>
+<table class="tbl"><tr><th>#</th><th>成語</th><th>粵語拼音</th><th>意思</th></tr><tr><td>1</td><td>勢不兩立</td><td>sai3 bat1 loeng5 laap6</td><td>雙方勢力或立場對立到唔能夠同時存在，必有一方被淘汰。</td></tr><tr><td>2</td><td>雲淡風輕</td><td>wan4 daam6 fung1 hing1</td><td>雲色淡薄，微風輕拂。形容天氣晴和，亦比喻心情平靜淡泊。</td></tr><tr><td>3</td><td>杯弓蛇影</td><td>bui1 gung1 se4 jing2</td><td>將杯中弓嘅倒影誤認為蛇。比喻疑神疑鬼，自相驚擾。</td></tr><tr><td>4</td><td>望洋興歎</td><td>mong6 joeng4 hing1 taan3</td><td>望住汪洋大海而感歎自己渺小。比喻見到偉大事物，自覺力量不足，無可奈何。</td></tr><tr><td>5</td><td>乍暖還寒</td><td>zaa3 nyun5 waan4 hon4</td><td>天氣剛轉暖，又變返寒冷，冷暖不定（多指初春）。</td></tr><tr><td>6</td><td>食不知味</td><td>sik6 bat1 zi1 mei6</td><td>食嘢都唔知味道。形容心事重重、專心唔到，或者憂慮到冇胃口。</td></tr><tr><td>7</td><td>別有天地</td><td>bit6 jau5 tin1 dei6</td><td>另外有一番境界或景象，形容景色或境地與別不同，令人驚喜。</td></tr><tr><td>8</td><td>驚弓之鳥</td><td>ging1 gung1 zi1 niu5</td><td>被弓箭嚇怕嘅鳥，聽到弓弦聲就驚。比喻受過驚嚇，遇到少少動靜就害怕嘅人。</td></tr><tr><td>9</td><td>知過必改</td><td>zi1 gwo3 bit1 goi2</td><td>知道自己有錯，就一定要改正。</td></tr><tr><td>10</td><td>柳暗花明</td><td>lau5 am3 faa1 ming4</td><td>柳樹濃蔭、花色明麗嘅景象；比喻困境之中出現轉機，希望在前。</td></tr></table>
+<p>註：第 9 題答案以《中文成語溫習精讀》所載 <b>知過必改</b> 為準（「知錯必改」亦常見，但默書跟教材版本）。</p></section>
+<section id="detail"><div class="sec-head"><span class="no">三</span><h2>成語詳解</h2><span>意思 · 字面 · 出處 · 例句 · 記法</span></div>
+<div class="grid2"><article class="card idiom-card" id="d1"><h3><span class="idiom">勢不兩立</span> <span class="jyutping">sai3 bat1 loeng5 laap6</span> <span class="chip">真相局勢</span></h3>
+    <p><b>意思：</b>雙方勢力或立場對立到唔能夠同時存在，必有一方被淘汰。</p>
+    <dl><dt>字面</dt><dd>勢：形勢、勢力；兩立：兩者並存。</dd><dt>出處</dt><dd>《戰國策·楚策》蘇秦遊說諸侯合縱抗秦之語。</dd><dt>例句</dt><dd>兩派勢不兩立，談判一開始就火藥味十足。</dd><dt>記法</dt><dd>近義：水火不容、不共戴天（後者仇恨更深）。</dd></dl>
+    <p><span class="chip">默書第 1 題</span></p></article>
+<article class="card idiom-card" id="d2"><h3><span class="idiom">雲淡風輕</span> <span class="jyutping">wan4 daam6 fung1 hing1</span> <span class="chip">景象氣候</span></h3>
+    <p><b>意思：</b>雲色淡薄，微風輕拂。形容天氣晴和，亦比喻心情平靜淡泊。</p>
+    <dl><dt>字面</dt><dd>淡雲、輕風，一派悠閒。</dd><dt>出處</dt><dd>程顥《春日偶成》：「雲淡風輕近午天，傍花隨柳過前川。」</dd><dt>例句</dt><dd>今日雲淡風輕，最適合去郊外散步。</dd><dt>記法</dt><dd>寫景抒情常用；亦可形容人淡泊名利。</dd></dl>
+    <p><span class="chip">默書第 2 題</span></p></article>
+<article class="card idiom-card" id="d3"><h3><span class="idiom">杯弓蛇影</span> <span class="jyutping">bui1 gung1 se4 jing2</span> <span class="chip">心境狀態</span></h3>
+    <p><b>意思：</b>將杯中弓嘅倒影誤認為蛇。比喻疑神疑鬼，自相驚擾。</p>
+    <dl><dt>字面</dt><dd>杯裏映住牆上弓影，以為有蛇。</dd><dt>出處</dt><dd>《晉書·樂廣傳》及應劭《風俗通義》嘅故事。</dd><dt>例句</dt><dd>自從聽完鬼故，佢杯弓蛇影，連風吹草動都驚。</dd><dt>記法</dt><dd>近義：草木皆兵、疑神疑鬼。</dd></dl>
+    <p><span class="chip">默書第 3 題</span></p></article>
+<article class="card idiom-card" id="d4"><h3><span class="idiom">望洋興歎</span> <span class="jyutping">mong6 joeng4 hing1 taan3</span> <span class="chip">心境狀態</span></h3>
+    <p><b>意思：</b>望住汪洋大海而感歎自己渺小。比喻見到偉大事物，自覺力量不足，無可奈何。</p>
+    <dl><dt>字面</dt><dd>望洋：望向大海；興歎：發出感歎。「興」讀 hing1。</dd><dt>出處</dt><dd>《莊子·秋水》河伯見大海，望洋向若而歎。</dd><dt>例句</dt><dd>見到高手嘅作品，新手只能望洋興歎。</dd><dt>記法</dt><dd>唔好寫成「望羊興嘆」；「歎」同「嘆」相通。</dd></dl>
+    <p><span class="chip">默書第 4 題</span></p></article>
+<article class="card idiom-card" id="d5"><h3><span class="idiom">乍暖還寒</span> <span class="jyutping">zaa3 nyun5 waan4 hon4</span> <span class="chip">景象氣候</span></h3>
+    <p><b>意思：</b>天氣剛轉暖，又變返寒冷，冷暖不定（多指初春）。</p>
+    <dl><dt>字面</dt><dd>乍：剛剛；還：仍然、又，讀 waan4；寒：寒冷。</dd><dt>出處</dt><dd>李清照《聲聲慢》：「乍暖還寒時候，最難將息。」</dd><dt>例句</dt><dd>二月乍暖還寒，出門記得帶多件外套。</dd><dt>記法</dt><dd>⚠ 易錯讀音：「還」唔讀 waan6，要讀 waan4。</dd></dl>
+    <p><span class="chip">默書第 5 題</span></p></article>
+<article class="card idiom-card" id="d6"><h3><span class="idiom">食不知味</span> <span class="jyutping">sik6 bat1 zi1 mei6</span> <span class="chip">心境狀態</span></h3>
+    <p><b>意思：</b>食嘢都唔知味道。形容心事重重、專心唔到，或者憂慮到冇胃口。</p>
+    <dl><dt>字面</dt><dd>食而不知其味：心不在焉。</dd><dt>出處</dt><dd>《禮記·大學》：「心不在焉，視而不見，聽而不聞，食而不知其味。」</dd><dt>例句</dt><dd>等放榜嗰幾日，佢食不知味，瞓都瞓唔好。</dd><dt>記法</dt><dd>近義：味同嚼蠟（食物本身無味）；食不知味係心境問題。</dd></dl>
+    <p><span class="chip">默書第 6 題</span></p></article>
+<article class="card idiom-card" id="d7"><h3><span class="idiom">別有天地</span> <span class="jyutping">bit6 jau5 tin1 dei6</span> <span class="chip">景象氣候</span></h3>
+    <p><b>意思：</b>另外有一番境界或景象，形容景色或境地與別不同，令人驚喜。</p>
+    <dl><dt>字面</dt><dd>別：另外；天地：境界、世界。</dd><dt>出處</dt><dd>李白《山中問答》：「別有天地非人間。」</dd><dt>例句</dt><dd>穿過窄巷，眼前別有天地，竟然有個清幽庭園。</dd><dt>記法</dt><dd>近義：別有洞天（多指山水勝境）。</dd></dl>
+    <p><span class="chip">默書第 7 題</span></p></article>
+<article class="card idiom-card" id="d8"><h3><span class="idiom">驚弓之鳥</span> <span class="jyutping">ging1 gung1 zi1 niu5</span> <span class="chip">心境狀態</span></h3>
+    <p><b>意思：</b>被弓箭嚇怕嘅鳥，聽到弓弦聲就驚。比喻受過驚嚇，遇到少少動靜就害怕嘅人。</p>
+    <dl><dt>字面</dt><dd>曾經中箭受驚嘅鳥。</dd><dt>出處</dt><dd>《戰國策·楚策四》更羸不用箭，拉弓就令傷鳥墮下。</dd><dt>例句</dt><dd>經歷過一次意外之後，佢變成驚弓之鳥。</dd><dt>記法</dt><dd>近義：一朝被蛇咬，十年怕草繩。</dd></dl>
+    <p><span class="chip">默書第 8 題</span></p></article>
+<article class="card idiom-card" id="d9"><h3><span class="idiom">知過必改</span> <span class="jyutping">zi1 gwo3 bit1 goi2</span> <span class="chip">處事道理</span></h3>
+    <p><b>意思：</b>知道自己有錯，就一定要改正。</p>
+    <dl><dt>字面</dt><dd>知過：知道過錯；必改：必須改正。</dd><dt>出處</dt><dd>語本《論語·學而》：「過，則勿憚改。」</dd><dt>例句</dt><dd>知過必改，係一個人進步嘅開始。</dd><dt>記法</dt><dd>近義：改過自新、從善如流。</dd></dl>
+    <p><span class="chip">默書第 9 題</span></p></article>
+<article class="card idiom-card" id="d10"><h3><span class="idiom">柳暗花明</span> <span class="jyutping">lau5 am3 faa1 ming4</span> <span class="chip">景象氣候</span></h3>
+    <p><b>意思：</b>柳樹濃蔭、花色明麗嘅景象；比喻困境之中出現轉機，希望在前。</p>
+    <dl><dt>字面</dt><dd>暗柳與明花對照；前路忽然開朗。</dd><dt>出處</dt><dd>陸游《遊山西村》：「柳暗花明又一村。」</dd><dt>例句</dt><dd>本來以為冇希望，點知柳暗花明，事情有咗轉機。</dd><dt>記法</dt><dd>常用全句「柳暗花明又一村」。</dd></dl>
+    <p><span class="chip">默書第 10 題</span></p></article>
+</div></section>
+<section id="tips"><div class="sec-head"><span class="no">四</span><h2>易錯位</h2></div>
+<div class="card"><ul>
+<li><b>乍暖還寒</b>：「還」讀 <b>waan4</b>，唔係 waan6。</li>
+<li><b>望洋興歎</b>：「興」讀 <b>hing1</b>；唔好寫成「望羊興嘆」。</li>
+<li><b>勢不兩立</b>：係「兩」唔係「兩」之外嘅錯字 — 「立」唔好寫成「站」。</li>
+<li><b>食不知味</b>：係心境問題（心不在焉），唔係食物真係冇味。</li>
+<li><b>柳暗花明</b>：常用全句「柳暗花明又一村」，默書只寫四字成語。</li>
+<li><b>杯弓蛇影 / 驚弓之鳥</b>：兩個都同「弓」有關 — 前者疑神疑鬼，後者受過驚嚇。</li>
+</ul></div></section>
+<p style="color:var(--muted);font-size:.9rem">來源：S2T1_中文科_成語默書.pdf（印字版，忽略手寫答案）＋《中文成語溫習精讀 HTML 檔 (1).html》釋義資料。樣式參照《回家精讀 HTML（修復版）》。</p>
+</main></body></html>
