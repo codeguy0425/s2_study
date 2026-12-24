@@ -1,0 +1,1710 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中二中文上期考試複習 — 虛詞、課文、語文運用</title>
+<style>
+:root {
+  --accent: #2563eb;
+  --accent-light: #dbeafe;
+  --green: #16a34a;
+  --green-light: #dcfce7;
+  --red: #dc2626;
+  --red-light: #fee2e2;
+  --purple: #7c3aed;
+  --purple-light: #f3e8ff;
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --text: #1e293b;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --orange: #ea580c;
+  --orange-light: #fff7ed;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+}
+.header {
+  background: linear-gradient(135deg, #1e3a5f 0%, #7c3aed 100%);
+  color: white;
+  text-align: center;
+  padding: 2rem 1rem;
+}
+.header h1 { font-size: 1.8rem; margin-bottom: 0.3rem; }
+.header p { opacity: 0.85; font-size: 0.95rem; }
+.tabs {
+  display: flex;
+  gap: 0;
+  background: white;
+  border-bottom: 2px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  overflow-x: auto;
+}
+.tab-btn {
+  padding: 0.8rem 1.5rem;
+  border: none;
+  background: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--muted);
+  border-bottom: 3px solid transparent;
+  white-space: nowrap;
+  transition: all 0.2s;
+}
+.tab-btn:hover { color: var(--accent); background: var(--accent-light); }
+.tab-btn.active { color: var(--purple); border-bottom-color: var(--purple); }
+.content { max-width: 900px; margin: 0 auto; padding: 1.5rem 1rem; }
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+/* Section headers */
+.section { margin-bottom: 2rem; }
+.section h2 {
+  font-size: 1.3rem;
+  color: var(--purple);
+  margin-bottom: 1rem;
+  padding: 0.5rem 1rem;
+  background: var(--purple-light);
+  border-radius: 8px;
+  border-left: 4px solid var(--purple);
+}
+.section h3 {
+  font-size: 1.1rem;
+  color: var(--accent);
+  margin: 1rem 0 0.5rem;
+}
+
+/* Cards */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.2rem;
+  margin-bottom: 1rem;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+.card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+
+/* Knowledge blocks */
+.know-block {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.2rem;
+  margin-bottom: 1.2rem;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+.know-block h3 {
+  font-size: 1.15rem;
+  color: var(--purple);
+  margin-bottom: 0.8rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.know-block h3 .char {
+  font-size: 1.5rem;
+  background: var(--purple);
+  color: white;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.usage {
+  margin: 0.6rem 0;
+  padding: 0.7rem 1rem;
+  background: var(--bg);
+  border-radius: 8px;
+  border-left: 3px solid var(--accent);
+}
+.usage-label {
+  font-weight: 700;
+  color: var(--accent);
+  font-size: 0.9rem;
+}
+.example {
+  margin: 0.4rem 0 0.4rem 1.2rem;
+  padding: 0.5rem 0.8rem;
+  background: var(--orange-light);
+  border-radius: 6px;
+  font-size: 0.92rem;
+}
+.example .source {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+.translation {
+  font-size: 0.88rem;
+  color: var(--muted);
+  margin-top: 0.3rem;
+  font-style: italic;
+}
+
+/* Quiz cards */
+.quiz-section { margin-bottom: 2rem; }
+.quiz-section h2 {
+  font-size: 1.2rem;
+  color: var(--purple);
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--purple-light);
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.2rem;
+  margin-bottom: 1rem;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.6rem;
+}
+.q-num {
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: white;
+  background: var(--purple);
+  padding: 0.15rem 0.6rem;
+  border-radius: 20px;
+}
+.tag {
+  font-size: 0.75rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 20px;
+  font-weight: 600;
+}
+.tag-fill { background: #fef3c7; color: #92400e; }
+.tag-mcq { background: #e0e7ff; color: #3730a3; }
+.tag-match { background: #fce7f3; color: #9d174d; }
+
+.question { font-size: 1rem; margin-bottom: 0.8rem; }
+.sentence {
+  font-size: 0.95rem;
+  color: var(--muted);
+  background: var(--bg);
+  padding: 0.5rem 0.8rem;
+  border-radius: 8px;
+  margin: 0.4rem 0;
+  border-left: 3px solid var(--accent);
+}
+
+.answer-box {
+  margin: 0.6rem 0;
+  padding: 0.7rem 1rem;
+  border-radius: 8px;
+  font-size: 0.95rem;
+}
+.answer-correct {
+  background: var(--green-light);
+  border: 1px solid var(--green);
+  color: #166534;
+}
+.answer-wrong {
+  background: var(--red-light);
+  border: 1px solid var(--red);
+  color: #991b1b;
+}
+.mcq-options { list-style: none; margin: 0.5rem 0; }
+.mcq-options li {
+  padding: 0.4rem 0.8rem;
+  margin: 0.25rem 0;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.mcq-options li.correct-choice {
+  background: var(--green-light);
+  font-weight: 600;
+}
+.mcq-options li.wrong-choice {
+  background: var(--red-light);
+  text-decoration: line-through;
+}
+.mcq-options li .checkbox {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  border: 2px solid #ccc;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 0.8rem;
+}
+.mcq-options li.correct-choice .checkbox {
+  border-color: var(--green);
+  background: var(--green);
+  color: white;
+}
+.mcq-options li.wrong-choice .checkbox {
+  border-color: var(--red);
+  background: var(--red);
+  color: white;
+}
+
+/* Study mode */
+.study-mode .card .answer-box,
+.study-mode .card .mcq-options { display: none; }
+.study-mode .card .reveal-btn {
+  display: inline-block;
+}
+.reveal-btn {
+  display: none;
+  padding: 0.4rem 1rem;
+  background: var(--purple);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  margin-top: 0.5rem;
+}
+.reveal-btn:hover { opacity: 0.9; }
+
+/* Controls */
+.controls {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+.ctrl-btn {
+  padding: 0.5rem 1.2rem;
+  border: 2px solid var(--purple);
+  background: white;
+  color: var(--purple);
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all 0.2s;
+}
+.ctrl-btn:hover, .ctrl-btn.active {
+  background: var(--purple);
+  color: white;
+}
+
+/* Tables */
+.info-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.8rem 0;
+  font-size: 0.9rem;
+}
+.info-table th {
+  background: var(--purple-light);
+  color: var(--purple);
+  padding: 0.6rem 0.8rem;
+  text-align: left;
+  font-weight: 600;
+  border: 1px solid var(--border);
+}
+.info-table td {
+  padding: 0.5rem 0.8rem;
+  border: 1px solid var(--border);
+  vertical-align: top;
+}
+.info-table tr:nth-child(even) { background: #f8fafc; }
+
+/* Summary */
+.summary {
+  background: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+  border: 2px solid var(--border);
+}
+.summary h3 { color: var(--purple); margin-bottom: 0.8rem; }
+.score-bar {
+  height: 24px;
+  background: var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 0.5rem 0;
+}
+.score-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--green), #22c55e);
+  border-radius: 12px;
+  transition: width 0.5s;
+}
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 0.8rem;
+  margin-top: 1rem;
+}
+.stat-box {
+  text-align: center;
+  padding: 0.8rem;
+  background: var(--bg);
+  border-radius: 8px;
+}
+.stat-box .num { font-size: 1.5rem; font-weight: 700; color: var(--purple); }
+.stat-box .label { font-size: 0.8rem; color: var(--muted); }
+
+/* Quick reference */
+.quick-ref {
+  background: linear-gradient(135deg, #fef3c7, #fff7ed);
+  border: 2px solid #f59e0b;
+  border-radius: 12px;
+  padding: 1.2rem;
+  margin-bottom: 1.5rem;
+}
+.quick-ref h3 { color: #92400e; margin-bottom: 0.8rem; }
+.ref-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0.8rem;
+}
+.ref-item {
+  background: white;
+  border-radius: 8px;
+  padding: 0.8rem;
+  border: 1px solid #fde68a;
+}
+.ref-item .char-label {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #92400e;
+}
+.ref-item .meanings {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-top: 0.3rem;
+}
+
+/* Tips */
+.tip {
+  background: var(--green-light);
+  border: 1px solid var(--green);
+  border-radius: 8px;
+  padding: 0.8rem 1rem;
+  margin: 0.8rem 0;
+  font-size: 0.9rem;
+}
+.tip::before { content: "💡 "; }
+.warning {
+  background: var(--red-light);
+  border: 1px solid var(--red);
+  border-radius: 8px;
+  padding: 0.8rem 1rem;
+  margin: 0.8rem 0;
+  font-size: 0.9rem;
+}
+.warning::before { content: "⚠️ "; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>📝 中二中文上期考試複習</h1>
+  <p>虛詞 · 課文知識 · 語文運用 · 文言詞彙 · 實用文</p>
+</div>
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="showTab('xuci')">虛詞</button>
+  <button class="tab-btn" onclick="showTab('course')">課文知識</button>
+  <button class="tab-btn" onclick="showTab('vocab')">語文運用</button>
+  <button class="tab-btn" onclick="showTab('quiz')">測驗練習</button>
+  <button class="tab-btn" onclick="showTab('summary')">考試攻略</button>
+</div>
+
+<div class="content">
+
+<!-- ==================== 虛詞 ==================== -->
+<div id="xuci" class="tab-content active">
+
+<h2 class="section"><span style="font-size:1.2rem">📚 虛詞速查</span></h2>
+
+<div class="quick-ref">
+  <h3>🔑 虛詞一覽</h3>
+  <div class="ref-grid">
+    <div class="ref-item">
+      <div class="char-label">乃</div>
+      <div class="meanings">副詞 / 連詞 / 動詞<br>於是、才、竟然、是</div>
+    </div>
+    <div class="ref-item">
+      <div class="char-label">莫</div>
+      <div class="meanings">代詞 / 副詞<br>沒有誰/甚麼、不、不要</div>
+    </div>
+    <div class="ref-item">
+      <div class="char-label">因</div>
+      <div class="meanings">介詞 / 連詞 / 動詞<br>憑藉、趁、於是、根據</div>
+    </div>
+    <div class="ref-item">
+      <div class="char-label">為</div>
+      <div class="meanings">動詞 / 介詞<br>是、做、給、為了、被</div>
+    </div>
+    <div class="ref-item">
+      <div class="char-label">與</div>
+      <div class="meanings">介詞 / 連詞 / 語氣詞<br>和、跟、同、參與、嗎</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 乃 ===== -->
+<div class="know-block">
+  <h3><span class="char">乃</span> 乃</h3>
+  <p>「乃」字可作<strong>副詞、連詞、動詞</strong>用，主要有以下三種用法。</p>
+
+  <div class="usage">
+    <div class="usage-label">① 表示順承關係（副詞）</div>
+    <p>可譯為<strong>「就」、「於是」、「才」、「然後」</strong>等。</p>
+    <div class="example">
+      秦追軍至關，已後孟嘗君出，<strong>乃</strong>還。
+      <div class="source">（司馬遷《孟嘗君列傳》）</div>
+      <div class="translation">（秦國追兵果然趕到函谷關，已落後於孟嘗君出關的時間，<strong>就</strong>撤退了。）</div>
+    </div>
+  </div>
+
+  <div class="usage">
+    <div class="usage-label">② 表示轉折關係（副詞）</div>
+    <p>可譯為<strong>「卻」、「竟然」</strong>等。</p>
+    <div class="example">
+      問今是何世，<strong>乃</strong>不知有漢，無論魏、晉。
+      <div class="source">（陶淵明《桃花源記》）</div>
+      <div class="translation">（他們問起外面如今是甚麼世代，<strong>竟然</strong>不知道有漢朝，更不用說魏、晉了。）</div>
+    </div>
+  </div>
+
+  <div class="usage">
+    <div class="usage-label">③ 用在判斷句中，表示確認（副詞/動詞）</div>
+    <p>可譯為<strong>「是」、「就是」</strong>等。</p>
+    <div class="example">
+      後有人告操曰：「此<strong>乃</strong>楊修之所教也。」
+      <div class="source">（羅貫中《楊修之死》）</div>
+      <div class="translation">（後來有人告訴曹操說：「<strong>這（就是）</strong>楊修教他（曹植）的。」）</div>
+    </div>
+  </div>
+
+  <div class="tip">記憶口訣：<strong>「乃」有三用——順承「就/於是」，轉折「卻/竟然」，判斷「是/就是」。</strong></div>
+</div>
+
+<!-- ===== 莫 ===== -->
+<div class="know-block">
+  <h3><span class="char">莫</span> 莫</h3>
+  <p>「莫」字一般用作<strong>代詞或副詞</strong>，以下是常見的用法。</p>
+
+  <div class="usage">
+    <div class="usage-label">① 作代詞（相當於「沒有誰」、「沒有甚麼」）</div>
+    <div class="example">
+      孟嘗君患之，遍問客，<strong>莫</strong>能對。
+      <div class="source">（司馬遷《孟嘗君列傳》）</div>
+      <div class="translation">（孟嘗君擔心這件事，問了全部門客，<strong>沒有誰</strong>有應對的辦法。）</div>
+    </div>
+    <div class="example">
+      秦之號令賞罰，地形利害，天下<strong>莫</strong>若也。
+      <div class="source">（《韓非子·初見秦》）</div>
+      <div class="translation">（秦國的法令賞罰、地形的便利，天下<strong>沒有甚麼（國家）</strong>比得上。）</div>
+    </div>
+  </div>
+
+  <div class="usage">
+    <div class="usage-label">② 作副詞（表示否定，相當於「不」、「不要」）</div>
+    <div class="example">
+      且至言忤耳而倒於心，非賢聖<strong>莫</strong>能聽，願大王熟察之也。
+      <div class="source">（《韓非子·難言》）</div>
+      <div class="translation">（而且真實的話聽來逆耳而使人心裡不快，不是賢聖是<strong>不</strong>能接受的，願大王仔細思考這一點。）</div>
+    </div>
+    <div class="example">
+      我兒，我兒，五分便救人，一錢<strong>莫</strong>救人。
+      <div class="source">（馮夢龍《廣笑府·貪吾》）</div>
+      <div class="translation">（我兒，我兒，五分就救人，一錢就<strong>不要</strong>救了。）</div>
+    </div>
+  </div>
+
+  <div class="tip">記憶口訣：<strong>「莫」分兩類——代詞「沒有誰/甚麼」，副詞「不/不要」。</strong></div>
+</div>
+
+<!-- ===== 因 ===== -->
+<div class="know-block">
+  <h3><span class="char">因</span> 因</h3>
+  <p>「因」主要有以下三種用法。</p>
+
+  <div class="usage">
+    <div class="usage-label">① 用作介詞（表示依靠、憑藉等）</div>
+    <div class="example">
+      <strong>因</strong>利乘便，宰割天下，分裂山河。
+      <div class="source">（賈誼《過秦論》）</div>
+      <div class="translation">（（秦國）<strong>憑藉</strong>有利的形勢和條件，侵略各國，分割天下的土地。）</div>
+    </div>
+    <div class="example">
+      今殺相如，終不能得璧也，而絕秦趙之驩，不如<strong>因</strong>而厚遇之。
+      <div class="source">（司馬遷《史記·廉頗藺相如列傳》）</div>
+      <div class="translation">（現在殺死藺相如，還是得不到寶玉，反而斷絕了秦趙兩國的交情，不如<strong>趁此</strong>對他加厚禮遇。）</div>
+    </div>
+  </div>
+
+  <div class="usage">
+    <div class="usage-label">② 作連詞（可譯為「於是」、「就」）</div>
+    <div class="example">
+      四望皎然，<strong>因</strong>起仿徨，詠左思《招隱詩》。
+      <div class="source">（劉義慶《王子猷雪夜訪戴》）</div>
+      <div class="translation">（眺望四周，一片皎潔，<strong>於是</strong>起身徘徊，朗誦左思的《招隱詩》。）</div>
+    </div>
+  </div>
+
+  <div class="usage">
+    <div class="usage-label">③ 作動詞（可譯為「根據」、「沿襲」、「承繼」等）</div>
+    <div class="example">
+      孝公既沒，惠文、武、昭襄蒙故業，<strong>因</strong>遺策。
+      <div class="source">（賈誼《過秦論》）</div>
+      <div class="translation">（孝公死後，惠文王、武王、昭襄王承接已有的基業，<strong>沿襲</strong>前代的策略。）</div>
+    </div>
+  </div>
+
+  <div class="tip">記憶口訣：<strong>「因」有三用——介詞「憑藉/趁」，連詞「於是」，動詞「沿襲/根據」。</strong></div>
+</div>
+
+<!-- ===== 為 ===== -->
+<div class="know-block">
+  <h3><span class="char">為</span> 為</h3>
+  <p>「為」字的用途很廣泛，以下是常見的用法。</p>
+
+  <div class="usage">
+    <div class="usage-label">① 用作動詞</div>
+    <p><strong>a. 表示判斷或陳述，可譯為「是」。</strong></p>
+    <div class="example">
+      博胡林相距較遠，<strong>為</strong>西人避暑所居，霧閣雲窗，窮極華美。
+      <div class="source">（王韜《物外清遊》）</div>
+      <div class="translation">（博胡林距離（中環）較遠，<strong>是</strong>西人避暑的居地。）</div>
+    </div>
+    <p><strong>b. 有「當作」、「作為」的意思。</strong></p>
+    <div class="example">
+      家貧，拾薪為燭，誦習連旦，不寐。
+      <div class="source">（《岳飛之少年時代》）</div>
+      <div class="translation">（岳飛家境貧窮，常要撿拾些柴薪<strong>作為</strong>蠟燭來生火照明，讀書直到天亮，不睡覺。）</div>
+    </div>
+    <p><strong>c. 表示動作、行為，可譯為「做」、「當」、「變成」等。</strong></p>
+    <div class="example">
+      晏子怪而問之，御以實對。晏子薦以<strong>為</strong>大夫。
+      <div class="source">（司馬遷《御人之妻》）</div>
+      <div class="translation">（晏子感到奇怪，便問他怎麼回事，車夫如實相告。晏子就推薦他<strong>做</strong>大夫。）</div>
+    </div>
+  </div>
+
+  <div class="usage">
+    <div class="usage-label">② 用作介詞</div>
+    <p><strong>a. 表示動作的對象，可譯為「給」、「向」、「對於」、「跟」、「同」、「和」等。</strong></p>
+    <div class="example">
+      便法異日得<strong>為</strong>時用，其殉國死義乎？
+      <div class="source">（岳飛《少年時代》）</div>
+      <div class="translation">（假使你將來能夠給<strong>當</strong>政者重用，你會為國家捐軀，<strong>為</strong>正義犧牲嗎？）</div>
+    </div>
+    <p><strong>b. 表示動作、行為的原因，可譯為「因為」。</strong></p>
+    <div class="example">
+      盤庚不<strong>為</strong>怨者故改其度。
+      <div class="source">（王安石《答司馬諫議書》）</div>
+      <div class="translation">（盤庚不會<strong>因為</strong>埋怨他的人而改變自己的法度。）</div>
+    </div>
+    <p><strong>c. 用作語氣詞，表示疑問，可譯為「呢」。</strong></p>
+    <div class="example">
+      一室之不治，何以天下國家<strong>為</strong>？
+      <div class="source">（劉基《習慣說》）</div>
+      <div class="translation">（一個房子也整理不好，憑甚麼處理國家大事<strong>呢</strong>？）</div>
+    </div>
+  </div>
+
+  <div class="warning">注意：「為」可以譯為「是」、「做」、「給」、「因為」、「被」等，要視乎上下文判斷！</div>
+</div>
+
+<!-- ===== 與 ===== -->
+<div class="know-block">
+  <h3><span class="char">與</span> 與</h3>
+  <p>「與」主要有以下三種用法。</p>
+
+  <div class="usage">
+    <div class="usage-label">① 作介詞</div>
+    <p><strong>a. 介紹動作所涉及的對象，可譯為「和」、「跟」、「同」。</strong></p>
+    <div class="example">
+      余羈旅香港，閉門日多，罕<strong>與</strong>通人名士交接。
+      <div class="source">（王韜《物外清遊》）</div>
+      <div class="translation">（我旅居香港時，經常留在家中，<strong>少跟</strong>學識淵博或享負盛名的人交往。）</div>
+    </div>
+    <p><strong>b. 介紹比較的對象，可譯為「跟……相比」。</strong></p>
+    <div class="example">
+      報秦之所得，<strong>與</strong>戰勝而得者，其實百倍。
+      <div class="source">（蘇洵《六國論》）</div>
+      <div class="translation">（秦國因六國割地相贈所得的土地，<strong>跟</strong>戰勝而佔領的土地相比，實際上超過百倍。）</div>
+    </div>
+  </div>
+
+  <div class="usage">
+    <div class="usage-label">② 作連詞（連接詞與詞，或短語與短語，可譯為「和」）</div>
+    <div class="example">
+      富<strong>與</strong>貴，是人之所欲也，不以其道得之，不處也。
+      <div class="source">（《論語·里仁》）</div>
+      <div class="translation">（富有<strong>和</strong>尊貴是人人都希望得到的，如果不是用正當的方法取得，也不願意接受。）</div>
+    </div>
+  </div>
+
+  <div class="usage">
+    <div class="usage-label">③ 作語氣詞（通「歟」，可譯為「嗎」、「呢」、「啊」、「吧」等）</div>
+    <div class="example">
+      孝弟也者，其為仁之本<strong>與</strong>！
+      <div class="source">（《論語·學而》）</div>
+      <div class="translation">（孝順父母，敬愛兄弟，這就是「仁」的基礎<strong>吧</strong>！）</div>
+    </div>
+    <div class="example">
+      而君（安陵君）逆寡人者，輕寡人<strong>與</strong>？
+      <div class="source">（《戰國策·魏策》）</div>
+      <div class="translation">（而安陵君違背我的意願，是他看不起我<strong>嗎</strong>？）</div>
+    </div>
+  </div>
+
+  <div class="tip">記憶口訣：<strong>「與」有三用——介詞「跟/和」，連詞「和」，語氣詞「嗎/呢」。</strong></div>
+</div>
+
+</div>
+
+<!-- ==================== 課文知識 ==================== -->
+<div id="course" class="tab-content">
+
+<h2 class="section"><span style="font-size:1.2rem">📖 記敘文知識</span></h2>
+
+<!-- 記敘的人稱 -->
+<div class="know-block">
+  <h3>👤 記敘的人稱</h3>
+  <p>指作者敘述事情時採用的身份和角度，主要有第一人稱和第三人稱兩種。</p>
+
+  <table class="info-table">
+    <tr><th>人稱</th><th>說明</th></tr>
+    <tr>
+      <td><strong>第一人稱</strong></td>
+      <td>敘述者作品中的「我」（或「我們」）。可以<strong>是</strong>虛構的人物，也<strong>可以</strong>是虛構的人物。由於敘述者「我」的所見所聞、親身經歷，容易給讀者親切可信的感覺。</td>
+    </tr>
+    <tr>
+      <td><strong>第三人稱</strong></td>
+      <td>敘述者並非作品中的「他」人物，而是以旁觀者的角度來敘述。故故事中的人物為「他」（或「他們」）。用旁觀者的角度來寫，可以自由和深入地表達人物的內心世界和敘述事情的來龍去脈。</td>
+    </tr>
+  </table>
+</div>
+
+<!-- 記敘的方法 -->
+<div class="know-block">
+  <h3>📝 記敘的方法</h3>
+
+  <div class="usage">
+    <div class="usage-label">① 順敘法</div>
+    <p>按照事情發生、發展的先後次序來敘述。</p>
+  </div>
+
+  <div class="usage">
+    <div class="usage-label">② 倒敘法</div>
+    <p>先寫事情的結局或某重要情節，然後按時間順序敘述事情的起因和發展。</p>
+  </div>
+
+  <div class="usage">
+    <div class="usage-label">③ 插敘法</div>
+    <p>在敘述的過程中，插入一些與主要情節相關的內容，然後重回原來的敘述。插敘主要有以下兩種作用：</p>
+    <p style="margin-left:1rem;">a. 加深回憶有關的人或事</p>
+    <p style="margin-left:1rem;">b. 補充、解釋有關的片段</p>
+    <p style="margin-left:1rem; font-size:0.88rem; color:var(--muted);">加深關係、深化主題等的作用，在結構上可以避免平鋪直敘，使文章富有變化。</p>
+  </div>
+</div>
+
+<!-- 代入法 -->
+<div class="know-block">
+  <h3>🎭 代入法</h3>
+  <p>我們閱讀時可以運用<strong>代入法</strong>，代入某個人物、角色。想像如果我是他/她，心情會怎樣？遇到他/她的處境，我會怎樣做？會有甚麼反應？代入有色有聲的環境，讓我們更容易投入故事的情節，並體會作者塑造角色的匠心。</p>
+
+  <div class="tip">考試應用：閱讀理解題目問「如果你身處當時的情境，你會有甚麼感受？」就可以用代入法作答——想像自己係故事角色，描述自己嘅感受同想法。</div>
+</div>
+
+<!-- 表示時間的詞語 -->
+<div class="know-block">
+  <h3>⏰ 表示時間的詞語</h3>
+  <p>我們在閱讀文言文時，經常會遇到表示時間的詞語。通過這些詞語，我們更容易掌握時間的推移和事情的發展。</p>
+
+  <div class="usage">
+    <div class="usage-label">① 表示動作、行為已經發生或曾經發生</div>
+    <p>常見的有<strong>「既」、「已」、「始」、「舊」、「昔」、「曾」</strong>等，可譯為<strong>「已經」、「當初」、「曾經」、「從前」</strong>等。</p>
+    <div class="example">
+      始孟嘗君列此二人於賓客，賓客盡羞之。
+      <div class="source">（司馬遷《孟嘗君列傳》）</div>
+      <div class="translation">（<strong>當初</strong>孟嘗君把這兩個人安置在門客中，門客無不因為他們感到羞恥。）</div>
+    </div>
+  </div>
+
+  <div class="usage">
+    <div class="usage-label">② 表示動作、狀態正在進行或持續存在</div>
+    <p>常見的有<strong>「正」、「方」、「適」</strong>等，可譯為<strong>「正在」、「適逢」、「剛剛」</strong>等。</p>
+    <div class="example">
+      舌一吐而二蟲盡為所吞。余年幼方出神，不覺啞然大驚。
+      <div class="source">（沈復《閒情記趣》）</div>
+      <div class="translation">（癩蝦蟆舌頭一吐，就把兩隻小蟲吞掉。我那時年紀小，<strong>正</strong>看得出神，不禁大吃一驚。）</div>
+    </div>
+  </div>
+
+  <div class="usage">
+    <div class="usage-label">③ 表示動作行為將要發生</div>
+    <p>常見的有<strong>「將」、「且」</strong>等，可譯為<strong>「快要」、「將要」</strong>等。</p>
+    <div class="example">
+      日時落後時，東方蒼蒼凉凉，東方是蒼苍凉凉的。
+      <div class="source">（司馬遷《孟嘗君列傳》）</div>
+    </div>
+  </div>
+
+  <div class="usage">
+    <div class="usage-label">④ 表示很短暫的時間</div>
+    <p>常見的有<strong>「俄」、「徙」、「食頃」</strong>、「頃刻」、「未幾」等，可譯為<strong>「一會兒」、「不久」</strong>等。</p>
+    <div class="example">
+      由如食頃，秦追兵至關。
+      <div class="source">（司馬遷《孟嘗君列傳》）</div>
+      <div class="translation">（出關後不久，秦國追兵果然追到了函谷關。）</div>
+    </div>
+  </div>
+
+  <div class="usage">
+    <div class="usage-label">⑤ 表示動作行為很快、很短暫</div>
+    <p>常見的有<strong>「倏」、「遽」、「速」、「達」、「即」</strong>等，可譯為<strong>「很快」、「立即」、「急忙」、「趕快」</strong>等。</p>
+    <div class="example">
+      太守即遣人隨其往，尋核其人一同前往，尋找派人之前留下記號的地方。
+      <div class="source">（陶淵明《桃花源記》）</div>
+    </div>
+  </div>
+</div>
+
+<!-- 古今詞義 -->
+<div class="know-block">
+  <h3>🔄 古今詞義</h3>
+  <p>白話文和文言文一脈相承，有些詞語的詞義，古今如一；有些經過長久的歲月，已有很大的變化。詞義的變化大概有以下幾種情況。</p>
+
+  <div class="usage">
+    <div class="usage-label">① 詞義不變</div>
+    <p>古今詞義沒有變化的，為數不少。</p>
+    <div class="example">
+      <strong>王子猷居山陰。</strong>
+      <div class="source">（劉義慶《王子猷雪夜訪戴》）</div>
+    </div>
+    <div class="example">
+      <strong>濟南有太山</strong>，東有琅邪，西有清河，北有渤海。
+      <div class="source">（《戰國策·齊策》）</div>
+    </div>
+  </div>
+
+  <div class="usage">
+    <div class="usage-label">② 詞義有變</div>
+    <p>有些文言詞語，到現在仍然使用，但一些古義已被淘汰，我們不能用現代通行的意義理解它們。</p>
+    <div class="example">
+      <strong>嬰兒</strong>非有智也，待父母而學者也。（「嬰兒」＝<strong>孩子</strong>）
+      <br><strong>尋病終</strong>。（「尋」＝<strong>不久</strong>）
+      <div class="source">（《韓非子·外儲說左上》／陶淵明《桃花源記》）</div>
+    </div>
+  </div>
+
+  <div class="tip">考試注意：「古义」同「今义」唔同嘅詞語，考試經常考！例如「走」=跑、「淚」=眼淚、「涕」=鼻涕、「父」=父親、「走」=跑。</div>
+</div>
+
+</div>
+
+<!-- ==================== 語文運用 ==================== -->
+<div id="vocab" class="tab-content">
+
+<h2 class="section"><span style="font-size:1.2rem">✏️ 語文運用重點</span></h2>
+
+<div class="know-block">
+  <h3>📌 虛詞辨析練習（乃、莫、因、為、與）</h3>
+
+  <div class="usage">
+    <div class="usage-label">「乃」字練習</div>
+    <table class="info-table">
+      <tr><th>句子</th><th>「乃」的意思</th></tr>
+      <tr><td>（1）翁曰：「以酌油知之。」<strong>乃</strong>取一葫蘆置於地……</td><td>於是、就</td></tr>
+      <tr><td>（2）張助出來還，見之驚云：「此有何神？「<strong>乃</strong>我所種耳。」</td><td>是、就是</td></tr>
+      <tr><td>（3）今子長八尺，<strong>乃</strong>為人僕御，然子之意自以為足……</td><td>卻、竟然</td></tr>
+    </table>
+  </div>
+
+  <div class="usage">
+    <div class="usage-label">「莫」字練習</div>
+    <table class="info-table">
+      <tr><th>句子</th><th>「莫」的意思</th></tr>
+      <tr><td>（1）火艾針藥，<strong>莫</strong>不畢具。</td><td>沒有甚麼（東西）</td></tr>
+      <tr><td>（2）元禮及賓客<strong>莫</strong>不奇之。</td><td>沒有誰</td></tr>
+      <tr><td>（3）初七及下九，嬉戲<strong>莫</strong>相忘。</td><td>不要</td></tr>
+    </table>
+  </div>
+
+  <div class="usage">
+    <div class="usage-label">「因」字練習</div>
+    <table class="info-table">
+      <tr><th>句子</th><th>「因」的意思</th></tr>
+      <tr><td>（1）願見空桑中有土，<strong>因</strong>植種，以餘葉溉灌。</td><td>憑藉、利用（順帶）</td></tr>
+      <tr><td>（2）問一歲餘，張助遠出來還，見之驚云：「此有何神？「<strong>乃</strong>我所種耳。」<strong>因</strong>就所之。</td><td>於是、就</td></tr>
+      <tr><td>（3）……<strong>因</strong>曰：「我亦無他，惟手熟爾。」</td><td>趁此、於是</td></tr>
+      <tr><td>（4）禮者，所以便事也。是以聖人觀其鄉而順宜，<strong>因</strong>其事而制禮……</td><td>根據</td></tr>
+    </table>
+  </div>
+
+  <div class="usage">
+    <div class="usage-label">「為」字練習</div>
+    <table class="info-table">
+      <tr><th>句子</th><th>「為」的意思</th></tr>
+      <tr><td>（1）修又嘗<strong>為</strong>曹植作答教十餘條。</td><td>替、給</td></tr>
+      <tr><td>（2）此中人物云：「不足<strong>為</strong>外人道也。」</td><td>向</td></tr>
+      <tr><td>（3）問渠那得清如許，<strong>為</strong>有源頭活水來。</td><td>因為</td></tr>
+      <tr><td>（4）如今人方<strong>為</strong>刀俎，我<strong>為</strong>魚肉，何辭<strong>為</strong>？</td><td>是 / 是 / 呢</td></tr>
+    </table>
+  </div>
+
+  <div class="usage">
+    <div class="usage-label">「與」字練習</div>
+    <table class="info-table">
+      <tr><th>句子</th><th>「與」的意思</th></tr>
+      <tr><td>（1）又一日，塞北送酥一盒至，操自寫「一合酥」三字於盒上，置之案頭。修入見之，竟取匙<strong>與</strong>眾分食訖。</td><td>跟</td></tr>
+      <tr><td>（2）伯修復說鬼神奇怪事，緣飾之以相恐嚇，姊<strong>與</strong>子皆膽薄……</td><td>和</td></tr>
+      <tr><td>（3）……土人以雉尾裊之，乃採入岳中。沈括《鄜延境內有石油》</td><td>和（與……相雜）</td></tr>
+      <tr><td>（4）將軍方<strong>與</strong>客對弈，見其神格非凡……</td><td>跟、同</td></tr>
+      <tr><td>（5）荆之地方五千里，宋方五百里，此猶文軒之<strong>與</strong>敝輿也。</td><td>跟……相比</td></tr>
+      <tr><td>（6）商君曰：「子不說（喜悅）吾治秦<strong>與</strong>？」</td><td>嗎（語氣詞）</td></tr>
+    </table>
+  </div>
+</div>
+
+<div class="know-block">
+  <h3>🔄 古今詞義辨析</h3>
+
+  <div class="usage">
+    <div class="usage-label">詞語古今異義練習</div>
+    <table class="info-table">
+      <tr><th>詞語</th><th>句子</th><th>古義</th><th>今義</th></tr>
+      <tr><td>父</td><td>阿爷無大兒，木蘭無長兄。（《木蘭辭》）</td><td>父親</td><td>爸爸</td></tr>
+      <tr><td>走</td><td>雄兔腳撲朔，雌兔眼迷離；兩兔傍地走……</td><td>跑</td><td>行走</td></tr>
+      <tr><td>涕</td><td>終日不成章，泣涕零如雨。（《迢迢牽牛星》）</td><td>眼淚</td><td>鼻涕</td></tr>
+      <tr><td>淚</td><td>終日不成章，泣涕零如雨。</td><td>眼淚</td><td>淚水</td></tr>
+    </table>
+  </div>
+
+  <div class="warning">注意：「走」在文言文中是「跑」的意思，不是「行走」！這是考試常見陷阱。</div>
+</div>
+
+<!-- 語法：偏正短語、並列短語 -->
+<div class="know-block">
+  <h3>📐 語法：偏正短語、並列短語</h3>
+  <p>詞和詞組合起來，就構成短語。如果從結構分析，短語可分為<strong>偏正短語</strong>和<strong>並列短語</strong>。</p>
+
+  <div class="usage">
+    <div class="usage-label">① 偏正短語</div>
+    <p>由<strong>中心詞</strong>和<strong>修飾（或限制）</strong>這個中心詞的成分組成。結構上，中心詞是「正」，修飾（或限制）的成分是「偏」。</p>
+    <div class="example">
+      <strong>緊緊地</strong>擁抱（龍應台《回家》）
+      <div class="translation">（「緊緊地」是形容詞，「地」是助詞，合起來修飾中心詞「擁抱」。）</div>
+    </div>
+    <div class="example">
+      一隻<strong>細小的</strong>蟋蟀（龍應台《回家》）
+      <div class="translation">（「一隻」是數詞，「隻」是量詞，「細小」是形容詞，「的」是助詞，合起來修飾中心詞「蟋蟀」。）</div>
+    </div>
+  </div>
+
+  <div class="usage">
+    <div class="usage-label">② 並列短語</div>
+    <p>由兩個或多個<strong>實詞</strong>構成，各實詞之間<strong>沒有修飾（或限制）</strong>和被修飾（或被限制）的關係。因為它們在結構上是並列的，所以稱為並列短語。</p>
+    <div class="example">
+      <strong>黯淡無光</strong>（馮驥才《獻你一束花》）
+      <div class="translation">（「黯淡」和「無光」兩個詞語之間沒有修飾和被修飾的關係。）</div>
+    </div>
+    <div class="example">
+      <strong>潔白嫺靜</strong>（馮驥才《獻你一束花》）
+      <div class="translation">（「潔白」和「嫺靜」兩個詞語之間沒有修飾和被修飾的關係。）</div>
+    </div>
+  </div>
+</div>
+
+<!-- 修辭：借代 -->
+<div class="know-block">
+  <h3>🔄 修辭：借代</h3>
+  <p>不直接說出要說的人或事物，而<strong>借用與人或事物的局部、特徵有密切關係的東西</strong>來代替人或事物的修辭手法，就是借代。借代可使語言生動，並能引發讀者聯想，加深讀者的印象。</p>
+
+  <div class="example" style="margin:0.8rem 0;">
+    例 1：與<strong>肩挑</strong>貿易，毋佔便宜。（琦君《農》）
+    <div class="translation">（以「肩挑」借代付出勞力賺取金錢的人。）</div>
+  </div>
+  <div class="example" style="margin:0.8rem 0;">
+    例 2：青蟲不易捕，<strong>黃口</strong>無飽期。（白居易《燕詩》）
+    <div class="translation">（初生小燕子的嘴呈黃色，以「黃口」借代雛燕。）</div>
+  </div>
+
+  <div class="tip">借代 vs 借喻：借代的本體和借體之間有<b>實在的關係</b>，而借喻的本體和喻體之間具有<b>相似的地方</b>。借代的本體和借體之間不能以「像」字來表示它們的關係，而借喻的本體和喻體之間則可以。</div>
+</div>
+
+<!-- 修辭：引用 -->
+<div class="know-block">
+  <h3>📢 修辭：引用</h3>
+  <p>文章中引用別人的話或成語、諺語、典故等來加強表達效果的修辭手法，叫做引用。引用可加強文章的說服力，使語言精練、含蓄。引用一般分為<strong>明引</strong>和<strong>暗引</strong>。</p>
+
+  <div class="usage">
+    <div class="usage-label">① 明引</div>
+    <p>多註明出處，一般用引號標示。</p>
+    <div class="example">
+      「與肩挑貿易，毋佔便宜。」明指出（琦君《農》）
+      <div class="source">（引自《治家格言》）</div>
+    </div>
+  </div>
+
+  <div class="usage">
+    <div class="usage-label">② 暗引</div>
+    <p>不註明出處，不以引號標示，把引用的內容融入自己的文字之中。</p>
+    <div class="example">
+      那些只會乾坐着不斷埋怨的人，最終是不會成功的。千里之行，始於足下。我們還是站起來，積極面對困難吧！
+      <div class="source">（引自《老子》第六十四章）</div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<!-- 語法：句子的主要成分（一）：主語和謂語 -->
+<div class="know-block">
+  <h3>📐 語法：句子的主要成分（一）：主語和謂語</h3>
+  <p>主語和謂語都是句子的主要成分。主語是謂語的陳述對象，謂語則是對主語的陳述。大部分實詞和短語都可以作主語或謂語。</p>
+
+  <div class="usage">
+    <div class="usage-label">例句分析</div>
+    <div class="example">
+      <strong>他</strong>▲ 買 <strong>了白糖回來</strong>●（胡適《差不多先生傳》）
+      <div class="translation">（▲代表主語，●代表謂語）</div>
+    </div>
+    <div class="example">
+      <strong>親戚家的五阿爹</strong>▲ 來 <strong>找我了</strong>●（豐子愷《賴六伯》）
+      <div class="translation">（「親戚家的五阿爹」是主語，「來找我了」是謂語）</div>
+    </div>
+  </div>
+
+  <div class="tip">考試應用：閱讀理解或語法題中，要求指出句子的主語或謂語。主語通常是動作的發出者或陳述對象；謂語則是對主語的陳述（動詞、形容詞或短語）。</div>
+</div>
+
+<!-- 語法：句子的主要成分（二）：動詞、賓語和雙賓語 -->
+<div class="know-block">
+  <h3>📐 語法：句子的主要成分（二）：動詞、賓語和雙賓語</h3>
+  <p>在這個單元，我們會認識動詞、賓語和雙賓語的搭配方式。</p>
+
+  <div class="usage">
+    <div class="usage-label">一、動詞和賓語</div>
+    <p>動詞是用來表示動作、行為、存在、變化、心理活動、使令、可能、意願、趨向、判斷的詞語。賓語一般放在動詞後面，是被動詞支配的詞語或短語，多表示動作、行為的對象，或動作、行為的結果。</p>
+    <div class="example">
+      我們<strong>走進</strong>橫街（也斯《在風中》）
+      <div class="translation">（「走進」是動詞，「橫街」是表示行為對象的賓語。）</div>
+    </div>
+    <div class="example">
+      爭執的結果只是由廖仲愷等幾個比較熟悉的同志在住所辦了<strong>兩桌簡單的酒菜</strong>。（馬庚存《平民總統孫中山》）
+      <div class="translation">（「辦」是動詞，「兩桌簡單的酒菜」是表示行為結果的賓語。）</div>
+    </div>
+  </div>
+
+  <div class="usage">
+    <div class="usage-label">二、動詞和雙賓語</div>
+    <p>當動詞同時涉及兩個動作或行為的對象時，句子便出現雙賓語。該兩個賓語往往一個是<strong>人</strong>，一個是<strong>事物或抽象的概念</strong>。</p>
+    <div class="example">
+      雅明初進護士學堂，導師已教導她以人為本的醫療精神。
+      <div class="translation">（「教導」是動詞，「她」和「以人為本的醫療精神」是雙賓語。）</div>
+    </div>
+    <div class="example">
+      「送」是動詞，「妹妹」和「一份生日禮物」是雙賓語。
+      <div class="translation">（「妹妹」是間接賓語，「一份生日禮物」是直接賓語。）</div>
+    </div>
+  </div>
+</div>
+
+<!-- 修辭：排比 -->
+<div class="know-block">
+  <h3>📢 修辭：排比</h3>
+  <p>排比是把<strong>三個或以上結構相同或相似、意思相關、語氣一致</strong>的短語或句子排列在一起的修辭手法。排比的句式均稱，音韻鏗鏘，有助<strong>加強氣勢</strong>，或<strong>加深感情</strong>的表達。</p>
+
+  <div class="example">
+    例 1：燕子去了，有再來的時候；楊柳枯了，有再青的時候；桃花謝了，有再開的時候。（朱自清《匆匆》）
+    <div class="translation">（三個句式相同的分句排列，加強語氣，加深感情。）</div>
+  </div>
+  <div class="example">
+    例 2：差不多先生的相貌，和你和我和都差不多。他有一雙眼睛，但看的不很清楚；有兩隻耳朵，但聽的不很分明；有鼻子和嘴，但他對菸氣和口味都不是很講究；他的腦子也不算，但他的記性卻不很精明，他的思想也不很細密。（胡適《差不多先生傳》）
+    <div class="translation">（多個「有...，但...」句式排比，突出差不多先生粗心大意。）</div>
+  </div>
+</div>
+
+<!-- 修辭：頂真 -->
+<div class="know-block">
+  <h3>🔗 修辭：頂真</h3>
+  <p>利用上文的結尾作為下文的開頭，使前後兩句首尾相接的修辭手法，稱為「<strong>頂真</strong>」、「<strong>聯珠</strong>」。頂真部分可以是字、詞語、短語或句子。</p>
+  <p>運用頂真可以<strong>突出事情的連鎖關係</strong>，使文章語氣連貫，並且給人一種<strong>步步推進</strong>的感覺，能緊緊地吸引讀者閱讀下去。</p>
+
+  <div class="example">
+    例 1：整條街上沒有人，<strong>只有風</strong>，<strong>風</strong>喧嘩，<strong>風</strong>振動，<strong>風</strong>拍打你的臉。（也斯《在風中》）
+    <div class="translation">（「風」字相連，突出風的強勁和氣勢。）</div>
+  </div>
+  <div class="example">
+    例 2：像尖尖的針刺，<strong>刺到臉上</strong>，<strong>刺到</strong>人的耳朵去。（也斯《在風中》）
+    <div class="translation">（「刺」字相連，加強了感覺的遞進。）</div>
+  </div>
+
+  <div class="tip">考試應用：閱讀理解中要求分析頂真的作用，可從「加強氣勢」「加深感情」「突出連鎖關係」「語氣連貫」「步步推進」「吸引讀者」等角度作答。
+<div id="quiz" class="tab-content">
+
+<div class="controls">
+  <button class="ctrl-btn active" onclick="toggleStudyMode('quiz', false)">📖 看答案</button>
+  <button class="ctrl-btn" onclick="toggleStudyMode('quiz', true)">🧠 默想模式</button>
+</div>
+
+<h2 class="quiz-section"><span style="font-size:1.2rem">🧪 虛詞理解題</span></h2>
+
+<!-- Q1 -->
+<div class="card" data-section="quiz">
+  <div class="card-header">
+    <span class="q-num">Q1</span>
+    <span class="tag tag-fill">填補題</span>
+  </div>
+  <div class="question">解釋以下句子中的「<strong>乃</strong>」字：</div>
+  <div class="sentence">「翁曰：『以酌油知之。』乃取一葫蘆置於地，以錢覆其口。」</div>
+  <button class="reveal-btn" onclick="this.nextElementSibling.style.display='block'; this.style.display='none';">查看答案</button>
+  <div class="answer-box answer-correct" style="display:none;">✓ 答案：<strong>於是、就</strong>（順承關係）</div>
+</div>
+
+<!-- Q2 -->
+<div class="card" data-section="quiz">
+  <div class="card-header">
+    <span class="q-num">Q2</span>
+    <span class="tag tag-fill">填補題</span>
+  </div>
+  <div class="question">解釋以下句子中的「<strong>乃</strong>」字：</div>
+  <div class="sentence">「今子長八尺，乃為人僕御，然子之意自以為足。」</div>
+  <button class="reveal-btn" onclick="this.nextElementSibling.style.display='block'; this.style.display='none';">查看答案</button>
+  <div class="answer-box answer-correct" style="display:none;">✓ 答案：<strong>卻、竟然</strong>（轉折關係）</div>
+</div>
+
+<!-- Q3 -->
+<div class="card" data-section="quiz">
+  <div class="card-header">
+    <span class="q-num">Q3</span>
+    <span class="tag tag-fill">填補題</span>
+  </div>
+  <div class="question">解釋以下句子中的「<strong>乃</strong>」字：</div>
+  <div class="sentence">「後有人告操曰：『此乃楊修之所教也。』」</div>
+  <button class="reveal-btn" onclick="this.nextElementSibling.style.display='block'; this.style.display='none';">查看答案</button>
+  <div class="answer-box answer-correct" style="display:none;">✓ 答案：<strong>是、就是</strong>（判斷句）</div>
+</div>
+
+<!-- Q4 -->
+<div class="card" data-section="quiz">
+  <div class="card-header">
+    <span class="q-num">Q4</span>
+    <span class="tag tag-fill">填補題</span>
+  </div>
+  <div class="question">解釋以下句子中的「<strong>莫</strong>」字：</div>
+  <div class="sentence">「孟嘗君患之，遍問客，莫能對。」</div>
+  <button class="reveal-btn" onclick="this.nextElementSibling.style.display='block'; this.style.display='none';">查看答案</button>
+  <div class="answer-box answer-correct" style="display:none;">✓ 答案：<strong>沒有誰</strong>（代詞）</div>
+</div>
+
+<!-- Q5 -->
+<div class="card" data-section="quiz">
+  <div class="card-header">
+    <span class="q-num">Q5</span>
+    <span class="tag tag-fill">填補題</span>
+  </div>
+  <div class="question">解釋以下句子中的「<strong>莫</strong>」字：</div>
+  <div class="sentence">「元禮及賓客莫不奇之。」</div>
+  <button class="reveal-btn" onclick="this.nextElementSibling.style.display='block'; this.style.display='none';">查看答案</button>
+  <div class="answer-box answer-correct" style="display:none;">✓ 答案：<strong>沒有誰</strong>（代詞）</div>
+</div>
+
+<!-- Q6 -->
+<div class="card" data-section="quiz">
+  <div class="card-header">
+    <span class="q-num">Q6</span>
+    <span class="tag tag-fill">填補題</span>
+  </div>
+  <div class="question">解釋以下句子中的「<strong>莫</strong>」字：</div>
+  <div class="sentence">「初七及下九，嬉戲莫相忘。」</div>
+  <button class="reveal-btn" onclick="this.nextElementSibling.style.display='block'; this.style.display='none';">查看答案</button>
+  <div class="answer-box answer-correct" style="display:none;">✓ 答案：<strong>不要</strong>（副詞）</div>
+</div>
+
+<!-- Q7 -->
+<div class="card" data-section="quiz">
+  <div class="card-header">
+    <span class="q-num">Q7</span>
+    <span class="tag tag-fill">填補題</span>
+  </div>
+  <div class="question">解釋以下句子中的「<strong>因</strong>」字：</div>
+  <div class="sentence">「因利乘便，宰割天下，分裂山河。」</div>
+  <button class="reveal-btn" onclick="this.nextElementSibling.style.display='block'; this.style.display='none';">查看答案</button>
+  <div class="answer-box answer-correct" style="display:none;">✓ 答案：<strong>憑藉、依靠</strong>（介詞）</div>
+</div>
+
+<!-- Q8 -->
+<div class="card" data-section="quiz">
+  <div class="card-header">
+    <span class="q-num">Q8</span>
+    <span class="tag tag-fill">填補題</span>
+  </div>
+  <div class="question">解釋以下句子中的「<strong>因</strong>」字：</div>
+  <div class="sentence">「四望皎然，因起仿徨，詠左思《招隱詩》。」</div>
+  <button class="reveal-btn" onclick="this.nextElementSibling.style.display='block'; this.style.display='none';">查看答案</button>
+  <div class="answer-box answer-correct" style="display:none;">✓ 答案：<strong>於是、就</strong>（連詞）</div>
+</div>
+
+<!-- Q9 -->
+<div class="card" data-section="quiz">
+  <div class="card-header">
+    <span class="q-num">Q9</span>
+    <span class="tag tag-fill">填補題</span>
+  </div>
+  <div class="question">解釋以下句子中的「<strong>因</strong>」字：</div>
+  <div class="sentence">「孝公既沒，惠文、武、昭襄蒙故業，因遺策。」</div>
+  <button class="reveal-btn" onclick="this.nextElementSibling.style.display='block'; this.style.display='none';">查看答案</button>
+  <div class="answer-box answer-correct" style="display:none;">✓ 答案：<strong>沿襲、繼承</strong>（動詞）</div>
+</div>
+
+<!-- Q10 -->
+<div class="card" data-section="quiz">
+  <div class="card-header">
+    <span class="q-num">Q10</span>
+    <span class="tag tag-fill">填補題</span>
+  </div>
+  <div class="question">解釋以下句子中的「<strong>為</strong>」字：</div>
+  <div class="sentence">「博胡林相距較遠，為西人避暑所居。」</div>
+  <button class="reveal-btn" onclick="this.nextElementSibling.style.display='block'; this.style.display='none';">查看答案</button>
+  <div class="answer-box answer-correct" style="display:none;">✓ 答案：<strong>是</strong>（判斷）</div>
+</div>
+
+<!-- Q11 -->
+<div class="card" data-section="quiz">
+  <div class="card-header">
+    <span class="q-num">Q11</span>
+    <span class="tag tag-fill">填補題</span>
+  </div>
+  <div class="question">解釋以下句子中的「<strong>為</strong>」字：</div>
+  <div class="sentence">「盤庚不為怨者故改其度。」</div>
+  <button class="reveal-btn" onclick="this.nextElementSibling.style.display='block'; this.style.display='none';">查看答案</button>
+  <div class="answer-box answer-correct" style="display:none;">✓ 答案：<strong>因為</strong>（表原因）</div>
+</div>
+
+<!-- Q12 -->
+<div class="card" data-section="quiz">
+  <div class="card-header">
+    <span class="q-num">Q12</span>
+    <span class="tag tag-fill">填補題</span>
+  </div>
+  <div class="question">解釋以下句子中的「<strong>為</strong>」字：</div>
+  <div class="sentence">「一室之不治，何以天下國家為？」</div>
+  <button class="reveal-btn" onclick="this.nextElementSibling.style.display='block'; this.style.display='none';">查看答案</button>
+  <div class="answer-box answer-correct" style="display:none;">✓ 答案：<strong>呢</strong>（語氣詞，表疑問）</div>
+</div>
+
+<!-- Q13 -->
+<div class="card" data-section="quiz">
+  <div class="card-header">
+    <span class="q-num">Q13</span>
+    <span class="tag tag-fill">填補題</span>
+  </div>
+  <div class="question">解釋以下句子中的「<strong>與</strong>」字：</div>
+  <div class="sentence">「余羈旅香港，閉門日多，罕與通人名士交接。」</div>
+  <button class="reveal-btn" onclick="this.nextElementSibling.style.display='block'; this.style.display='none';">查看答案</button>
+  <div class="answer-box answer-correct" style="display:none;">✓ 答案：<strong>跟、同</strong>（介詞）</div>
+</div>
+
+<!-- Q14 -->
+<div class="card" data-section="quiz">
+  <div class="card-header">
+    <span class="q-num">Q14</span>
+    <span class="tag tag-fill">填補題</span>
+  </div>
+  <div class="question">解釋以下句子中的「<strong>與</strong>」字：</div>
+  <div class="sentence">「富與貴，是人之所欲也。」</div>
+  <button class="reveal-btn" onclick="this.nextElementSibling.style.display='block'; this.style.display='none';">查看答案</button>
+  <div class="answer-box answer-correct" style="display:none;">✓ 答案：<strong>和</strong>（連詞）</div>
+</div>
+
+<!-- Q15 -->
+<div class="card" data-section="quiz">
+  <div class="card-header">
+    <span class="q-num">Q15</span>
+    <span class="tag tag-fill">填補題</span>
+  </div>
+  <div class="question">解釋以下句子中的「<strong>與</strong>」字：</div>
+  <div class="sentence">「而君逆寡人者，輕寡人與？」</div>
+  <button class="reveal-btn" onclick="this.nextElementSibling.style.display='block'; this.style.display='none';">查看答案</button>
+  <div class="answer-box answer-correct" style="display:none;">✓ 答案：<strong>嗎</strong>（語氣詞，通「歟」）</div>
+</div>
+
+<!-- Q16 -->
+<div class="card" data-section="quiz">
+  <div class="card-header">
+    <span class="q-num">Q16</span>
+    <span class="tag tag-match">配對題</span>
+  </div>
+  <div class="question">以下哪兩個句子中的「因」字意思相同？以 ✓ 表示。</div>
+
+  <table class="info-table">
+    <tr><th>句子</th><th>「因」的意思</th></tr>
+    <tr>
+      <td>(1) 願見空桑中有土，<strong>因</strong>植種，以餘葉溉灌。</td>
+      <td>憑藉、利用</td>
+    </tr>
+    <tr>
+      <td>(2) 問一歲餘，張助遠出來還……<strong>因</strong>就所之。</td>
+      <td>於是、就</td>
+    </tr>
+    <tr>
+      <td>(3) ……<strong>因</strong>曰：「我亦無他，惟手熟爾。」</td>
+      <td>趁此、於是</td>
+    </tr>
+    <tr>
+      <td>(4) ……聖人觀其鄉而順宜，<strong>因</strong>其事而制禮……</td>
+      <td>根據</td>
+    </tr>
+  </table>
+
+  <button class="reveal-btn" onclick="this.nextElementSibling.style.display='block'; this.style.display='none';">查看答案</button>
+  <div class="answer-box answer-correct" style="display:none;">
+    ✓ 正確答案：<strong>(2) 和 (3)</strong> 意思相同，都是「於是、就」之意。
+  </div>
+</div>
+
+<!-- Q17 -->
+<div class="card" data-section="quiz">
+  <div class="card-header">
+    <span class="q-num">Q17</span>
+    <span class="tag tag-match">配對題</span>
+  </div>
+  <div class="question">以下哪兩個句子中的「為」字意思相同？</div>
+
+  <table class="info-table">
+    <tr><th>句子</th><th>「為」的意思</th></tr>
+    <tr>
+      <td>(1) 修又嘗<strong>為</strong>曹植作答教十餘條。</td>
+      <td>替、給</td>
+    </tr>
+    <tr>
+      <td>(2) 此中人物云：「不足<strong>為</strong>外人道也。」</td>
+      <td>向</td>
+    </tr>
+    <tr>
+      <td>(3) 問渠那得清如許，<strong>為</strong>有源頭活水來。</td>
+      <td>因為</td>
+    </tr>
+    <tr>
+      <td>(4) 如今人方<strong>為</strong>刀俎，我<strong>為</strong>魚肉，何辭<strong>為</strong>？</td>
+      <td>是 / 是 / 呢</td>
+    </tr>
+  </table>
+
+  <button class="reveal-btn" onclick="this.nextElementSibling.style.display='block'; this.style.display='none';">查看答案</button>
+  <div class="answer-box answer-correct" style="display:none;">
+    ✓ 正確答案：<strong>(4) 中的前兩個「為」字</strong>意思相同，都是「是」之意。
+  </div>
+</div>
+
+<!-- Q18 -->
+<div class="card" data-section="quiz">
+  <div class="card-header">
+    <span class="q-num">Q18</span>
+    <span class="tag tag-match">配對題</span>
+  </div>
+  <div class="question">以下哪兩個句子中的「與」字意思相同？</div>
+
+  <table class="info-table">
+    <tr><th>句子</th><th>「與」的意思</th></tr>
+    <tr>
+      <td>(1) 竟取匙<strong>與</strong>眾分食訖。</td>
+      <td>跟</td>
+    </tr>
+    <tr>
+      <td>(2) 姊<strong>與</strong>子皆膽薄。</td>
+      <td>和</td>
+    </tr>
+    <tr>
+      <td>(3) 將軍方<strong>與</strong>客對弈。</td>
+      <td>跟、同</td>
+    </tr>
+    <tr>
+      <td>(4) 此猶文軒之<strong>與</strong>敝輿也。</td>
+      <td>跟……相比</td>
+    </tr>
+  </table>
+
+  <button class="reveal-btn" onclick="this.nextElementSibling.style.display='block'; this.style.display='none';">查看答案</button>
+  <div class="answer-box answer-correct" style="display:none;">
+    ✓ 正確答案：<strong>(1) 和 (3)</strong> 意思相同，都是「跟、同」（介詞）。
+  </div>
+</div>
+
+<!-- Q19 -->
+<div class="card" data-section="quiz">
+  <div class="card-header">
+    <span class="q-num">Q19</span>
+    <span class="tag tag-match">分類題</span>
+  </div>
+  <div class="question">試指出以下短語是偏正短語，還是並列短語。</div>
+  <table class="info-table">
+    <tr><th>短語</th><th>類型</th></tr>
+    <tr><td>(1) 慷慨解囊</td><td>並列</td></tr>
+    <tr><td>(2) 五臟六腑</td><td>並列</td></tr>
+    <tr><td>(3) 交通規則</td><td>偏正</td></tr>
+    <tr><td>(4) 跌跌撞撞</td><td>並列</td></tr>
+  </table>
+  <button class="reveal-btn" onclick="this.nextElementSibling.style.display='block'; this.style.display='none';">查看答案</button>
+  <div class="answer-box answer-correct" style="display:none;">
+    ✓ 正確答案：<strong>(1)並列 (2)並列 (3)偏正 (4)並列</strong><br>
+    <span class="source">（「慷慨」和「解囊」無修飾關係→並列；「五臟」和「六腑」無修飾關係→並列；「交通」修飾「規則」→偏正；「跌跌」和「撞撞」無修飾關係→並列）</span>
+  </div>
+</div>
+
+<!-- Q20 -->
+<div class="card" data-section="quiz">
+  <div class="card-header">
+    <span class="q-num">Q20</span>
+    <span class="tag tag-match">分類題</span>
+  </div>
+  <div class="question">試指出以下句子中帶 <strong>•</strong> 的部分是偏正短語，還是並列短語。</div>
+  <table class="info-table">
+    <tr><th>句子</th><th>類型</th></tr>
+    <tr><td>(1) 回國時，就在這機場大<strong>•</strong>廳裏，她受到空前<strong>•</strong>熱烈的迎接。</td><td>偏正</td></tr>
+    <tr><td>(2) 直到熱氣漸減，才把它掰開兩邊，<strong>•</strong>細細品嚐。</td><td>偏正</td></tr>
+    <tr><td>(3) 校長領着新老老師走上講台，同學們都<strong>•</strong>起立鞠躬。</td><td>並列</td></tr>
+  </table>
+  <button class="reveal-btn" onclick="this.nextElementSibling.style.display='block'; this.style.display='none';">查看答案</button>
+  <div class="answer-box answer-correct" style="display:none;">
+    ✓ 正確答案：<strong>(1)偏正 (2)偏正 (3)並列</strong><br>
+    <span class="source">（大廳：「大」修飾「廳」→偏正；熱烈：修飾迎接→偏正；細細：修飾品嚐→偏正；起立和鞠躬並列→並列）</span>
+  </div>
+</div>
+
+<!-- Q21 -->
+<div class="card" data-section="quiz">
+  <div class="card-header">
+    <span class="q-num">Q21</span>
+    <span class="tag tag-match">解釋題</span>
+  </div>
+  <div class="question">試寫出以下句子中帶 <strong>•</strong> 部分借代的事物。</div>
+  <table class="info-table">
+    <tr><th>句子</th><th>借代的事物</th></tr>
+    <tr><td>(1) 現在政局不穩，隨時<strong>•</strong>烽煙再起。</td><td>戰爭</td></tr>
+    <tr><td>(2) 一日不見，如隔三<strong>•</strong>秋，媽媽非常掛念第一次遠行的弟弟。</td><td>年</td></tr>
+    <tr><td>(3) 他沒精打采的，原來因為收到大<strong>•</strong>信封。</td><td>離職信</td></tr>
+  </table>
+  <button class="reveal-btn" onclick="this.nextElementSibling.style.display='block'; this.style.display='none';">查看答案</button>
+  <div class="answer-box answer-correct" style="display:none;">
+    ✓ 正確答案：<strong>(1)戰爭 (2)年 (3)離職信</strong><br>
+    <span class="source">（「烽煙」借代戰爭；「秋」借代年；「大信封」借代離職信）</span>
+  </div>
+</div>
+
+<!-- Q22 -->
+<div class="card" data-section="quiz">
+  <div class="card-header">
+    <span class="q-num">Q22</span>
+    <span class="tag tag-match">填補題</span>
+  </div>
+  <div class="question">試找出以下句子中運用了借代的詞語，並寫出借代的事物。</div>
+  <table class="info-table">
+    <tr><th>句子</th><th>運用借代的詞語</th><th>借代的事物</th></tr>
+    <tr><td>那一片孤<strong>•</strong>帆在江水中盪過。</td><td>孤帆</td><td>葉子（船）</td></tr>
+    <tr><td>為了自己和家人需要的麪包，他加倍勤奮工作。</td><td>麪包</td><td>飽飯（生活）</td></tr>
+  </table>
+  <button class="reveal-btn" onclick="this.nextElementSibling.style.display='block'; this.style.display='none';">查看答案</button>
+  <div class="answer-box answer-correct" style="display:none;">
+    ✓ 正確答案：<strong>「孤帆」→船；「麪包」→生活</strong>
+  </div>
+</div>
+
+<!-- Q23 -->
+<div class="card" data-section="quiz">
+  <div class="card-header">
+    <span class="q-num">Q23</span>
+    <span class="tag tag-fill">填句題</span>
+  </div>
+  <div class="question">試造一句運用借代的句子。</div>
+  <button class="reveal-btn" onclick="this.nextElementSibling.style.display='block'; this.style.display='none';">查看答案（範例）</button>
+  <div class="answer-box answer-correct" style="display:none;">
+    ✓ 範例：<strong>「幾個戴帽子的人在公園巡邏。」</strong><br>
+    <span class="source">（「戴帽子的人」借代警察或保安）</span>
+  </div>
+</div>
+
+<!-- Q24 -->
+<div class="card" data-section="quiz">
+  <div class="card-header">
+    <span class="q-num">Q24</span>
+    <span class="tag tag-match">填引文題</span>
+  </div>
+  <div class="question">試把以下代表引用句子的英文字母填在適當的橫線上，完成第(1)至(3)題；然後從A至E項中選出一句引文，造一個句子，完成第(4)題。</div>
+  <table class="info-table" style="margin-bottom:1rem;">
+    <tr><th>字母</th><th>句子</th></tr>
+    <tr><td>A</td><td>牡丹，花之富貴者也（周敦頤《愛蓮說》）</td></tr>
+    <tr><td>B</td><td>人有悲歡離合，月有陰晴圓缺（蘇軾《水調歌頭》）</td></tr>
+    <tr><td>C</td><td>巧者不過習者之門（諺語）</td></tr>
+    <tr><td>D</td><td>寒夜客來茶當酒（杜耒《寒夜》）</td></tr>
+    <tr><td>E</td><td>三人行，必有我師焉（《論語·述而》）</td></tr>
+  </table>
+
+  <table class="info-table">
+    <tr><th>題號</th><th>句子</th><th>答案</th></tr>
+    <tr><td>(1)</td><td>所謂<strong>•</strong>____，只要有恆心，不怕艱苦，努力練習，再難的技藝也能學會。</td><td>C</td></tr>
+    <tr><td>(2)</td><td>「老陳、老李，____，我們邊喝邊聊！」</td><td>D</td></tr>
+    <tr><td>(3)</td><td>古人說：「____。」無怪乎酒家裏多掛上牡丹的圖畫。</td><td>A</td></tr>
+    <tr><td>(4)</td><td>造一句運用引文的句子。</td><td><strong>「三人行，必有我師焉。」我們要多向同學請教。</strong></td></tr>
+  </table>
+
+  <button class="reveal-btn" onclick="this.nextElementSibling.style.display='block'; this.style.display='none';">查看答案</button>
+  <div class="answer-box answer-correct" style="display:none;">
+    ✓ 正確答案：<strong>(1)C (2)D (3)A</strong><br>
+    <span class="source">（(1)巧者不過習者之門→諺語，指巧學的人不過是勤習之門；(2)寒夜客來茶當酒→以茶當酒招待客人；(3)牡丹，花之富貴者也→牡丹象徵富貴）</span>
+  </div>
+</div>
+
+<!-- Q25 -->
+<div class="card" data-section="quiz">
+  <div class="card-header">
+    <span class="q-num">Q25</span>
+    <span class="tag tag-match">主語謂語題</span>
+  </div>
+  <div class="question">試標出以下句子的主語和謂語，分別以 ▲ 和 ● 標示。</div>
+  <table class="info-table">
+    <tr><th>句子</th><th>答案</th></tr>
+    <tr><td>(1) 他買了白糖回來（胡適《差不多先生傳》）</td><td><strong>他</strong>▲ 買 <strong>了白糖回來</strong>●</td></tr>
+    <tr><td>(2) 親戚家的五阿爹來找我了（豐子愷《賴六伯》）</td><td><strong>親戚家的五阿爹</strong>▲ 來 <strong>找我了</strong>●</td></tr>
+    <tr><td>(3) 我們走進橫街（也斯《在風中》）</td><td><strong>我們</strong>▲ 走進 <strong>橫街</strong>●</td></tr>
+  </table>
+  <button class="reveal-btn" onclick="this.nextElementSibling.style.display='block'; this.style.display='none';">查看答案</button>
+  <div class="answer-box answer-correct" style="display:none;">
+    ✓ 正確答案：<strong>(1)主語：他 / 謂語：了白糖回來 (2)主語：親戚家的五阿爹 / 謂語：來找我了 (3)主語：我們 / 謂語：走進橫街</strong>
+  </div>
+</div>
+
+<!-- Q26 -->
+<div class="card" data-section="quiz">
+  <div class="card-header">
+    <span class="q-num">Q26</span>
+    <span class="tag tag-match">雙賓語題</span>
+  </div>
+  <div class="question">試找出以下句子中的雙賓語。</div>
+  <table class="info-table">
+    <tr><th>句子</th><th>雙賓語</th></tr>
+    <tr><td>(1) 雅明初進護士學堂，導師已教導她以人為本的醫療精神。</td><td>她、以人為本的醫療精神</td></tr>
+    <tr><td>(2) 媽媽送妹妹一份生日禮物。</td><td>妹妹、一份生日禮物</td></tr>
+    <tr><td>(3) 左邊只剩下一列鐵絲網，圈住大廈內的草地。（也斯《在風中》）</td><td>一列鐵絲網、大廈內的草地（「圈住」的雙賓語）</td></tr>
+  </table>
+  <button class="reveal-btn" onclick="this.nextElementSibling.style.display='block'; this.style.display='none';">查看答案</button>
+  <div class="answer-box answer-correct" style="display:none;">
+    ✓ 正確答案：<strong>(1)「她」和「以人為本的醫療精神」(2)「妹妹」和「一份生日禮物」(3)「一列鐵絲網」和「大廈內的草地」</strong>
+  </div>
+</div>
+
+<!-- Q27 -->
+<div class="card" data-section="quiz">
+  <div class="card-header">
+    <span class="q-num">Q27</span>
+    <span class="tag tag-match">修辭辨識題</span>
+  </div>
+  <div class="question">指出以下句子運用了甚麼修辭手法。</div>
+  <table class="info-table">
+    <tr><th>句子</th><th>修辭手法</th></tr>
+    <tr><td>(1) 燕子去了，有再來的時候；楊柳枯了，有再青的時候；桃花謝了，有再開的時候。</td><td>排比</td></tr>
+    <tr><td>(2) 差不多先生的相貌，和你和我和都差不多。他有一雙眼睛，但看的不很清楚；有兩隻耳朵，但聽的不很分明；有鼻子和嘴，但他對菸氣和口味都不是很講究。</td><td>排比</td></tr>
+    <tr><td>(3) 整條街上沒有人，只有風，風喧嘩，風振動，風拍打你的臉。</td><td>頂真</td></tr>
+  </table>
+  <button class="reveal-btn" onclick="this.nextElementSibling.style.display='block'; this.style.display='none';">查看答案</button>
+  <div class="answer-box answer-correct" style="display:none;">
+    ✓ 正確答案：<strong>(1)排比（三個句式相同的分句）(2)排比（多個「有...，但...」句式）(3)頂真（「風」字首尾相接）</strong>
+  </div>
+</div>
+
+<!-- Q28 -->
+<div class="card" data-section="quiz">
+  <div class="card-header">
+    <span class="q-num">Q28</span>
+    <span class="tag tag-match">頂真題</span>
+  </div>
+  <div class="question">試指出以下句子中的頂真部分，並分析其表達效果。</div>
+  <table class="info-table">
+    <tr><th>句子</th><th>頂真部分</th><th>表達效果</th></tr>
+    <tr><td>(1) 整條街上沒有人，只有風，風喧嘩，風振動，風拍打你的臉。（也斯《在風中》）</td><td>只有風，風喧嘩，風振動，風拍打</td><td>突出風的強勁和氣勢，加強感情表達</td></tr>
+    <tr><td>(2) 像尖尖的針刺，刺到臉上，刺到人的耳朵去。（也斯《在風中》）</td><td>針刺，刺到臉上，刺到</td><td>加強了感覺的遞進，突出風的猛烈</td></tr>
+  </table>
+  <button class="reveal-btn" onclick="this.nextElementSibling.style.display='block'; this.style.display='none';">查看答案</button>
+  <div class="answer-box answer-correct" style="display:none;">
+    ✓ 正確答案：<strong>(1)「風」字相連→突出風的強勁和氣勢 (2)「刺」字相連→加強感覺的遞進</strong><br>
+    <span class="source">（作答頂真作用時，可從「加強氣勢」「加深感情」「突出連鎖關係」「語氣連貫」「步步推進」「吸引讀者」等角度作答）</span>
+  </div>
+</div>
+
+<!-- Q29 -->
+<div class="card" data-section="quiz">
+  <div class="card-header">
+    <span class="q-num">Q29</span>
+    <span class="tag tag-match">仿作題</span>
+  </div>
+  <div class="question">試仿照以下句子，用排比的手法創作一個句子。</div>
+  <div class="sentence">例：聽嘩啦雨聲、聽蕭蕭風聲、聽啾啾鳥聲，來一同感受大自然的聲音吧。</div>
+  <button class="reveal-btn" onclick="this.nextElementSibling.style.display='block'; this.style.display='none';">查看答案（範例）</button>
+  <div class="answer-box answer-correct" style="display:none;">
+    ✓ 範例：<strong>看藍天飄着朵朵白雲，星星照耀着百萬人家，海面泛起層層波浪。</strong><br>
+    <span class="source">（要求：三個或以上結構相同或相似的短語或句子排列）</span>
+  </div>
+</div>
+
+<!-- Q30 -->
+<div class="card" data-section="quiz">
+  <div class="card-header">
+    <span class="q-num">Q30</span>
+    <span class="tag tag-match">頂真續寫</span>
+  </div>
+  <div class="question">試運用頂真的修辭手法續寫以下句子。</div>
+  <table class="info-table">
+    <tr><th>題號</th><th>句子</th></tr>
+    <tr><td>(1)</td><td>舉頭是湛湛的藍天，<strong>藍天</strong>上飄着朵朵白雲，<strong>白雲</strong>...</td></tr>
+    <tr><td>(2)</td><td>天空佈滿了閃爍的星星，<strong>星星</strong>照耀着百萬戶人家，<strong>人家</strong>...</td></tr>
+  </table>
+  <button class="reveal-btn" onclick="this.nextElementSibling.style.display='block'; this.style.display='none';">查看答案（範例）</button>
+  <div class="answer-box answer-correct" style="display:none;">
+    ✓ 範例答案：<br>
+    <strong>(1)舉頭是湛湛的藍天，藍天上飄着朵朵白雲，白雲看着山間人家。</strong><br>
+    <strong>(2)天空佈滿了閃爍的星星，星星照耀着百萬戶人家，人家享受着平靜的夜晚。</strong><br>
+    <span class="source">（注意：頂真必須用上文的結尾作為下文的開頭）</span>
+  </div>
+</div>
+
+</div>
+
+<!-- ==================== 考試攻略 ==================== -->
+<div id="summary" class="tab-content">
+
+<div class="quick-ref">
+  <h3>🎯 考試重點提醒</h3>
+  <div class="ref-grid">
+    <div class="ref-item">
+      <div class="char-label">📚 虛詞</div>
+      <div class="meanings">乃（就/卻/是）、莫（沒有誰/不要）、因（憑藉/於是/沿襲）、為（是/做/給/因為/呢）、與（跟/和/嗎）</div>
+    </div>
+    <div class="ref-item">
+      <div class="char-label">⏰ 時間詞</div>
+      <div class="meanings">已經：始、已、既 | 正在：方、正、適 | 將要：將、且 | 短暫：俄、徙、食頃</div>
+    </div>
+    <div class="ref-item">
+      <div class="char-label">🔄 古今詞義</div>
+      <div class="meanings">走=跑、父=父親、涕=眼淚、淚=淚水、尋=不久、嬰兒=孩子</div>
+    </div>
+    <div class="ref-item">
+      <div class="char-label">📝 記敘方法</div>
+      <div class="meanings">順敘、倒敘、插敘 | 記敘人稱：第一人稱、第三人稱 | 代入法</div>
+    </div>
+    <div class="ref-item">
+      <div class="char-label">📐 短語類型</div>
+      <div class="meanings">偏正（中心詞+修飾）、並列（實詞並列無修飾關係）</div>
+    </div>
+    <div class="ref-item">
+      <div class="char-label">🔄 修辭手法</div>
+      <div class="meanings">借代、引用（明引/暗引）、排比、頂真（聯珠）</div>
+    </div>
+    <div class="ref-item">
+      <div class="char-label">📐 句子成分</div>
+      <div class="meanings">主語（陳述對象）+ 謂語（陳述）| 動詞 + 賓語/雙賓語</div>
+    </div>
+  </div>
+</div>
+
+<div class="summary">
+  <h3>💡 考試技巧</h3>
+  <ul style="padding-left:1.5rem; margin-top:0.5rem;">
+    <li><strong>虛詞題</strong>：先判斷句子中虛詞的<strong>詞性</strong>（副詞/介詞/連詞/動詞/語氣詞），再根據上下文確定具體意思。同一個虛詞在不同句子可能有不同意思！</li>
+    <li><strong>配對題</strong>：先理解每個句子中虛詞的意思，再比較哪兩個相同。注意有些看似相同，實則不同。</li>
+    <li><strong>古今詞義</strong>：特別留意「走」=跑、「涕」=眼淚、「淚」=淚水等常見古今異義詞。</li>
+    <li><strong>代入法</strong>：閱讀理解問感受時，代入角色角度作答，會比純分析更真摯。</li>
+    <li><strong>實用文</strong>：注意格式、用語是否得體、內容是否切題。</li>
+    <li><strong>短語辨析</strong>：先找中心詞，有修飾關係是偏正；實詞並列無修飾關係是並列。</li>
+    <li><strong>借代</strong>：本體和借體之間有實在的關係（不是相似）。「肩挑」代勞力、「黃口」代雛燕。</li>
+    <li><strong>引用</strong>：明引有引號+出處；暗引無引號、融入文中。</li>
+    <li><strong>排比</strong>：三個或以上結構相同或相似、意思相關、語氣一致的短語或句子排列。</li>
+    <li><strong>頂真</strong>：上文結尾作下文開頭，首尾相接。作用：加強氣勢、加深感情、語氣連貫、步步推進。</li>
+    <li><strong>句子成分</strong>：先找主語（陳述對象）和謂語（陳述部分）；動詞後常跟賓語，雙賓語一個是人、一個是事物。</li>
+  </ul>
+</div>
+
+<div class="summary">
+  <h3>📋 複習清單</h3>
+  <ul style="padding-left:1.5rem; margin-top:0.5rem;">
+    <li>□ 乃的三種用法（順承、轉折、判斷）</li>
+    <li>□ 莫的兩種用法（代詞、副詞）</li>
+    <li>□ 因的三種用法（介詞、連詞、動詞）</li>
+    <li>□ 為的多種用法（是/做/給/因為/呢/被）</li>
+    <li>□ 與的三種用法（介詞、連詞、語氣詞）</li>
+    <li>□ 表示時間的詞語分類</li>
+    <li>□ 古今詞義的差異</li>
+    <li>□ 記敘的人稱和記敘的方法</li>
+    <li>□ 代入法的運用</li>
+    <li>□ 偏正短語的結構（中心詞+修飾）</li>
+    <li>□ 並列短語的結構（實詞並列無修飾）</li>
+    <li>□ 借代的定義和例句</li>
+    <li>□ 借代 vs 借喻的區別</li>
+    <li>□ 明引和暗引的分別</li>
+    <li>□ 排比的定義和例子</li>
+    <li>□ 頂真的定義和作用（聯珠）</li>
+    <li>□ 主語和謂語的辨識</li>
+    <li>□ 動詞、賓語和雙賓語</li>
+    <li>□ 完成測驗練習（第1-30題）</li>
+  </ul>
+</div>
+
+</div>
+
+</div>
+
+<script>
+// Tab switching
+function showTab(id) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+// Study mode toggle
+function toggleStudyMode(section, hideAnswers) {
+  const sectionEl = document.getElementById(section);
+  sectionEl.classList.toggle('study-mode');
+  sectionEl.querySelectorAll('.ctrl-btn').forEach(btn => btn.classList.remove('active'));
+  if (hideAnswers) {
+    event.target.classList.add('active');
+  } else {
+    sectionEl.querySelectorAll('.ctrl-btn')[0].classList.add('active');
+  }
+}
+
+// Keyboard shortcut: press S to toggle study mode on active tab
+document.addEventListener('keydown', (e) => {
+  if (e.key === 's' || e.key === 'S') {
+    const activeTab = document.querySelector('.tab-content.active');
+    if (activeTab) {
+      activeTab.classList.toggle('study-mode');
+      const btns = activeTab.querySelectorAll('.ctrl-btn');
+      btns.forEach(b => b.classList.remove('active'));
+      if (activeTab.classList.contains('study-mode')) {
+        btns[1]?.classList.add('active');
+      } else {
+        btns[0]?.classList.add('active');
+      }
+    }
+  }
+});
+</script>
+
+</body>
+</html>
