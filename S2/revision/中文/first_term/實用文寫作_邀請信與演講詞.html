@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>實用文寫作：邀請信 × 演講詞｜中二中文</title>
+<style>
+:root {
+    --bg: #faf7f2;
+    --fg: #2c2c2c;
+    --accent: #d4764f;
+    --accent2: #5b8c6f;
+    --card: #ffffff;
+    --border: #e8e2d8;
+    --code-bg: #f5f0e8;
+    --tip: #fff3cd;
+    --tip-border: #ffc107;
+    --example-bg: #f0f7ff;
+    --example-border: #4a90d9;
+    --answer-bg: #f0fff4;
+    --answer-border: #38a169;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: -apple-system, "PingFang TC", "Microsoft JhengHei", sans-serif;
+    background: var(--bg);
+    color: var(--fg);
+    line-height: 1.7;
+    padding: 20px;
+}
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding: 20px;
+    background: var(--accent);
+    color: white;
+    border-radius: 12px;
+}
+header h1 { font-size: 1.8em; margin-bottom: 10px; }
+header p { font-size: 1.1em; opacity: 0.9; }
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 30px;
+}
+nav a {
+    display: inline-block;
+    padding: 8px 16px;
+    background: var(--accent2);
+    color: white;
+    text-decoration: none;
+    border-radius: 20px;
+    font-size: 0.95em;
+    transition: transform 0.2s;
+}
+nav a:hover { transform: translateY(-2px); }
+section {
+    background: var(--card);
+    margin: 20px 0;
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+}
+h2 {
+    color: var(--accent);
+    font-size: 1.5em;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--accent);
+}
+h3 {
+    color: var(--accent2);
+    font-size: 1.2em;
+    margin: 20px 0 15px;
+}
+.content-box {
+    background: var(--tip);
+    border-left: 4px solid var(--tip-border);
+    padding: 15px;
+    margin: 15px 0;
+    border-radius: 0 8px 8px 0;
+}
+.example-box {
+    background: var(--example-bg);
+    border: 1px solid var(--example-border);
+    padding: 20px;
+    margin: 15px 0;
+    border-radius: 8px;
+    font-size: 0.95em;
+}
+.answer-box {
+    background: var(--answer-bg);
+    border: 1px solid var(--answer-border);
+    padding: 15px;
+    margin: 15px 0;
+    border-radius: 8px;
+}
+.formula-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    margin: 15px 0;
+}
+.formula-item {
+    background: var(--code-bg);
+    padding: 12px;
+    border-radius: 8px;
+    text-align: center;
+    border: 1px solid var(--border);
+}
+.formula-item .key {
+    font-weight: bold;
+    color: var(--accent);
+    font-size: 1.2em;
+}
+.formula-item .desc {
+    font-size: 0.9em;
+    color: #666;
+}
+.list-item {
+    margin: 10px 0;
+    padding-left: 20px;
+    position: relative;
+}
+.list-item::before {
+    content: "▸";
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+}
+.format-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 15px 0;
+}
+.format-table th {
+    background: var(--accent2);
+    color: white;
+    padding: 12px;
+    text-align: left;
+}
+.format-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+}
+.format-table tr:nth-child(even) {
+    background: var(--code-bg);
+}
+.highlight {
+    background: yellow;
+    padding: 2px 4px;
+    border-radius: 3px;
+}
+.tip {
+    background: #e7f3ff;
+    border-left: 4px solid #4a90d9;
+    padding: 15px;
+    margin: 15px 0;
+    border-radius: 0 8px 8px 0;
+}
+.reading-material {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    padding: 20px;
+    margin: 15px 0;
+    border-radius: 8px;
+}
+.reading-material h4 {
+    color: var(--accent);
+    margin-bottom: 10px;
+}
+.writing-prompt {
+    background: #fff5f5;
+    border: 2px dashed var(--accent);
+    padding: 20px;
+    margin: 15px 0;
+    border-radius: 12px;
+}
+.writing-prompt h4 {
+    color: var(--accent);
+    margin-bottom: 10px;
+}
+footer {
+    text-align: center;
+    margin-top: 30px;
+    padding: 20px;
+    color: #666;
+    font-size: 0.9em;
+}
+</style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>📝 實用文寫作：邀請信 × 演講詞</h1>
+        <p>中二中文上期課本 P.53-55、P.50-52（第 9、10、26、27 頁）</p>
+    </header>
+
+    <nav>
+        <a href="#invitation">📧 邀請信</a>
+        <a href="#exercise1">✏️ 練習一</a>
+        <a href="#speech">🎤 演講詞</a>
+        <a href="#exercise2">✏️ 練習二</a>
+    </nav>
+
+    <!-- 第一部分：邀請信 -->
+    <section id="invitation">
+        <h2>📧 事務書信：邀請信</h2>
+        
+        <div class="content-box">
+            <strong>定義：</strong>邀請信是個人、團體或機構之間，某方舉辦活動，邀請另一方前來參加，或在活動中擔任某種職銜的信函。
+        </div>
+
+        <h3>📌 寫邀請信的格式</h3>
+        <div class="formula-grid">
+            <div class="formula-item">
+                <div class="key">稱謂</div>
+                <div class="desc">視對象而定</div>
+            </div>
+            <div class="formula-item">
+                <div class="key">正文</div>
+                <div class="desc">1. 交代活動詳情<br>2. 提出邀請<br>3. 請求簽允要求</div>
+            </div>
+            <div class="formula-item">
+                <div class="key">祝頌語</div>
+                <div class="desc">視對象而定</div>
+            </div>
+            <div class="formula-item">
+                <div class="key">署名</div>
+                <div class="desc">寫上自己的姓名和身份，並加上敬語</div>
+            </div>
+            <div class="formula-item">
+                <div class="key">日期</div>
+                <div class="desc">寫上年、月、日</div>
+            </div>
+            <div class="formula-item">
+                <div class="key">聯絡方法</div>
+                <div class="desc">按需要提供</div>
+            </div>
+        </div>
+
+        <h3>⚠️ 寫作注意事項</h3>
+        <div class="list-item">
+            <strong>一般邀請信都有特定的對象</strong>，須配合收信者的身份，運用適當的稱謂和祝頌語。例如去信邀請某校長參加活動，稱謂可寫上對方的職位，祝頌語可用「稱祝安」。
+        </div>
+        <div class="list-item">
+            <strong>信的正文須交代背景</strong>，然後提出邀請，並清楚說明有關活動的詳情或受邀者擔任的工作，有需要可附上聯絡方法。
+        </div>
+
+        <h3>📄 範例：邀請信</h3>
+        <div class="example-box">
+            <strong>大專大學翻譯及語言學系方教授：</strong><br><br>
+            
+            為提升本校同學的朗讀能力，本校學生會將於十二月舉辦朗讀比賽，分為中、英文兩組，每組設冠、亞、季軍各一名。<br><br>
+            
+            素仰教授教導朗讀有法，並撰寫多本關於朗讀的書，故特函邀請教授擔任是次朗讀比賽的評判，並於賽後作歸納、指點。比賽訂於十二月二十日下午四時在本校禮堂舉行。隨函奉上程序，以供參考。<br><br>
+            
+            如蒙教授光臨賜教，是次比賽定必生色不少，參賽同學亦可從中獲益，懇請教授應允。敬候示覆。<br><br>
+            
+            <strong>敬祝</strong><br>
+            <strong>教安</strong><br>
+            <strong>語文中學學生會主席</strong><br>
+            <strong>吳梓明敬識</strong><br>
+            <strong>二零二二年十月九日</strong><br>
+            <strong>聯絡電話：1234 5678</strong>
+        </div>
+
+        <div class="tip">
+            <strong>💡 寫作技巧：誠懇周詳</strong><br>
+            要令受邀者答應請求，邀請信須寫得誠懇周詳。寫作時須注意以下兩點：<br>
+            1. 措詞應莊重大方，誠懇有禮，宜用謙敬、帶有望期的文字，以表誠遜之心；忌用「務必」、「必須」等帶有強制語氣的詞語。<br>
+            2. 內容須明晰周詳，正文應將舉辦活動的緣由、目的、內容等說明清楚，同時也要交代活動的日程安排、時間、地點等，如有特別要求也應逐一寫出。
+        </div>
+    </section>
+
+    <!-- 第二部分：練習一 -->
+    <section id="exercise1">
+        <h2>✏️ 練習：撰寫邀請信</h2>
+        
+        <div class="writing-prompt">
+            <h4>📝 寫作題目</h4>
+            <p>語文中學即將舉辦校際歌唱比賽決賽，學生會希望邀請香城歌唱協會顧問陳韻靈小姐擔任評判。試以語文中學學生會會長林芝婷的身份，先參閱以下閱讀材料，完成寫作提示，然後撰寫一封邀請信，邀請陳韻靈小姐擔任歌唱比賽評判。（字數不少於 300 字，標點符號計算在內）</p>
+        </div>
+
+        <div class="reading-material">
+            <h4>📖 閱讀材料一：語文中學校際歌唱比賽決賽流程</h4>
+            <p><strong>校際歌唱比賽決賽</strong></p>
+            <ul>
+                <li><strong>日期：</strong>2022 年 12 月 10 日（星期五）</li>
+                <li><strong>時間：</strong>下午 3:00 至 5:00</li>
+                <li><strong>地點：</strong>語文中學學校禮堂</li>
+                <li><strong>流程：</strong>
+                    <ul>
+                        <li>入圍學生輪流演繹</li>
+                        <li>計算分數／評判作歸納、指點</li>
+                        <li>公佈比賽結果</li>
+                        <li>校長頒發獎項</li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+
+        <div class="reading-material">
+            <h4>📖 閱讀材料二：陳韻靈簡歷</h4>
+            <p><strong>陳韻靈小檔案</strong></p>
+            <p>校友陳韻靈在香城大學音樂系畢業後加入樂壇，成為唱作歌手，深受樂迷歡迎；並且「唱而優則教」，多年來開班教授歌唱技巧；更多次獲邀擔任電視、電台、網上頻道歌唱比賽的評判和表演嘉賓。</p>
+        </div>
+
+        <h3>📋 寫作提示</h3>
+        <div class="answer-box">
+            <p><strong>稱謂：</strong><span class="highlight">陳小姐</span>（填上稱謂）</p>
+            
+            <p><strong>（正文）</strong></p>
+            <p><strong>1 發信目的：</strong><span class="highlight">邀請她擔任評判</span></p>
+            
+            <p><strong>2 比賽詳情：</strong><span class="highlight">下午 3:00 至 5:00，入圍的輪流演唱</span></p>
+            
+            <p><strong>3 提出邀請的原因：</strong></p>
+            <ul>
+                <li>(1) 受邀者身份：<span class="highlight">畢業生，香城歌唱協會顧問</span></li>
+                <li>(2) 受邀者的專業：<span class="highlight">唱歌</span></li>
+                <li>(3) 受邀者的經驗：<span class="highlight">擔任電視、電台、網上頻道歌唱比賽的評判和表演嘉賓</span></li>
+            </ul>
+            
+            <p><strong>祝頌語：</strong><span class="highlight">祝</span>（填上祝頌語）</p>
+            
+            <p><strong>署名：</strong><span class="highlight">語文中學學生會會長 林芝婷</span>（填上署名）</p>
+            
+            <p><strong>日期：</strong><span class="highlight">2022 年 12 月 1 日</span>（填上日期）</p>
+        </div>
+
+        <div class="tip">
+            <strong>💡 提醒：</strong>撰寫這一封邀請信的目的是邀請對方擔任比賽評判，想一想，怎樣的措詞語氣才容易令對方接受邀請？
+        </div>
+    </section>
+
+    <!-- 第三部分：演講詞 -->
+    <section id="speech">
+        <h2>🎤 實用文寫作：演講詞</h2>
+        
+        <div class="content-box">
+            <strong>定義：</strong>演講詞就是演講的備稿，它是在重要場合或聚會中向觀眾闡述觀點、發表意見、抒發情感等的文稿。寫作演講詞時，要求觀點明確、主題突出、富感染力，語言則要簡潔易明。<br><br>
+            <strong>結構：</strong>演講詞分引言、正文、結尾三部分，結構與一般文章大致相同。
+        </div>
+
+        <h3>📄 範例：演講詞</h3>
+        <div class="example-box">
+            <strong>校長、各位老師、各位同學：</strong><br><br>
+            
+            大家好！今天是閱讀週的第一天，作為中文學會幹事，十分榮幸能在早會上跟大家分享我的一點讀書心得。所謂心得，是指我這些年來在讀書方法和態度方面的一些體會和領悟。<br><br>
+            
+            首先，我認為讀書應該是一種樂趣，而不僅是學生的一項責任。如果每次拿起本書，只想着在考試中取得高分，或者為了避免父母師長的責備，這樣讀書有甚麼樂趣呢？其實，讀書既可以滿足我們的好奇心，又能增長知識；把書本上的知識和生活結合，還能提高我們解決問題的能力。<br><br>
+            
+            其次，讀書要持之以恆。無論是瀏覽還是精讀，都不能半途而廢。不少人讀書只有三分鐘熱度，虎頭蛇尾，當然不能體會到讀書的樂趣，更不要說從中得益了。<br><br>
+            
+            生活在今天這個誘惑多多的社會裏，養成良好的讀書習慣並不是一件容易的事。然而年輕時不多讀一些書，實在是浪費青春。要知道「少壯不努力，老大徒傷悲」，讀書不僅可以充實我們的知識，還可以潤澤我們的心靈，願以此和大家共勉。謝謝！
+        </div>
+
+        <h3>📋 演講詞格式</h3>
+        <div class="formula-grid">
+            <div class="formula-item">
+                <div class="key">稱謂</div>
+                <div class="desc">次序通常是先尊者、先客後主，先專稱（例如校監／校長）後泛稱（例如各位同學）。</div>
+            </div>
+            <div class="formula-item">
+                <div class="key">引言</div>
+                <div class="desc">交代背景，並點出和說明演講的題目，如有需要，還作自我介紹。</div>
+            </div>
+            <div class="formula-item">
+                <div class="key">正文</div>
+                <div class="desc">內容充實、條理清晰，語氣恰當。</div>
+            </div>
+            <div class="formula-item">
+                <div class="key">結尾</div>
+                <div class="desc">總結內容，或重申觀點，並加上致谢的話語。</div>
+            </div>
+        </div>
+
+        <div class="tip">
+            <strong>💡 寫作技巧：關顧聽眾</strong><br>
+            因應聽眾的特點撰寫演講詞，才能引起聽眾的注意，令聽眾接受內容。<br>
+            1. <strong>聽眾的目的：</strong>在寫作之前，要先了解在甚麼場合演說，有甚麼人來聽演講，他們來這個聚會的目的，然後確立主題，圍繞主題選材。<br>
+            2. <strong>聽眾的身份：</strong>用語須配合聽眾的身份，例如就社會話題向大眾演說，用語須簡單直接；若聽眾熟悉講題，並具有相關知識，則可適當運用專業術語。<br>
+            3. <strong>聽眾的興趣：</strong>引用恰當的事例或故事，有助引發聽眾的興趣；運用比喻、引用等修辭手法，能加強表達效果。
+        </div>
+    </section>
+
+    <!-- 第四部分：練習二 -->
+    <section id="exercise2">
+        <h2>✏️ 練習：撰寫演講詞</h2>
+        
+        <div class="writing-prompt">
+            <h4>📝 寫作題目</h4>
+            <p>語文中學近年大力推動活動教學，藉遊戲、活動傳授知識，平衡同學的身心發展。今年的聯校嘉年華會即將舉行，試以語文中學學生會會長林兆珊的身份，參閱以下閱讀材料，完成寫作提示，然後撰寫演講詞一篇，向參加嘉年華會的師生和家長說明「從遊戲中學習」的兩個好處。（全文不得少於 400 字，標點符號計算在內）</p>
+        </div>
+
+        <div class="reading-material">
+            <h4>📖 閱讀材料一：語文中學同學課後的討論摘錄</h4>
+            
+            <p><strong>同學 A：</strong>「自採用『從遊戲中學習』的教學模式後，通過個人、集體遊戲學習不同知識，同學都積極參與課堂活動，我不但透徹理解課本的內容，而且掌握了不少待人接物的技巧。」</p>
+            
+            <p><strong>同學 B：</strong>「今天落敗的關鍵是我們溝通不足，沒計劃好就行動，我們下次要先定好策略。」</p>
+            
+            <p><strong>同學 C：</strong>「愛因斯坦說過：『遊戲是最高形式的研究。』我非常認同這句話，放學後我構思了幾個不同的方法，希望下次可以勝出遊戲。」</p>
+        </div>
+
+        <div class="reading-material">
+            <h4>📖 閱讀材料二：語文中學版大富翁遊戲指引（節錄）</h4>
+            <p>語文中學的老師改動了大富翁的遊戲規則，以發展同學的不同能力。同學須運用以下能力完成活動：</p>
+            <ul>
+                <li><strong>數學運算與應用能力：</strong>小組成員需運用加減乘三則運算處理找續和繳款。</li>
+                <li><strong>寫作能力：</strong>以點列形式寫出大富翁遊戲的說明書。</li>
+                <li><strong>說話能力：</strong>小組成員需跟地皮擁有者溝通，以及跟成員商討策略。</li>
+                <li><strong>批判思維和解難能力：</strong>評估形勢，作適當的決定。</li>
+            </ul>
+        </div>
+
+        <h3>📋 寫作提示</h3>
+        <div class="answer-box">
+            <p><strong>稱謂：</strong><span class="highlight">各位家長、各位老師、各位同學</span>（填上稱謂）</p>
+            
+            <p><strong>（引言）</strong></p>
+            <p><span class="highlight">大家好！謝謝各位家長來臨。我是…，我很榮幸可以在此說明分享我們遊戲中學習。</span></p>
+            
+            <p><strong>（正文）</strong></p>
+            <p><strong>1 「從遊戲中學習」的意思：</strong><span class="highlight">通過個人、集體遊戲學習不同知識。</span></p>
+            
+            <p><strong>2 「從遊戲中學習」的好處：</strong></p>
+            <table style="width:100%; margin:10px 0; border-collapse:collapse;">
+                <tr style="background:#e7f3ff;">
+                    <td style="padding:8px; border:1px solid #ccc;"><strong>好處一</strong></td>
+                    <td style="padding:8px; border:1px solid #ccc;"><span class="highlight">透徹理解課本的內容</span></td>
+                </tr>
+                <tr style="background:#f0fff4;">
+                    <td style="padding:8px; border:1px solid #ccc;"><strong>好處二</strong></td>
+                    <td style="padding:8px; border:1px solid #ccc;"><span class="highlight">掌握不少待人接物的技巧</span></td>
+                </tr>
+            </table>
+            
+            <p><strong>3 為了加強說服力，須舉出 ______ 支持觀點，以及結合語文中學 ______ 來說明。</span></p>
+            
+            <p><strong>（結尾）</strong></p>
+            <p><span class="highlight">遊戲不只可以</span></p>
+            <p><span class="highlight">培養多種技能、休身</span></p>
+        </div>
+
+        <div class="tip">
+            <strong>💡 提醒：</strong>演講詞要因應場合和對象構思，措詞要得體；可列舉例子支持觀點，增強說服力。
+        </div>
+    </section>
+
+    <footer>
+        <p>📚 中二中文上期實用文寫作複習 | 課本 P.50-55 | 邀請信 × 演講詞</p>
+    </footer>
+</div>
+</body>
+</html>
