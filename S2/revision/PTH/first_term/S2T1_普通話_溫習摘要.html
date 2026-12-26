@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>中二普通話（S2T1）— 工作紙與筆記溫習摘要</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --primary: #2563eb;
+      --primary-soft: #eff6ff;
+      --accent: #b45309;
+      --accent-soft: #fffbeb;
+      --danger: #b91c1c;
+      --danger-soft: #fef2f2;
+      --success: #047857;
+      --success-soft: #ecfdf5;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 32px 16px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", "Segoe UI", sans-serif;
+      line-height: 1.7;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #ffffff;
+      padding: 28px 32px;
+      border-radius: 16px;
+      margin-bottom: 24px;
+      box-shadow: 0 8px 24px rgba(37, 99, 235, 0.16);
+    }
+
+    header h1 {
+      margin: 0 0 8px;
+      font-size: 1.75rem;
+      line-height: 1.3;
+    }
+
+    header p {
+      margin: 0;
+      opacity: 0.9;
+      font-size: 0.95rem;
+    }
+
+    section.card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px 28px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+
+    h2 {
+      margin: 0 0 16px;
+      font-size: 1.3rem;
+      color: #1e3a8a;
+      border-bottom: 2px solid var(--primary-soft);
+      padding-bottom: 8px;
+    }
+
+    h3 {
+      margin: 20px 0 10px;
+      font-size: 1.08rem;
+      color: #111827;
+    }
+
+    ul, ol {
+      margin: 8px 0 14px;
+      padding-left: 22px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    code.pinyin {
+      font-family: "SFMono-Regular", Menlo, Consolas, "Noto Sans", sans-serif;
+      background: #f3f4f6;
+      color: #111827;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 0.92em;
+    }
+
+    .callout {
+      padding: 14px 18px;
+      border-radius: 10px;
+      margin: 14px 0;
+      border-left: 4px solid;
+    }
+
+    .callout.info {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+
+    .callout.warn {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .callout.formula {
+      background: var(--success-soft);
+      border-color: var(--success);
+      font-size: 1.02rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin: 12px 0;
+    }
+
+    .mini-box {
+      background: #f9fafb;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 16px;
+    }
+
+    .mini-box strong {
+      display: block;
+      margin-bottom: 4px;
+      color: #1e3a8a;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 0.95rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #f1f5f9;
+      color: #1e293b;
+      font-weight: 600;
+    }
+
+    tr.mistake {
+      background: var(--danger-soft);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-right: 6px;
+    }
+
+    .badge-score {
+      background: #fee2e2;
+      color: var(--danger);
+    }
+
+    .badge-rule {
+      background: #dbeafe;
+      color: #1d4ed8;
+    }
+
+    .vocab-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0;
+    }
+
+    .vocab-chip {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.93rem;
+    }
+
+    .audio-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.93rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .audio-chip:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+
+    .audio-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      border: 1px solid var(--border);
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+
+    .audio-btn:hover {
+      background: #dbeafe;
+    }
+
+    .playing {
+      background: #fef3c7 !important;
+      border-color: #f59e0b !important;
+    }
+
+    .audio-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      font-size: 0.88rem;
+    }
+
+    .audio-bar button {
+      border: 1px solid var(--border);
+      background: #ffffff;
+      border-radius: 7px;
+      padding: 5px 11px;
+      cursor: pointer;
+      font-size: 0.86rem;
+    }
+
+    .audio-bar button.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .audio-bar button.danger {
+      background: #dc2626;
+      border-color: #dc2626;
+      color: #ffffff;
+    }
+
+    .audio-bar select {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 6px;
+      background: #ffffff;
+    }
+
+    .audio-status {
+      margin-left: auto;
+      color: var(--muted);
+    }
+
+    .group-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 14px 0 6px;
+      font-weight: 600;
+      color: #1e293b;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 24px;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      section.card {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+      header {
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>中二普通話（S2T1）— 工作紙與筆記溫習摘要</h1>
+      <p>資料來源：S2T1_普通話_工作紙+筆記.pdf（共 11 頁）</p>
+    </header>
+
+    <!-- Section 1 -->
+    <section class="card">
+      <h2>1. 漢語拼音基礎（Pages 1–3, 8）</h2>
+
+      <h3>聲調</h3>
+      <ul>
+        <li><strong>四聲名稱與符號</strong>：陰平（<code class="pinyin">ˉ</code>）、陽平（<code class="pinyin">ˊ</code>）、上聲（<code class="pinyin">ˇ</code>）、去聲（<code class="pinyin">ˋ</code>）</li>
+      </ul>
+      <div class="callout warn">
+        <strong>注意：</strong>寫名稱時應寫全稱「陰平、陽平、上聲、去聲」，不可只寫「陰、陽、上、去」。
+      </div>
+
+      <h3>聲母（23 個）</h3>
+      <p><code class="pinyin">b, p, m, f, d, t, n, l, j, q, x, z, c, s, zh, ch, sh, r, g, k, h, w, y</code></p>
+
+      <h3>韻母</h3>
+      <div class="grid-2">
+        <div class="mini-box">
+          <strong>單韻母</strong>
+          <code class="pinyin">a, o, e, i, u, ü, ê, er</code>
+        </div>
+        <div class="mini-box">
+          <strong>複韻母</strong>
+          <code class="pinyin">ai, ei, ao, ou</code>
+        </div>
+        <div class="mini-box">
+          <strong>前鼻韻母</strong>
+          <code class="pinyin">an, en</code>
+        </div>
+        <div class="mini-box">
+          <strong>後鼻韻母</strong>
+          <code class="pinyin">ang, eng, ong</code>
+        </div>
+      </div>
+
+      <h3>標調位置口訣</h3>
+      <div class="callout formula">
+        有 <strong><code class="pinyin">a</code></strong> 標在 <strong><code class="pinyin">a</code></strong>，無 <strong><code class="pinyin">a</code></strong> 找 <strong><code class="pinyin">o</code></strong>、<strong><code class="pinyin">e</code></strong>；<br />
+        <strong><code class="pinyin">i</code></strong>、<strong><code class="pinyin">u</code></strong> 並列標在後，<strong><code class="pinyin">i</code></strong>（及 <strong><code class="pinyin">ü</code></strong>）上標調把點抹。
+      </div>
+      <div class="callout warn">
+        <strong>常見錯誤提醒（p. 3 第 4 題）：</strong>「炒蟹」應為 <code class="pinyin">chǎo xiè</code>（老師批改為 <code class="pinyin">xiè</code>，第四聲且標在 <code class="pinyin">e</code> 上，不可標在 <code class="pinyin">i</code> 上）。
+      </div>
+
+      <h3>聲調複習例子（pp. 2–3）</h3>
+      <p><strong>四字詞聲調：</strong></p>
+      <div class="vocab-list">
+        <span class="vocab-chip">心直口快 <code class="pinyin">ˉ ˊ ˇ ˋ</code></span>
+        <span class="vocab-chip">豐富多彩 <code class="pinyin">ˉ ˋ ˉ ˇ</code></span>
+        <span class="vocab-chip">無從判斷 <code class="pinyin">ˊ ˊ ˋ ˋ</code></span>
+        <span class="vocab-chip">東成西就 <code class="pinyin">ˉ ˊ ˉ ˋ</code></span>
+        <span class="vocab-chip">走馬觀花 <code class="pinyin">ˇ ˇ ˉ ˉ</code></span>
+      </div>
+
+      <p><strong>雙字詞拼音：</strong></p>
+      <div class="vocab-list">
+        <span class="vocab-chip">甜品 <code class="pinyin">tián pǐn</code></span>
+        <span class="vocab-chip">舅舅 <code class="pinyin">jiù jiu</code></span>
+        <span class="vocab-chip">見面 <code class="pinyin">jiàn miàn</code></span>
+        <span class="vocab-chip">炒蟹 <code class="pinyin">chǎo xiè</code></span>
+        <span class="vocab-chip">冠軍 <code class="pinyin">guàn jūn</code></span>
+        <span class="vocab-chip">打擾 <code class="pinyin">dǎ rǎo</code></span>
+        <span class="vocab-chip">手續 <code class="pinyin">shǒu xù</code></span>
+        <span class="vocab-chip">糖漿 <code class="pinyin">táng jiāng</code></span>
+        <span class="vocab-chip">芋頭 <code class="pinyin">yù tou</code></span>
+        <span class="vocab-chip">蒜蓉 <code class="pinyin">suàn róng</code></span>
+        <span class="vocab-chip">招收 <code class="pinyin">zhāo shōu</code></span>
+        <span class="vocab-chip">炸熟 <code class="pinyin">zhá shú</code></span>
+      </div>
+    </section>
+
+    <!-- Section 2 -->
+    <section class="card">
+      <h2>2. 第一課重點與輕聲詞語（Pages 8–11）</h2>
+
+      <h3>課堂筆記（p. 8）</h3>
+      <ul>
+        <li><strong>兒化詞例：</strong>沒錯兒、事兒</li>
+        <li><strong>輕聲詞例：</strong><code class="pinyin">看看</code>、<code class="pinyin">朋友</code>、<code class="pinyin">眼睛</code>（<code class="pinyin">jīng</code> 讀輕聲） vs <code class="pinyin">眼鏡</code>（<code class="pinyin">jìng</code> 讀第四聲）</li>
+      </ul>
+
+      <h3>
+        第一課默書重點與錯題檢討（pp. 9–11）
+        <span class="badge badge-score">成績：67 / 100</span>
+        <span class="badge badge-score">加分題：6 / 8</span>
+      </h3>
+      <p><strong>默寫評分標準（p. 9）：</strong>標調 20 分、譯寫漢字 30 分、譯語拼音 50 分（共 100 分）。</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>題目類型</th>
+            <th>詞語 / 拼音</th>
+            <th>須特別注意的錯處（pp. 10–11）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="mistake">
+            <td>寫聲調</td>
+            <td>自傳 <code class="pinyin">zì zhuàn</code></td>
+            <td>原作誤標，已改正</td>
+          </tr>
+          <tr>
+            <td>寫聲調</td>
+            <td>恩師 <code class="pinyin">ēn shī</code></td>
+            <td>—</td>
+          </tr>
+          <tr class="mistake">
+            <td>寫聲調</td>
+            <td>觀察 <code class="pinyin">guān chá</code></td>
+            <td><code class="pinyin">chǎ</code>（誤）→ <code class="pinyin">chá</code>（正）</td>
+          </tr>
+          <tr>
+            <td>寫聲調</td>
+            <td>生命 <code class="pinyin">shēng mìng</code></td>
+            <td>—</td>
+          </tr>
+          <tr class="mistake">
+            <td>寫聲調</td>
+            <td>體驗 <code class="pinyin">tǐ yàn</code></td>
+            <td><code class="pinyin">tí</code>（誤）→ <code class="pinyin">tǐ</code>（正）</td>
+          </tr>
+          <tr>
+            <td>寫漢字</td>
+            <td>珍惜 <code class="pinyin">zhēn xī</code></td>
+            <td>—</td>
+          </tr>
+          <tr class="mistake">
+            <td>寫漢字</td>
+            <td>拼搏 <code class="pinyin">pīn bó</code></td>
+            <td>誤寫「拼<strong>博</strong>」，應為「拼<strong>搏</strong>」（提手旁）</td>
+          </tr>
+          <tr>
+            <td>寫漢字</td>
+            <td>聾啞人 <code class="pinyin">lóng yǎ rén</code></td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td>寫漢字</td>
+            <td>謀福利 <code class="pinyin">móu fú lì</code></td>
+            <td>—</td>
+          </tr>
+          <tr class="mistake">
+            <td>寫拼音</td>
+            <td>灰心 <code class="pinyin">huī xīn</code></td>
+            <td>注意 <code class="pinyin">xīn</code> 拼寫及聲調</td>
+          </tr>
+          <tr class="mistake">
+            <td>寫拼音</td>
+            <td>耳朵 <code class="pinyin">ěr duo</code></td>
+            <td><code class="pinyin">ěr</code> 讀第三聲，<code class="pinyin">duo</code> 讀輕聲</td>
+          </tr>
+          <tr class="mistake">
+            <td>寫拼音</td>
+            <td>演說家 <code class="pinyin">yǎn shuō jiā</code></td>
+            <td><code class="pinyin">yán</code>（誤）→ <code class="pinyin">yǎn</code>（正）</td>
+          </tr>
+          <tr class="mistake">
+            <td>寫拼音</td>
+            <td>優異獎 <code class="pinyin">yōu yì jiǎng</code></td>
+            <td>注意 <code class="pinyin">yōu</code>、<code class="pinyin">yì</code> 聲調</td>
+          </tr>
+          <tr class="mistake">
+            <td>輕聲詞（加分題）</td>
+            <td>打算、石頭、明白、<strong>熱鬧</strong></td>
+            <td>誤圈「男子」（非輕聲），漏圈「熱鬧」（輕聲）</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Section 3 -->
+    <section class="card">
+      <h2>3. 第二課：「一」、「不」變調（Pages 4–7）</h2>
+
+      <h3>第一部分：「一」的變調（pp. 4–5）</h3>
+      <ol>
+        <li>
+          <span class="badge badge-rule">原調 yī（第一聲）</span>
+          <ul>
+            <li><strong>表示數目、號碼：</strong>一二三四、一零一號</li>
+            <li><strong>在詞尾：</strong>統一、始終如一、大年初一</li>
+            <li><strong>表示順序或某些固定說法：</strong>一九九九、一流、一五一十、一級</li>
+          </ul>
+        </li>
+        <li>
+          <span class="badge badge-rule">變調規則</span>
+          <ul>
+            <li><strong>在第一、二、三聲音節前讀第四聲（<code class="pinyin">yì</code>）：</strong>一斤、一錢、一兩、一心一意（<code class="pinyin">yì xīn yí yì</code>）、一板一眼（<code class="pinyin">yì bǎn yì yǎn</code>）、一張一弛（<code class="pinyin">yì zhāng yì chí</code>）、一手包辦（<code class="pinyin">yì shǒu bāo bàn</code>）</li>
+            <li><strong>在第四聲音節前讀第二聲（<code class="pinyin">yí</code>）：</strong>一磅、一步登天（<code class="pinyin">yí bù dēng tiān</code>）、一言一動（<code class="pinyin">yì yán yí dòng</code>）、一日三秋（<code class="pinyin">yí rì sān qiū</code>）</li>
+            <li><strong>夾在詞語中間唸輕聲（<code class="pinyin">yi</code>）：</strong>看一下、說一說、學一學</li>
+          </ul>
+        </li>
+      </ol>
+
+      <h3>第二部分：「不」的變調（pp. 6–7）</h3>
+      <ol>
+        <li>
+          <strong>在第一、二、三聲音節前讀第四聲（<code class="pinyin">bù</code>）：</strong><br />
+          不知不覺、不明不白、不恥下問、不聞不問、不打自招、不驕不躁、不卑不亢、不折不扣、不磨不煉
+        </li>
+        <li>
+          <strong>在第四聲音節前讀第二聲（<code class="pinyin">bú</code>）：</strong><br />
+          不快不慢、不胖不瘦、不動聲色、不痛不癢、欲速不達
+        </li>
+        <li>
+          <strong>單說及在詞句尾讀第四聲（<code class="pinyin">bù</code>）：</strong><br />
+          不！我不同意！學會說「不」。
+        </li>
+        <li>
+          <strong>夾在重疊字及某些詞語中間讀輕聲（<code class="pinyin">bu</code>）：</strong><br />
+          好不好、對不起、是不是、能不能、吃不了
+        </li>
+      </ol>
+    </section>
+
+    <!-- Section 4 -->
+    <section class="card" id="sec4">
+      <h2>4. 課本重點詞語與輕聲區別詞義（課本 + 作業）</h2>
+
+      <div class="audio-bar">
+        <span>🔊 <strong>Edge TTS 語音：</strong>點擊任何詞語即可發音</span>
+        <label>語速
+          <select id="rateSelect">
+            <option value="0.75">0.75x</option>
+            <option value="1" selected>1.0x</option>
+            <option value="1.15">1.15x</option>
+          </select>
+        </label>
+        <button class="danger" onclick="stopAudio()">⏹ 停止</button>
+        <span class="audio-status" id="audioStatus">就緒</span>
+      </div>
+
+      <h3>第 1 課《開卷有益》重點詞語（pp. 1, 5）</h3>
+
+      <div class="group-title">
+        <span>課前詞語（p. 1）</span>
+        <button class="audio-btn" onclick="playGroup('g1_pre')">▶ 順序朗讀</button>
+      </div>
+      <div class="vocab-list" id="g1_pre">
+        <button class="audio-chip" data-audio="audio/v1_pre_01.mp3" onclick="playOne(this)">🔊 頒獎典禮 <code class="pinyin">bān jiǎng diǎn lǐ</code></button>
+        <button class="audio-chip" data-audio="audio/v1_pre_02.mp3" onclick="playOne(this)">🔊 賽區 <code class="pinyin">sài qū</code></button>
+        <button class="audio-chip" data-audio="audio/v1_pre_03.mp3" onclick="playOne(this)">🔊 生活背景 <code class="pinyin">shēng huó bèi jǐng</code></button>
+        <button class="audio-chip" data-audio="audio/v1_pre_04.mp3" onclick="playOne(this)">🔊 見聞 <code class="pinyin">jiàn wén</code></button>
+        <button class="audio-chip" data-audio="audio/v1_pre_05.mp3" onclick="playOne(this)">🔊 心得 <code class="pinyin">xīn dé</code></button>
+        <button class="audio-chip" data-audio="audio/v1_pre_06.mp3" onclick="playOne(this)">🔊 書單 <code class="pinyin">shū dān</code></button>
+        <button class="audio-chip" data-audio="audio/v1_pre_07.mp3" onclick="playOne(this)">🔊 文化地標 <code class="pinyin">wén huà dì biāo</code></button>
+        <button class="audio-chip" data-audio="audio/v1_pre_08.mp3" onclick="playOne(this)">🔊 黃浦江 <code class="pinyin">Huángpǔ Jiāng</code></button>
+        <button class="audio-chip" data-audio="audio/v1_pre_09.mp3" onclick="playOne(this)">🔊 現代化 <code class="pinyin">xiàn dài huà</code></button>
+        <button class="audio-chip" data-audio="audio/v1_pre_10.mp3" onclick="playOne(this)">🔊 西式 <code class="pinyin">xī shì</code></button>
+        <button class="audio-chip" data-audio="audio/v1_pre_11.mp3" onclick="playOne(this)">🔊 繁華 <code class="pinyin">fán huá</code></button>
+      </div>
+
+      <div class="group-title">
+        <span>課文詞語（p. 5）</span>
+        <button class="audio-btn" onclick="playGroup('g1_txt')">▶ 順序朗讀</button>
+      </div>
+      <div class="vocab-list" id="g1_txt">
+        <button class="audio-chip" data-audio="audio/v1_txt_01.mp3" onclick="playOne(this)">🔊 優異獎 <code class="pinyin">yōu yì jiǎng</code></button>
+        <button class="audio-chip" data-audio="audio/v1_txt_02.mp3" onclick="playOne(this)">🔊 拼搏 <code class="pinyin">pīn bó</code></button>
+        <button class="audio-chip" data-audio="audio/v1_txt_03.mp3" onclick="playOne(this)">🔊 作家 <code class="pinyin">zuò jiā</code></button>
+        <button class="audio-chip" data-audio="audio/v1_txt_04.mp3" onclick="playOne(this)">🔊 演說家 <code class="pinyin">yǎn shuō jiā</code></button>
+        <button class="audio-chip" data-audio="audio/v1_txt_05.mp3" onclick="playOne(this)">🔊 畢生 <code class="pinyin">bì shēng</code></button>
+        <button class="audio-chip" data-audio="audio/v1_txt_06.mp3" onclick="playOne(this)">🔊 精力 <code class="pinyin">jīng lì</code></button>
+        <button class="audio-chip" data-audio="audio/v1_txt_07.mp3" onclick="playOne(this)">🔊 投入 <code class="pinyin">tóu rù</code></button>
+        <button class="audio-chip" data-audio="audio/v1_txt_08.mp3" onclick="playOne(this)">🔊 聾啞人 <code class="pinyin">lóng yǎ rén</code></button>
+        <button class="audio-chip" data-audio="audio/v1_txt_09.mp3" onclick="playOne(this)">🔊 謀福利 <code class="pinyin">móu fú lì</code></button>
+        <button class="audio-chip" data-audio="audio/v1_txt_10.mp3" onclick="playOne(this)">🔊 自傳 <code class="pinyin">zì zhuàn</code></button>
+        <button class="audio-chip" data-audio="audio/v1_txt_11.mp3" onclick="playOne(this)">🔊 關愛 <code class="pinyin">guān ài</code></button>
+        <button class="audio-chip" data-audio="audio/v1_txt_12.mp3" onclick="playOne(this)">🔊 恩師 <code class="pinyin">ēn shī</code></button>
+        <button class="audio-chip" data-audio="audio/v1_txt_13.mp3" onclick="playOne(this)">🔊 奇觀 <code class="pinyin">qí guān</code></button>
+        <button class="audio-chip" data-audio="audio/v1_txt_14.mp3" onclick="playOne(this)">🔊 體驗 <code class="pinyin">tǐ yàn</code></button>
+      </div>
+
+      <div class="group-title">
+        <span>補充詞語（p. 5）</span>
+        <button class="audio-btn" onclick="playGroup('g1_sup')">▶ 順序朗讀</button>
+      </div>
+      <div class="vocab-list" id="g1_sup">
+        <button class="audio-chip" data-audio="audio/v1_sup_01.mp3" onclick="playOne(this)">🔊 文字 <code class="pinyin">wén zì</code></button>
+        <button class="audio-chip" data-audio="audio/v1_sup_02.mp3" onclick="playOne(this)">🔊 主題 <code class="pinyin">zhǔ tí</code></button>
+        <button class="audio-chip" data-audio="audio/v1_sup_03.mp3" onclick="playOne(this)">🔊 故事 <code class="pinyin">gù shi</code></button>
+        <button class="audio-chip" data-audio="audio/v1_sup_04.mp3" onclick="playOne(this)">🔊 插圖 <code class="pinyin">chā tú</code></button>
+        <button class="audio-chip" data-audio="audio/v1_sup_05.mp3" onclick="playOne(this)">🔊 真摯 <code class="pinyin">zhēn zhì</code></button>
+        <button class="audio-chip" data-audio="audio/v1_sup_06.mp3" onclick="playOne(this)">🔊 體會 <code class="pinyin">tǐ huì</code></button>
+        <button class="audio-chip" data-audio="audio/v1_sup_07.mp3" onclick="playOne(this)">🔊 觀點 <code class="pinyin">guān diǎn</code></button>
+        <button class="audio-chip" data-audio="audio/v1_sup_08.mp3" onclick="playOne(this)">🔊 哲理 <code class="pinyin">zhé lǐ</code></button>
+        <button class="audio-chip" data-audio="audio/v1_sup_09.mp3" onclick="playOne(this)">🔊 感悟 <code class="pinyin">gǎn wù</code></button>
+        <button class="audio-chip" data-audio="audio/v1_sup_10.mp3" onclick="playOne(this)">🔊 小說 <code class="pinyin">xiǎo shuō</code></button>
+        <button class="audio-chip" data-audio="audio/v1_sup_11.mp3" onclick="playOne(this)">🔊 散文 <code class="pinyin">sǎn wén</code></button>
+        <button class="audio-chip" data-audio="audio/v1_sup_12.mp3" onclick="playOne(this)">🔊 遊記 <code class="pinyin">yóu jì</code></button>
+        <button class="audio-chip" data-audio="audio/v1_sup_13.mp3" onclick="playOne(this)">🔊 人物傳記 <code class="pinyin">rén wù zhuàn jì</code></button>
+        <button class="audio-chip" data-audio="audio/v1_sup_14.mp3" onclick="playOne(this)">🔊 歷史故事 <code class="pinyin">lì shǐ gù shi</code></button>
+      </div>
+
+      <h3>第 2 課《做訪問》重點詞語（pp. 12, 16）</h3>
+
+      <div class="group-title">
+        <span>課前詞語（p. 12）</span>
+        <button class="audio-btn" onclick="playGroup('g2_pre')">▶ 順序朗讀</button>
+      </div>
+      <div class="vocab-list" id="g2_pre">
+        <button class="audio-chip" data-audio="audio/v2_pre_01.mp3" onclick="playOne(this)">🔊 殊榮 <code class="pinyin">shū róng</code></button>
+        <button class="audio-chip" data-audio="audio/v2_pre_02.mp3" onclick="playOne(this)">🔊 旅遊 <code class="pinyin">lǚ yóu</code></button>
+        <button class="audio-chip" data-audio="audio/v2_pre_03.mp3" onclick="playOne(this)">🔊 文學 <code class="pinyin">wén xué</code></button>
+        <button class="audio-chip" data-audio="audio/v2_pre_04.mp3" onclick="playOne(this)">🔊 遊記 <code class="pinyin">yóu jì</code></button>
+        <button class="audio-chip" data-audio="audio/v2_pre_05.mp3" onclick="playOne(this)">🔊 感悟 <code class="pinyin">gǎn wù</code></button>
+        <button class="audio-chip" data-audio="audio/v2_pre_06.mp3" onclick="playOne(this)">🔊 脫穎而出 <code class="pinyin">tuō yǐng ér chū</code></button>
+        <button class="audio-chip" data-audio="audio/v2_pre_07.mp3" onclick="playOne(this)">🔊 細膩 <code class="pinyin">xì nì</code></button>
+        <button class="audio-chip" data-audio="audio/v2_pre_08.mp3" onclick="playOne(this)">🔊 地域 <code class="pinyin">dì yù</code></button>
+        <button class="audio-chip" data-audio="audio/v2_pre_09.mp3" onclick="playOne(this)">🔊 脫險 <code class="pinyin">tuō xiǎn</code></button>
+        <button class="audio-chip" data-audio="audio/v2_pre_10.mp3" onclick="playOne(this)">🔊 樸實無華 <code class="pinyin">pǔ shí wú huá</code></button>
+        <button class="audio-chip" data-audio="audio/v2_pre_11.mp3" onclick="playOne(this)">🔊 躍然紙上 <code class="pinyin">yuè rán zhǐ shàng</code></button>
+      </div>
+
+      <div class="group-title">
+        <span>課文詞語（p. 16）</span>
+        <button class="audio-btn" onclick="playGroup('g2_txt')">▶ 順序朗讀</button>
+      </div>
+      <div class="vocab-list" id="g2_txt">
+        <button class="audio-chip" data-audio="audio/v2_txt_01.mp3" onclick="playOne(this)">🔊 認同 <code class="pinyin">rèn tóng</code></button>
+        <button class="audio-chip" data-audio="audio/v2_txt_02.mp3" onclick="playOne(this)">🔊 共鳴 <code class="pinyin">gòng míng</code></button>
+        <button class="audio-chip" data-audio="audio/v2_txt_03.mp3" onclick="playOne(this)">🔊 意義非凡 <code class="pinyin">yì yì fēi fán</code></button>
+        <button class="audio-chip" data-audio="audio/v2_txt_04.mp3" onclick="playOne(this)">🔊 迴響 <code class="pinyin">huí xiǎng</code></button>
+        <button class="audio-chip" data-audio="audio/v2_txt_05.mp3" onclick="playOne(this)">🔊 瓶頸期 <code class="pinyin">píng jǐng qī</code></button>
+        <button class="audio-chip" data-audio="audio/v2_txt_06.mp3" onclick="playOne(this)">🔊 靈感 <code class="pinyin">líng gǎn</code></button>
+        <button class="audio-chip" data-audio="audio/v2_txt_07.mp3" onclick="playOne(this)">🔊 素材 <code class="pinyin">sù cái</code></button>
+        <button class="audio-chip" data-audio="audio/v2_txt_08.mp3" onclick="playOne(this)">🔊 受益匪淺 <code class="pinyin">shòu yì fěi qiǎn</code></button>
+      </div>
+
+      <div class="group-title">
+        <span>補充詞語（p. 16）</span>
+        <button class="audio-btn" onclick="playGroup('g2_sup')">▶ 順序朗讀</button>
+      </div>
+      <div class="vocab-list" id="g2_sup">
+        <button class="audio-chip" data-audio="audio/v2_sup_01.mp3" onclick="playOne(this)">🔊 心情 <code class="pinyin">xīn qíng</code></button>
+        <button class="audio-chip" data-audio="audio/v2_sup_02.mp3" onclick="playOne(this)">🔊 分享 <code class="pinyin">fēn xiǎng</code></button>
+        <button class="audio-chip" data-audio="audio/v2_sup_03.mp3" onclick="playOne(this)">🔊 心得 <code class="pinyin">xīn dé</code></button>
+        <button class="audio-chip" data-audio="audio/v2_sup_04.mp3" onclick="playOne(this)">🔊 成功 <code class="pinyin">chéng gōng</code></button>
+        <button class="audio-chip" data-audio="audio/v2_sup_05.mp3" onclick="playOne(this)">🔊 失敗 <code class="pinyin">shī bài</code></button>
+        <button class="audio-chip" data-audio="audio/v2_sup_06.mp3" onclick="playOne(this)">🔊 經驗 <code class="pinyin">jīng yàn</code></button>
+        <button class="audio-chip" data-audio="audio/v2_sup_07.mp3" onclick="playOne(this)">🔊 經歷 <code class="pinyin">jīng lì</code></button>
+        <button class="audio-chip" data-audio="audio/v2_sup_08.mp3" onclick="playOne(this)">🔊 度過 <code class="pinyin">dù guò</code></button>
+        <button class="audio-chip" data-audio="audio/v2_sup_09.mp3" onclick="playOne(this)">🔊 磨練 <code class="pinyin">mó liàn</code></button>
+        <button class="audio-chip" data-audio="audio/v2_sup_10.mp3" onclick="playOne(this)">🔊 百感交集 <code class="pinyin">bǎi gǎn jiāo jí</code></button>
+      </div>
+
+      <h3>必考：輕聲區別詞性與詞義（pp. 6–7）</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>詞語</th>
+            <th>非輕聲（重讀）</th>
+            <th>輕聲</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>大方</td><td><button class="audio-btn" data-audio="audio/n_01a.mp3" onclick="playOne(this)">🔊</button><code class="pinyin">dà fāng</code>（名詞：專家、內行人）</td><td><button class="audio-btn" data-audio="audio/n_01b.mp3" onclick="playOne(this)">🔊</button><code class="pinyin">dà fang</code>（形容詞：不小氣、不拘束）</td></tr>
+          <tr><td>自然</td><td><button class="audio-btn" data-audio="audio/n_02a.mp3" onclick="playOne(this)">🔊</button><code class="pinyin">zì rán</code>（名詞：自然界）</td><td><button class="audio-btn" data-audio="audio/n_02b.mp3" onclick="playOne(this)">🔊</button><code class="pinyin">zì ran</code>（形容詞：不勉強、不呆板）</td></tr>
+          <tr><td>地下</td><td><button class="audio-btn" data-audio="audio/n_03a.mp3" onclick="playOne(this)">🔊</button><code class="pinyin">dì xià</code>（形容詞：秘密活動）</td><td><button class="audio-btn" data-audio="audio/n_03b.mp3" onclick="playOne(this)">🔊</button><code class="pinyin">dì xia</code>（名詞：地面上）</td></tr>
+          <tr><td>公道</td><td><button class="audio-btn" data-audio="audio/n_04a.mp3" onclick="playOne(this)">🔊</button><code class="pinyin">gōng dào</code>（名詞：公正的道理）</td><td><button class="audio-btn" data-audio="audio/n_04b.mp3" onclick="playOne(this)">🔊</button><code class="pinyin">gōng dao</code>（形容詞：公平、合理）</td></tr>
+          <tr><td>買賣</td><td><button class="audio-btn" data-audio="audio/n_05a.mp3" onclick="playOne(this)">🔊</button><code class="pinyin">mǎi mài</code>（買東西和賣東西）</td><td><button class="audio-btn" data-audio="audio/n_05b.mp3" onclick="playOne(this)">🔊</button><code class="pinyin">mǎi mai</code>（做生意）</td></tr>
+          <tr><td>大人</td><td><button class="audio-btn" data-audio="audio/n_06a.mp3" onclick="playOne(this)">🔊</button><code class="pinyin">dà rén</code>（尊稱）</td><td><button class="audio-btn" data-audio="audio/n_06b.mp3" onclick="playOne(this)">🔊</button><code class="pinyin">dà ren</code>（成人）</td></tr>
+          <tr><td>來路</td><td><button class="audio-btn" data-audio="audio/n_07a.mp3" onclick="playOne(this)">🔊</button><code class="pinyin">lái lù</code>（來的道路）</td><td><button class="audio-btn" data-audio="audio/n_07b.mp3" onclick="playOne(this)">🔊</button><code class="pinyin">lái lu</code>（來歷、出處）</td></tr>
+          <tr><td>合計</td><td><button class="audio-btn" data-audio="audio/n_08a.mp3" onclick="playOne(this)">🔊</button><code class="pinyin">hé jì</code>（總計）</td><td><button class="audio-btn" data-audio="audio/n_08b.mp3" onclick="playOne(this)">🔊</button><code class="pinyin">hé ji</code>（商量）</td></tr>
+          <tr><td>兄弟</td><td><button class="audio-btn" data-audio="audio/n_09a.mp3" onclick="playOne(this)">🔊</button><code class="pinyin">xiōng dì</code>（哥哥和弟弟）</td><td><button class="audio-btn" data-audio="audio/n_09b.mp3" onclick="playOne(this)">🔊</button><code class="pinyin">xiōng di</code>（弟弟／謙稱）</td></tr>
+          <tr><td>門道</td><td><button class="audio-btn" data-audio="audio/n_10a.mp3" onclick="playOne(this)">🔊</button><code class="pinyin">mén dào</code>（門前通道）</td><td><button class="audio-btn" data-audio="audio/n_10b.mp3" onclick="playOne(this)">🔊</button><code class="pinyin">mén dao</code>（門路／方法）</td></tr>
+          <tr><td>大意</td><td><button class="audio-btn" data-audio="audio/n_11a.mp3" onclick="playOne(this)">🔊</button><code class="pinyin">dà yì</code>（中心大意／基本意思）</td><td><button class="audio-btn" data-audio="audio/n_11b.mp3" onclick="playOne(this)">🔊</button><code class="pinyin">dà yi</code>（粗心、疏忽）</td></tr>
+          <tr><td>眉目</td><td><button class="audio-btn" data-audio="audio/n_12a.mp3" onclick="playOne(this)">🔊</button><code class="pinyin">méi mù</code>（眉毛和眼睛）</td><td><button class="audio-btn" data-audio="audio/n_12b.mp3" onclick="playOne(this)">🔊</button><code class="pinyin">méi mu</code>（頭緒）</td></tr>
+          <tr><td>東西</td><td><button class="audio-btn" data-audio="audio/n_13a.mp3" onclick="playOne(this)">🔊</button><code class="pinyin">dōng xī</code>（方向）</td><td><button class="audio-btn" data-audio="audio/n_13b.mp3" onclick="playOne(this)">🔊</button><code class="pinyin">dōng xi</code>（事物）</td></tr>
+          <tr><td>多少</td><td><button class="audio-btn" data-audio="audio/n_14a.mp3" onclick="playOne(this)">🔊</button><code class="pinyin">duō shǎo</code>（數量）</td><td><button class="audio-btn" data-audio="audio/n_14b.mp3" onclick="playOne(this)">🔊</button><code class="pinyin">duō shao</code>（稍微，如「多少涼快了一些」）</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Section 5 -->
+    <section class="card">
+      <h2>5. 第三聲連讀變調規則（課本 p. 17）</h2>
+      <ol>
+        <li>
+          <strong>兩個三聲字連讀：</strong>前一個字讀作<strong>第二聲</strong><br />
+          例：影響 <code class="pinyin">yǐng xiǎng → yíng xiǎng</code>｜幾點 <code class="pinyin">jǐ diǎn → jí diǎn</code>
+        </li>
+        <li>
+          <strong>三個三聲字連讀：</strong>
+          <ul>
+            <li><strong>前兩個字結合得較緊密</strong> → 前兩個字一般讀作<strong>第二聲</strong><br />
+              例：展覽館 <code class="pinyin">zhǎn lǎn guǎn → zhán lán guǎn</code>｜演講稿 <code class="pinyin">yǎn jiǎng gǎo → yán jiáng gǎo</code>
+            </li>
+            <li><strong>後兩個字結合得較緊密</strong> → 第一個字讀作<strong>半三聲</strong>，第二個字讀作<strong>第二聲</strong><br />
+              例：紙老虎 <code class="pinyin">zhǐ lǎo hǔ → zhǐ láo hǔ</code>｜小拇指 <code class="pinyin">xiǎo mǔ zhǐ → xiǎo mú zhǐ</code>｜老古董 <code class="pinyin">lǎo gǔ dǒng → lǎo gú dǒng</code>
+            </li>
+          </ul>
+        </li>
+        <li>
+          <strong>多個三聲字連讀：</strong>按語義、詞組將音節分組，再按以上規則變調<br />
+          例：舞蹈組／表演／古典舞 → <code class="pinyin">Wú dáo zǔ biáo yǎn gú dián wǔ</code>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Section 6 -->
+    <section class="card">
+      <h2>6. 作業錯題與未完成練習提醒（pp. 9–11, 18）</h2>
+      <div class="callout warn">
+        <ul>
+          <li><strong>p. 9 第 2 題：</strong>文俊提及參加課外閱讀輔導小組的好處，正解為 <strong>B（①③④⑤）</strong>（原選 D 錯）。</li>
+          <li><strong>p. 10 認真寫：</strong>「動靜」應為 <code class="pinyin">dòng jing</code>（第二字輕聲，原寫 <code class="pinyin">jìng</code> 錯）。</li>
+          <li><strong>p. 11 輕聲詞：</strong>「喜歡」錯別字已更正為「歡」。</li>
+          <li><strong>p. 18 空白練習：</strong>「訪問注意事項」中「一」和「不」的漢語拼音填空尚未完成，適合考前自行練習。</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer>
+      中二普通話第一學期溫習筆記
+    </footer>
+  </div>
+
+  <script>
+    const player = new Audio();
+    const rateSelect = document.getElementById('rateSelect');
+    const statusText = document.getElementById('audioStatus');
+    let queue = [];
+    let queueIdx = 0;
+
+    function clearPlaying() {
+      document.querySelectorAll('.playing').forEach(el => el.classList.remove('playing'));
+    }
+
+    function stopAudio() {
+      queue = [];
+      queueIdx = 0;
+      player.pause();
+      player.currentTime = 0;
+      clearPlaying();
+      statusText.textContent = '已停止';
+    }
+
+    function playEl(el, onDone) {
+      clearPlaying();
+      el.classList.add('playing');
+      player.src = el.dataset.audio;
+      player.playbackRate = parseFloat(rateSelect.value) || 1;
+      statusText.textContent = '正在朗讀…';
+
+      player.onended = () => {
+        el.classList.remove('playing');
+        if (onDone) onDone();
+      };
+      player.onerror = () => {
+        el.classList.remove('playing');
+        statusText.textContent = '音頻載入失敗';
+      };
+      player.play().catch(() => {
+        statusText.textContent = '無法播放音頻';
+      });
+    }
+
+    function playOne(el) {
+      queue = [];
+      playEl(el, () => {
+        statusText.textContent = '就緒';
+      });
+    }
+
+    function playGroup(groupId) {
+      queue = Array.from(document.querySelectorAll(`#${groupId} [data-audio]`));
+      queueIdx = 0;
+      if (!queue.length) return;
+
+      function next() {
+        if (queueIdx >= queue.length) {
+          statusText.textContent = '朗讀完成';
+          return;
+        }
+        const el = queue[queueIdx++];
+        playEl(el, next);
+      }
+      next();
+    }
+  </script>
+</body>
+</html>
