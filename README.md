@@ -13,6 +13,7 @@
 | 🌍 地理 (Geography) | [Geography/](S2/revision/地理/) |
 | ⚖️ 公民教育 (MORAL) | [MORAL/](S2/revision/公民教育/) |
 | 📖 中文 (Chinese) | [中文/](S2/revision/中文/) |
+| 🗣️ 普通話 (Putonghua) | [普通話/](S2/revision/PTH/) |
 
 ## 📝 每科結構
 
