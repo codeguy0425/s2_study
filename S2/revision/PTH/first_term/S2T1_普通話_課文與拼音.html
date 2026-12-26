@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>中二普通話（S2T1）— 課文與拼音（Edge TTS 語音版）</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --primary: #2563eb;
+      --primary-soft: #eff6ff;
+      --highlight: #fef3c7;
+      --highlight-border: #f59e0b;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 24px 16px 60px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #ffffff;
+      padding: 24px 28px;
+      border-radius: 16px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 24px rgba(37, 99, 235, 0.16);
+    }
+
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 1.65rem;
+    }
+
+    header p {
+      margin: 0;
+      opacity: 0.92;
+      font-size: 0.94rem;
+    }
+
+    .toolbar {
+      position: sticky;
+      top: 10px;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text);
+      padding: 7px 13px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover { background: #f3f4f6; }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover { background: #1d4ed8; }
+
+    .btn-danger {
+      background: #dc2626;
+      border-color: #dc2626;
+      color: #ffffff;
+    }
+
+    .btn-danger:hover { background: #b91c1c; }
+
+    .toolbar label {
+      font-size: 0.88rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .toolbar select {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 8px;
+      font-size: 0.88rem;
+      background: #ffffff;
+    }
+
+    .status-text {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-left: auto;
+    }
+
+    section.lesson {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 26px;
+      margin-bottom: 22px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+
+    .lesson-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 2px solid var(--primary-soft);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+
+    .lesson-header h2 {
+      margin: 0;
+      font-size: 1.25rem;
+      color: #1e3a8a;
+    }
+
+    .context-note {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin: 0 0 14px;
+      background: #f9fafb;
+      padding: 8px 12px;
+      border-radius: 8px;
+    }
+
+    .line-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      margin-bottom: 8px;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .line-card:hover { background: #f8fafc; }
+
+    .line-card.speaking {
+      background: var(--highlight);
+      border-color: var(--highlight-border);
+    }
+
+    .speak-btn {
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    .speak-btn:hover { background: #dbeafe; }
+
+    .line-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .speaker {
+      font-weight: 700;
+      color: #1e3a8a;
+      margin-bottom: 6px;
+      font-size: 0.98rem;
+    }
+
+    .text-ruby {
+      font-size: 1.28rem;
+      line-height: 1.6;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      row-gap: 10px;
+    }
+
+    ruby {
+      display: inline-flex;
+      flex-direction: column-reverse;
+      align-items: center;
+      min-width: 2.05em;
+      padding: 0 3px;
+      line-height: 1.25;
+    }
+
+    rt {
+      display: block;
+      font-family: "SFMono-Regular", Menlo, Consolas, "Noto Sans", sans-serif;
+      font-size: 0.72rem;
+      color: #4b5563;
+      font-weight: 500;
+      letter-spacing: 0;
+      line-height: 1.2;
+      margin-bottom: 3px;
+      white-space: nowrap;
+    }
+
+    .punct {
+      display: inline-flex;
+      align-items: flex-end;
+      padding: 0 2px;
+      line-height: 1.25;
+    }
+
+    body.hide-pinyin rt {
+      display: none;
+    }
+
+    body.hide-pinyin ruby {
+      min-width: auto;
+      padding: 0 1px;
+    }
+
+    body.hide-pinyin .text-ruby {
+      row-gap: 4px;
+    }
+
+    .source-note {
+      text-align: right;
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 8px;
+    }
+
+    @media print {
+      .toolbar, .speak-btn { display: none !important; }
+      body { background: #ffffff; padding: 0; }
+      section.lesson { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>中二普通話（S2T1）— 課文與拼音（Edge TTS 語音版）</h1>
+      <p>採用 Microsoft Edge TTS 普通話真人語音（分角色配音），拼音對齊於每個漢字上方；點擊「🔊 朗讀」或「▶ 朗讀本課」即可收聽。</p>
+    </header>
+
+    <div class="toolbar">
+      <button class="btn btn-primary" onclick="togglePinyin()" id="pinyinBtn">隱藏拼音</button>
+      <button class="btn btn-danger" onclick="stopAudio()">⏹ 停止朗讀</button>
+      <label>
+        語速
+        <select id="rateSelect" onchange="updateRate()">
+          <option value="0.7">0.7x（慢速）</option>
+          <option value="0.85">0.85x（稍慢）</option>
+          <option value="1" selected>1.0x（正常）</option>
+          <option value="1.15">1.15x（稍快）</option>
+        </select>
+      </label>
+      <span class="status-text" id="statusText">就緒（Edge TTS 已就緒）</span>
+    </div>
+
+    <section class="lesson" id="lesson1">
+      <div class="lesson-header">
+        <h2>第 1 課《開卷有益》— 開口說：我最喜歡的一本書</h2>
+        <button class="btn btn-primary" onclick="playSection('lesson1')">▶ 朗讀本課</button>
+      </div>
+      <p class="context-note">（下課後，王美欣和張慧琳向李文俊詢問閱讀報告大賽的情況。）</p>
+
+      <div class="line-card" data-audio="audio/l1_01.mp3">
+        <button class="speak-btn" onclick="playLine(this)">🔊 朗讀</button>
+        <div class="line-body">
+          <div class="speaker">美欣（Měixīn）：</div>
+          <div class="text-ruby"><ruby>文<rt>Wén</rt></ruby><ruby>俊<rt>jùn</rt></ruby><span class="punct">，</span><ruby>恭<rt>gōng</rt></ruby><ruby>喜<rt>xǐ</rt></ruby><ruby>你<rt>nǐ</rt></ruby><ruby>獲<rt>huò</rt></ruby><ruby>得<rt>dé</rt></ruby><ruby>閱<rt>yuè</rt></ruby><ruby>讀<rt>dú</rt></ruby><ruby>報<rt>bào</rt></ruby><ruby>告<rt>gào</rt></ruby><ruby>比<rt>bǐ</rt></ruby><ruby>賽<rt>sài</rt></ruby><ruby>的<rt>de</rt></ruby><ruby>優<rt>yōu</rt></ruby><ruby>異<rt>yì</rt></ruby><ruby>獎<rt>jiǎng</rt></ruby><span class="punct">。</span><ruby>欸<rt>É</rt></ruby><span class="punct">，</span><ruby>你<rt>nǐ</rt></ruby><ruby>這<rt>zhè</rt></ruby><ruby>次<rt>cì</rt></ruby><ruby>獲<rt>huò</rt></ruby><ruby>獎<rt>jiǎng</rt></ruby><ruby>讀<rt>dú</rt></ruby><ruby>的<rt>de</rt></ruby><ruby>是<rt>shì</rt></ruby><ruby>甚<rt>shén</rt></ruby><ruby>麼<rt>me</rt></ruby><ruby>書<rt>shū</rt></ruby><ruby>啊<rt>a</rt></ruby><span class="punct">？</span></div>
+        </div>
+      </div>
+
+      <div class="line-card" data-audio="audio/l1_02.mp3">
+        <button class="speak-btn" onclick="playLine(this)">🔊 朗讀</button>
+        <div class="line-body">
+          <div class="speaker">文俊（Wénjùn）：</div>
+          <div class="text-ruby"><ruby>我<rt>Wǒ</rt></ruby><ruby>讀<rt>dú</rt></ruby><ruby>的<rt>de</rt></ruby><ruby>是<rt>shì</rt></ruby><span class="punct">《</span><ruby>假<rt>Jiǎ</rt></ruby><ruby>如<rt>rú</rt></ruby><ruby>給<rt>gěi</rt></ruby><ruby>我<rt>wǒ</rt></ruby><ruby>三<rt>sān</rt></ruby><ruby>天<rt>tiān</rt></ruby><ruby>光<rt>guāng</rt></ruby><ruby>明<rt>míng</rt></ruby><span class="punct">》</span><span class="punct">。</span></div>
+        </div>
+      </div>
+
+      <div class="line-card" data-audio="audio/l1_03.mp3">
+        <button class="speak-btn" onclick="playLine(this)">🔊 朗讀</button>
+        <div class="line-body">
+          <div class="speaker">慧琳（Huìlín）：</div>
+          <div class="text-ruby"><ruby>是<rt>Shì</rt></ruby><ruby>美<rt>Měi</rt></ruby><ruby>國<rt>guó</rt></ruby><ruby>的<rt>de</rt></ruby><ruby>海<rt>Hǎi</rt></ruby><ruby>倫<rt>lún</rt></ruby><span class="punct">・</span><ruby>凱<rt>Kǎi</rt></ruby><ruby>勒<rt>lè</rt></ruby><ruby>寫<rt>xiě</rt></ruby><ruby>的<rt>de</rt></ruby><ruby>那<rt>nà</rt></ruby><ruby>本<rt>běn</rt></ruby><ruby>嗎<rt>ma</rt></ruby><span class="punct">？</span></div>
+        </div>
+      </div>
+
+      <div class="line-card" data-audio="audio/l1_04.mp3">
+        <button class="speak-btn" onclick="playLine(this)">🔊 朗讀</button>
+        <div class="line-body">
+          <div class="speaker">文俊（Wénjùn）：</div>
+          <div class="text-ruby"><ruby>是<rt>Shì</rt></ruby><ruby>的<rt>de</rt></ruby><span class="punct">。</span><ruby>作<rt>Zuò</rt></ruby><ruby>者<rt>zhě</rt></ruby><ruby>是<rt>shì</rt></ruby><ruby>一<rt>yí</rt></ruby><ruby>個<rt>gè</rt></ruby><ruby>又<rt>yòu</rt></ruby><ruby>盲<rt>máng</rt></ruby><ruby>又<rt>yòu</rt></ruby><ruby>聾<rt>lóng</rt></ruby><ruby>的<rt>de</rt></ruby><ruby>女<rt>nǚ</rt></ruby><ruby>子<rt>zǐ</rt></ruby><span class="punct">，</span><ruby>但<rt>dàn</rt></ruby><ruby>她<rt>tā</rt></ruby><ruby>從<rt>cóng</rt></ruby><ruby>不<rt>bù</rt></ruby><ruby>灰<rt>huī</rt></ruby><ruby>心<rt>xīn</rt></ruby><span class="punct">，</span><ruby>反<rt>fǎn</rt></ruby><ruby>而<rt>ér</rt></ruby><ruby>一<rt>yì</rt></ruby><ruby>直<rt>zhí</rt></ruby><ruby>努<rt>nǔ</rt></ruby><ruby>力<rt>lì</rt></ruby><ruby>拼<rt>pīn</rt></ruby><ruby>搏<rt>bó</rt></ruby><span class="punct">，</span><ruby>最<rt>zuì</rt></ruby><ruby>終<rt>zhōng</rt></ruby><ruby>成<rt>chéng</rt></ruby><ruby>了<rt>le</rt></ruby><ruby>著<rt>zhù</rt></ruby><ruby>名<rt>míng</rt></ruby><ruby>的<rt>de</rt></ruby><ruby>作<rt>zuò</rt></ruby><ruby>家<rt>jiā</rt></ruby><ruby>和<rt>hé</rt></ruby><ruby>演<rt>yǎn</rt></ruby><ruby>說<rt>shuō</rt></ruby><ruby>家<rt>jiā</rt></ruby><span class="punct">。</span><ruby>後<rt>Hòu</rt></ruby><ruby>來<rt>lái</rt></ruby><span class="punct">，</span><ruby>她<rt>tā</rt></ruby><ruby>更<rt>gèng</rt></ruby><ruby>是<rt>shì</rt></ruby><ruby>把<rt>bǎ</rt></ruby><ruby>畢<rt>bì</rt></ruby><ruby>生<rt>shēng</rt></ruby><ruby>的<rt>de</rt></ruby><ruby>精<rt>jīng</rt></ruby><ruby>力<rt>lì</rt></ruby><ruby>都<rt>dōu</rt></ruby><ruby>投<rt>tóu</rt></ruby><ruby>入<rt>rù</rt></ruby><ruby>到<rt>dào</rt></ruby><ruby>為<rt>wèi</rt></ruby><ruby>世<rt>shì</rt></ruby><ruby>界<rt>jiè</rt></ruby><ruby>盲<rt>máng</rt></ruby><ruby>人<rt>rén</rt></ruby><span class="punct">、</span><ruby>聾<rt>lóng</rt></ruby><ruby>啞<rt>yǎ</rt></ruby><ruby>人<rt>rén</rt></ruby><ruby>謀<rt>móu</rt></ruby><ruby>福<rt>fú</rt></ruby><ruby>利<rt>lì</rt></ruby><ruby>的<rt>de</rt></ruby><ruby>事<rt>shì</rt></ruby><ruby>業<rt>yè</rt></ruby><ruby>中<rt>zhōng</rt></ruby><ruby>去<rt>qù</rt></ruby><span class="punct">。</span></div>
+        </div>
+      </div>
+
+      <div class="line-card" data-audio="audio/l1_05.mp3">
+        <button class="speak-btn" onclick="playLine(this)">🔊 朗讀</button>
+        <div class="line-body">
+          <div class="speaker">慧琳（Huìlín）：</div>
+          <div class="text-ruby"><ruby>這<rt>Zhè</rt></ruby><ruby>本<rt>běn</rt></ruby><ruby>書<rt>shū</rt></ruby><ruby>是<rt>shì</rt></ruby><ruby>她<rt>tā</rt></ruby><ruby>的<rt>de</rt></ruby><ruby>自<rt>zì</rt></ruby><ruby>傳<rt>zhuàn</rt></ruby><ruby>嗎<rt>ma</rt></ruby><span class="punct">？</span></div>
+        </div>
+      </div>
+
+      <div class="line-card" data-audio="audio/l1_06.mp3">
+        <button class="speak-btn" onclick="playLine(this)">🔊 朗讀</button>
+        <div class="line-body">
+          <div class="speaker">文俊（Wénjùn）：</div>
+          <div class="text-ruby"><ruby>沒<rt>Méi</rt></ruby><ruby>錯<rt>cuò</rt></ruby><ruby>兒<rt>r</rt></ruby><span class="punct">。</span><ruby>這<rt>Zhè</rt></ruby><ruby>本<rt>běn</rt></ruby><ruby>書<rt>shū</rt></ruby><ruby>說<rt>shuō</rt></ruby><ruby>的<rt>de</rt></ruby><ruby>是<rt>shì</rt></ruby><ruby>如<rt>rú</rt></ruby><ruby>果<rt>guǒ</rt></ruby><ruby>給<rt>gěi</rt></ruby><ruby>作<rt>zuò</rt></ruby><ruby>者<rt>zhě</rt></ruby><ruby>三<rt>sān</rt></ruby><ruby>天<rt>tiān</rt></ruby><ruby>的<rt>de</rt></ruby><ruby>光<rt>guāng</rt></ruby><ruby>明<rt>míng</rt></ruby><span class="punct">，</span><ruby>她<rt>tā</rt></ruby><ruby>將<rt>jiāng</rt></ruby><ruby>會<rt>huì</rt></ruby><ruby>做<rt>zuò</rt></ruby><ruby>的<rt>de</rt></ruby><ruby>事<rt>shì</rt></ruby><ruby>兒<rt>r</rt></ruby><span class="punct">：</span><ruby>她<rt>tā</rt></ruby><ruby>要<rt>yào</rt></ruby><ruby>看<rt>kàn</rt></ruby><ruby>看<rt>kan</rt></ruby><ruby>給<rt>gěi</rt></ruby><ruby>過<rt>guo</rt></ruby><ruby>她<rt>tā</rt></ruby><ruby>關<rt>guān</rt></ruby><ruby>愛<rt>ài</rt></ruby><ruby>與<rt>yǔ</rt></ruby><ruby>幫<rt>bāng</rt></ruby><ruby>助<rt>zhù</rt></ruby><ruby>的<rt>de</rt></ruby><ruby>恩<rt>ēn</rt></ruby><ruby>師<rt>shī</rt></ruby><ruby>和<rt>hé</rt></ruby><ruby>朋<rt>péng</rt></ruby><ruby>友<rt>you</rt></ruby><span class="punct">，</span><ruby>看<rt>kàn</rt></ruby><ruby>看<rt>kan</rt></ruby><ruby>科<rt>kē</rt></ruby><ruby>技<rt>jì</rt></ruby><ruby>進<rt>jìn</rt></ruby><ruby>步<rt>bù</rt></ruby><ruby>的<rt>de</rt></ruby><ruby>奇<rt>qí</rt></ruby><ruby>觀<rt>guān</rt></ruby><span class="punct">，</span><ruby>體<rt>tǐ</rt></ruby><ruby>驗<rt>yàn</rt></ruby><ruby>人<rt>rén</rt></ruby><ruby>們<rt>men</rt></ruby><ruby>日<rt>rì</rt></ruby><ruby>常<rt>cháng</rt></ruby><ruby>生<rt>shēng</rt></ruby><ruby>活<rt>huó</rt></ruby><ruby>的<rt>de</rt></ruby><ruby>悲<rt>bēi</rt></ruby><ruby>與<rt>yǔ</rt></ruby><ruby>喜<rt>xǐ</rt></ruby><span class="punct">。</span><ruby>看<rt>Kàn</rt></ruby><ruby>完<rt>wán</rt></ruby><ruby>這<rt>zhè</rt></ruby><ruby>本<rt>běn</rt></ruby><ruby>書<rt>shū</rt></ruby><span class="punct">，</span><ruby>我<rt>wǒ</rt></ruby><ruby>常<rt>cháng</rt></ruby><ruby>想<rt>xiǎng</rt></ruby><span class="punct">，</span><ruby>我<rt>wǒ</rt></ruby><ruby>們<rt>men</rt></ruby><ruby>真<rt>zhēn</rt></ruby><ruby>應<rt>yīng</rt></ruby><ruby>該<rt>gāi</rt></ruby><ruby>好<rt>hǎo</rt></ruby><ruby>好<rt>hāo</rt></ruby><ruby>兒<rt>r</rt></ruby><ruby>珍<rt>zhēn</rt></ruby><ruby>惜<rt>xī</rt></ruby><ruby>自<rt>zì</rt></ruby><ruby>己<rt>jǐ</rt></ruby><ruby>擁<rt>yōng</rt></ruby><ruby>有<rt>yǒu</rt></ruby><ruby>的<rt>de</rt></ruby><ruby>健<rt>jiàn</rt></ruby><ruby>康<rt>kāng</rt></ruby><span class="punct">，</span><ruby>珍<rt>zhēn</rt></ruby><ruby>惜<rt>xī</rt></ruby><ruby>生<rt>shēng</rt></ruby><ruby>命<rt>mìng</rt></ruby><span class="punct">。</span><ruby>還<rt>Hái</rt></ruby><ruby>要<rt>yào</rt></ruby><ruby>用<rt>yòng</rt></ruby><ruby>我<rt>wǒ</rt></ruby><ruby>們<rt>men</rt></ruby><ruby>的<rt>de</rt></ruby><ruby>眼<rt>yǎn</rt></ruby><ruby>睛<rt>jing</rt></ruby><ruby>和<rt>hé</rt></ruby><ruby>耳<rt>ěr</rt></ruby><ruby>朵<rt>duo</rt></ruby><span class="punct">，</span><ruby>好<rt>hǎo</rt></ruby><ruby>好<rt>hāo</rt></ruby><ruby>兒<rt>r</rt></ruby><ruby>地<rt>de</rt></ruby><ruby>去<rt>qù</rt></ruby><ruby>觀<rt>guān</rt></ruby><ruby>察<rt>chá</rt></ruby><ruby>和<rt>hé</rt></ruby><ruby>感<rt>gǎn</rt></ruby><ruby>受<rt>shòu</rt></ruby><ruby>這<rt>zhè</rt></ruby><ruby>個<rt>ge</rt></ruby><ruby>世<rt>shì</rt></ruby><ruby>界<rt>jiè</rt></ruby><ruby>的<rt>de</rt></ruby><ruby>美<rt>měi</rt></ruby><span class="punct">。</span></div>
+        </div>
+      </div>
+
+      <div class="line-card" data-audio="audio/l1_07.mp3">
+        <button class="speak-btn" onclick="playLine(this)">🔊 朗讀</button>
+        <div class="line-body">
+          <div class="speaker">美欣（Měixīn）：</div>
+          <div class="text-ruby"><ruby>真<rt>Zhēn</rt></ruby><ruby>叫<rt>jiào</rt></ruby><ruby>人<rt>rén</rt></ruby><ruby>感<rt>gǎn</rt></ruby><ruby>動<rt>dòng</rt></ruby><ruby>啊<rt>a</rt></ruby><span class="punct">！</span><ruby>你<rt>Nǐ</rt></ruby><ruby>能<rt>néng</rt></ruby><ruby>把<rt>bǎ</rt></ruby><ruby>這<rt>zhè</rt></ruby><ruby>本<rt>běn</rt></ruby><ruby>書<rt>shū</rt></ruby><ruby>借<rt>jiè</rt></ruby><ruby>給<rt>gěi</rt></ruby><ruby>我<rt>wǒ</rt></ruby><ruby>看<rt>kàn</rt></ruby><ruby>看<rt>kan</rt></ruby><ruby>嗎<rt>ma</rt></ruby><span class="punct">？</span></div>
+        </div>
+      </div>
+
+      <div class="line-card" data-audio="audio/l1_08.mp3">
+        <button class="speak-btn" onclick="playLine(this)">🔊 朗讀</button>
+        <div class="line-body">
+          <div class="speaker">文俊（Wénjùn）：</div>
+          <div class="text-ruby"><ruby>沒<rt>Méi</rt></ruby><ruby>問<rt>wèn</rt></ruby><ruby>題<rt>tí</rt></ruby><span class="punct">，</span><ruby>我<rt>wǒ</rt></ruby><ruby>明<rt>míng</rt></ruby><ruby>天<rt>tiān</rt></ruby><ruby>帶<rt>dài</rt></ruby><ruby>給<rt>gěi</rt></ruby><ruby>你<rt>nǐ</rt></ruby><span class="punct">。</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson" id="lesson2">
+      <div class="lesson-header">
+        <h2>第 2 課《做訪問》— 開口說：訪問作家</h2>
+        <button class="btn btn-primary" onclick="playSection('lesson2')">▶ 朗讀本課</button>
+      </div>
+      <p class="context-note">（張慧琳被選為學生代表，訪問獲獎作家莫文文，陳立川和王美欣協助她。）</p>
+
+      <div class="line-card" data-audio="audio/l2_01.mp3">
+        <button class="speak-btn" onclick="playLine(this)">🔊 朗讀</button>
+        <div class="line-body">
+          <div class="speaker">慧琳（Huìlín）：</div>
+          <div class="text-ruby"><ruby>莫<rt>Mò</rt></ruby><ruby>小<rt>xiǎo</rt></ruby><ruby>姐<rt>jiě</rt></ruby><span class="punct">，</span><ruby>您<rt>nín</rt></ruby><ruby>好<rt>hǎo</rt></ruby><span class="punct">！</span><ruby>恭<rt>Gōng</rt></ruby><ruby>喜<rt>xǐ</rt></ruby><ruby>您<rt>nín</rt></ruby><ruby>獲<rt>huò</rt></ruby><ruby>得<rt>dé</rt></ruby><ruby>了<rt>le</rt></ruby><span class="punct">「</span><ruby>亞<rt>Yà</rt></ruby><ruby>洲<rt>zhōu</rt></ruby><ruby>文<rt>wén</rt></ruby><ruby>學<rt>xué</rt></ruby><ruby>雙<rt>shuāng</rt></ruby><ruby>年<rt>nián</rt></ruby><ruby>獎<rt>jiǎng</rt></ruby><span class="punct">」</span><span class="punct">！</span></div>
+        </div>
+      </div>
+
+      <div class="line-card" data-audio="audio/l2_02.mp3">
+        <button class="speak-btn" onclick="playLine(this)">🔊 朗讀</button>
+        <div class="line-body">
+          <div class="speaker">莫文文（Mò Wénwén）：</div>
+          <div class="text-ruby"><ruby>謝<rt>Xiè</rt></ruby><ruby>謝<rt>xie</rt></ruby><span class="punct">！</span></div>
+        </div>
+      </div>
+
+      <div class="line-card" data-audio="audio/l2_03.mp3">
+        <button class="speak-btn" onclick="playLine(this)">🔊 朗讀</button>
+        <div class="line-body">
+          <div class="speaker">慧琳（Huìlín）：</div>
+          <div class="text-ruby"><ruby>不<rt>Bù</rt></ruby><ruby>知<rt>zhī</rt></ruby><ruby>您<rt>nín</rt></ruby><ruby>對<rt>duì</rt></ruby><ruby>獲<rt>huò</rt></ruby><ruby>獎<rt>jiǎng</rt></ruby><ruby>有<rt>yǒu</rt></ruby><ruby>甚<rt>shén</rt></ruby><ruby>麼<rt>me</rt></ruby><ruby>感<rt>gǎn</rt></ruby><ruby>受<rt>shòu</rt></ruby><span class="punct">？</span></div>
+        </div>
+      </div>
+
+      <div class="line-card" data-audio="audio/l2_04.mp3">
+        <button class="speak-btn" onclick="playLine(this)">🔊 朗讀</button>
+        <div class="line-body">
+          <div class="speaker">莫文文（Mò Wénwén）：</div>
+          <div class="text-ruby"><ruby>很<rt>Hěn</rt></ruby><ruby>高<rt>gāo</rt></ruby><ruby>興<rt>xìng</rt></ruby><ruby>能<rt>néng</rt></ruby><ruby>得<rt>dé</rt></ruby><ruby>到<rt>dào</rt></ruby><ruby>大<rt>dà</rt></ruby><ruby>家<rt>jiā</rt></ruby><ruby>的<rt>de</rt></ruby><ruby>認<rt>rèn</rt></ruby><ruby>同<rt>tóng</rt></ruby><span class="punct">。</span><ruby>得<rt>Dé</rt></ruby><ruby>獎<rt>jiǎng</rt></ruby><ruby>證<rt>zhèng</rt></ruby><ruby>明<rt>míng</rt></ruby><ruby>了<rt>le</rt></ruby><ruby>我<rt>wǒ</rt></ruby><ruby>的<rt>de</rt></ruby><ruby>作<rt>zuò</rt></ruby><ruby>品<rt>pǐn</rt></ruby><ruby>能<rt>néng</rt></ruby><ruby>引<rt>yǐn</rt></ruby><ruby>起<rt>qǐ</rt></ruby><ruby>讀<rt>dú</rt></ruby><ruby>者<rt>zhě</rt></ruby><ruby>的<rt>de</rt></ruby><ruby>共<rt>gòng</rt></ruby><ruby>鳴<rt>míng</rt></ruby><span class="punct">，</span><ruby>對<rt>duì</rt></ruby><ruby>我<rt>wǒ</rt></ruby><ruby>來<rt>lái</rt></ruby><ruby>說<rt>shuō</rt></ruby><ruby>意<rt>yì</rt></ruby><ruby>義<rt>yì</rt></ruby><ruby>非<rt>fēi</rt></ruby><ruby>凡<rt>fán</rt></ruby><span class="punct">。</span></div>
+        </div>
+      </div>
+
+      <div class="line-card" data-audio="audio/l2_05.mp3">
+        <button class="speak-btn" onclick="playLine(this)">🔊 朗讀</button>
+        <div class="line-body">
+          <div class="speaker">慧琳（Huìlín）：</div>
+          <div class="text-ruby"><ruby>您<rt>Nín</rt></ruby><ruby>當<rt>dāng</rt></ruby><ruby>初<rt>chū</rt></ruby><ruby>是<rt>shì</rt></ruby><ruby>怎<rt>zěn</rt></ruby><ruby>樣<rt>yàng</rt></ruby><ruby>成<rt>chéng</rt></ruby><ruby>為<rt>wéi</rt></ruby><ruby>一<rt>yí</rt></ruby><ruby>位<rt>wèi</rt></ruby><ruby>作<rt>zuò</rt></ruby><ruby>家<rt>jiā</rt></ruby><ruby>的<rt>de</rt></ruby><span class="punct">？</span></div>
+        </div>
+      </div>
+
+      <div class="line-card" data-audio="audio/l2_06.mp3">
+        <button class="speak-btn" onclick="playLine(this)">🔊 朗讀</button>
+        <div class="line-body">
+          <div class="speaker">莫文文（Mò Wénwén）：</div>
+          <div class="text-ruby"><ruby>我<rt>Wǒ</rt></ruby><ruby>父<rt>fù</rt></ruby><ruby>親<rt>qīn</rt></ruby><ruby>是<rt>shì</rt></ruby><ruby>一<rt>yí</rt></ruby><ruby>位<rt>wèi</rt></ruby><ruby>風<rt>fēng</rt></ruby><ruby>景<rt>jǐng</rt></ruby><ruby>攝<rt>shè</rt></ruby><ruby>影<rt>yǐng</rt></ruby><ruby>師<rt>shī</rt></ruby><span class="punct">，</span><ruby>小<rt>xiǎo</rt></ruby><ruby>時<rt>shí</rt></ruby><ruby>候<rt>hou</rt></ruby><ruby>我<rt>wǒ</rt></ruby><ruby>便<rt>biàn</rt></ruby><ruby>經<rt>jīng</rt></ruby><ruby>常<rt>cháng</rt></ruby><ruby>跟<rt>gēn</rt></ruby><ruby>着<rt>zhe</rt></ruby><ruby>他<rt>tā</rt></ruby><ruby>到<rt>dào</rt></ruby><ruby>處<rt>chù</rt></ruby><ruby>走<rt>zǒu</rt></ruby><span class="punct">，</span><ruby>把<rt>bǎ</rt></ruby><ruby>所<rt>suǒ</rt></ruby><ruby>見<rt>jiàn</rt></ruby><ruby>所<rt>suǒ</rt></ruby><ruby>聞<rt>wén</rt></ruby><ruby>寫<rt>xiě</rt></ruby><ruby>到<rt>dào</rt></ruby><ruby>日<rt>rì</rt></ruby><ruby>記<rt>jì</rt></ruby><ruby>裏<rt>lǐ</rt></ruby><span class="punct">。</span><ruby>長<rt>Zhǎng</rt></ruby><ruby>大<rt>dà</rt></ruby><ruby>後<rt>hòu</rt></ruby><span class="punct">，</span><ruby>我<rt>wǒ</rt></ruby><ruby>開<rt>kāi</rt></ruby><ruby>始<rt>shǐ</rt></ruby><ruby>在<rt>zài</rt></ruby><ruby>社<rt>shè</rt></ruby><ruby>交<rt>jiāo</rt></ruby><ruby>網<rt>wǎng</rt></ruby><ruby>站<rt>zhàn</rt></ruby><ruby>裏<rt>lǐ</rt></ruby><ruby>分<rt>fēn</rt></ruby><ruby>享<rt>xiǎng</rt></ruby><ruby>一<rt>yì</rt></ruby><ruby>些<rt>xiē</rt></ruby><ruby>旅<rt>lǚ</rt></ruby><ruby>行<rt>xíng</rt></ruby><ruby>的<rt>de</rt></ruby><ruby>照<rt>zhào</rt></ruby><ruby>片<rt>piān</rt></ruby><ruby>兒<rt>r</rt></ruby><ruby>和<rt>hé</rt></ruby><ruby>感<rt>gǎn</rt></ruby><ruby>想<rt>xiǎng</rt></ruby><span class="punct">，</span><ruby>得<rt>dé</rt></ruby><ruby>到<rt>dào</rt></ruby><ruby>了<rt>le</rt></ruby><ruby>很<rt>hěn</rt></ruby><ruby>大<rt>dà</rt></ruby><ruby>的<rt>de</rt></ruby><ruby>迴<rt>huí</rt></ruby><ruby>響<rt>xiǎng</rt></ruby><span class="punct">，</span><ruby>於<rt>yú</rt></ruby><ruby>是<rt>shì</rt></ruby><ruby>萌<rt>méng</rt></ruby><ruby>生<rt>shēng</rt></ruby><ruby>了<rt>le</rt></ruby><ruby>把<rt>bǎ</rt></ruby><ruby>自<rt>zì</rt></ruby><ruby>己<rt>jǐ</rt></ruby><ruby>的<rt>de</rt></ruby><ruby>經<rt>jīng</rt></ruby><ruby>歷<rt>lì</rt></ruby><ruby>整<rt>zhěng</rt></ruby><ruby>理<rt>lǐ</rt></ruby><ruby>成<rt>chéng</rt></ruby><ruby>書<rt>shū</rt></ruby><ruby>的<rt>de</rt></ruby><ruby>念<rt>niàn</rt></ruby><ruby>頭<rt>tou</rt></ruby><span class="punct">。</span></div>
+        </div>
+      </div>
+
+      <div class="line-card" data-audio="audio/l2_07.mp3">
+        <button class="speak-btn" onclick="playLine(this)">🔊 朗讀</button>
+        <div class="line-body">
+          <div class="speaker">慧琳（Huìlín）：</div>
+          <div class="text-ruby"><ruby>您<rt>Nín</rt></ruby><ruby>寫<rt>xiě</rt></ruby><ruby>作<rt>zuò</rt></ruby><ruby>的<rt>de</rt></ruby><ruby>過<rt>guò</rt></ruby><ruby>程<rt>chéng</rt></ruby><ruby>中<rt>zhōng</rt></ruby><ruby>遇<rt>yù</rt></ruby><ruby>到<rt>dào</rt></ruby><ruby>過<rt>guo</rt></ruby><ruby>甚<rt>shén</rt></ruby><ruby>麼<rt>me</rt></ruby><ruby>困<rt>kùn</rt></ruby><ruby>難<rt>nan</rt></ruby><ruby>嗎<rt>ma</rt></ruby><span class="punct">？</span></div>
+        </div>
+      </div>
+
+      <div class="line-card" data-audio="audio/l2_08.mp3">
+        <button class="speak-btn" onclick="playLine(this)">🔊 朗讀</button>
+        <div class="line-body">
+          <div class="speaker">莫文文（Mò Wénwén）：</div>
+          <div class="text-ruby"><ruby>遇<rt>Yù</rt></ruby><ruby>到<rt>dào</rt></ruby><ruby>過<rt>guo</rt></ruby><span class="punct">。</span><ruby>完<rt>Wán</rt></ruby><ruby>成<rt>chéng</rt></ruby><ruby>第<rt>dì</rt></ruby><ruby>二<rt>èr</rt></ruby><ruby>本<rt>běn</rt></ruby><ruby>作<rt>zuò</rt></ruby><ruby>品<rt>pǐn</rt></ruby><ruby>後<rt>hòu</rt></ruby><span class="punct">，</span><ruby>我<rt>wǒ</rt></ruby><ruby>發<rt>fā</rt></ruby><ruby>現<rt>xiàn</rt></ruby><ruby>寫<rt>xiě</rt></ruby><ruby>的<rt>de</rt></ruby><ruby>內<rt>nèi</rt></ruby><ruby>容<rt>róng</rt></ruby><ruby>千<rt>qiān</rt></ruby><ruby>篇<rt>piān</rt></ruby><ruby>一<rt>yí</rt></ruby><ruby>律<rt>lǜ</rt></ruby><span class="punct">，</span><ruby>都<rt>dōu</rt></ruby><ruby>是<rt>shì</rt></ruby><ruby>旅<rt>lǚ</rt></ruby><ruby>行<rt>xíng</rt></ruby><ruby>感<rt>gǎn</rt></ruby><ruby>受<rt>shòu</rt></ruby><span class="punct">。</span><ruby>我<rt>Wǒ</rt></ruby><ruby>陷<rt>xiàn</rt></ruby><ruby>入<rt>rù</rt></ruby><ruby>了<rt>le</rt></ruby><ruby>創<rt>chuàng</rt></ruby><ruby>作<rt>zuò</rt></ruby><ruby>的<rt>de</rt></ruby><ruby>瓶<rt>píng</rt></ruby><ruby>頸<rt>jǐng</rt></ruby><ruby>期<rt>qī</rt></ruby><span class="punct">。</span></div>
+        </div>
+      </div>
+
+      <div class="line-card" data-audio="audio/l2_09.mp3">
+        <button class="speak-btn" onclick="playLine(this)">🔊 朗讀</button>
+        <div class="line-body">
+          <div class="speaker">慧琳（Huìlín）：</div>
+          <div class="text-ruby"><ruby>那<rt>Nà</rt></ruby><ruby>您<rt>nín</rt></ruby><ruby>是<rt>shì</rt></ruby><ruby>怎<rt>zěn</rt></ruby><ruby>樣<rt>yàng</rt></ruby><ruby>克<rt>kè</rt></ruby><ruby>服<rt>fú</rt></ruby><ruby>這<rt>zhè</rt></ruby><ruby>個<rt>ge</rt></ruby><ruby>困<rt>kùn</rt></ruby><ruby>難<rt>nan</rt></ruby><ruby>的<rt>de</rt></ruby><ruby>呢<rt>ne</rt></ruby><span class="punct">？</span></div>
+        </div>
+      </div>
+
+      <div class="line-card" data-audio="audio/l2_10.mp3">
+        <button class="speak-btn" onclick="playLine(this)">🔊 朗讀</button>
+        <div class="line-body">
+          <div class="speaker">莫文文（Mò Wénwén）：</div>
+          <div class="text-ruby"><ruby>後<rt>Hòu</rt></ruby><ruby>來<rt>lái</rt></ruby><ruby>我<rt>wǒ</rt></ruby><ruby>嘗<rt>cháng</rt></ruby><ruby>試<rt>shì</rt></ruby><ruby>豐<rt>fēng</rt></ruby><ruby>富<rt>fù</rt></ruby><ruby>寫<rt>xiě</rt></ruby><ruby>作<rt>zuò</rt></ruby><ruby>的<rt>de</rt></ruby><ruby>內<rt>nèi</rt></ruby><ruby>容<rt>róng</rt></ruby><span class="punct">，</span><ruby>從<rt>cóng</rt></ruby><ruby>個<rt>gè</rt></ruby><ruby>人<rt>rén</rt></ruby><ruby>見<rt>jiàn</rt></ruby><ruby>聞<rt>wén</rt></ruby><span class="punct">，</span><ruby>擴<rt>kuò</rt></ruby><ruby>展<rt>zhǎn</rt></ruby><ruby>到<rt>dào</rt></ruby><ruby>寫<rt>xiě</rt></ruby><ruby>每<rt>měi</rt></ruby><ruby>個<rt>ge</rt></ruby><ruby>地<rt>dì</rt></ruby><ruby>方<rt>fang</rt></ruby><ruby>的<rt>de</rt></ruby><ruby>地<rt>dì</rt></ruby><ruby>理<rt>lǐ</rt></ruby><ruby>歷<rt>lì</rt></ruby><ruby>史<rt>shǐ</rt></ruby><ruby>和<rt>hé</rt></ruby><ruby>風<rt>fēng</rt></ruby><ruby>土<rt>tǔ</rt></ruby><ruby>人<rt>rén</rt></ruby><ruby>情<rt>qíng</rt></ruby><span class="punct">，</span><ruby>找<rt>zhǎo</rt></ruby><ruby>到<rt>dào</rt></ruby><ruby>了<rt>le</rt></ruby><ruby>新<rt>xīn</rt></ruby><ruby>的<rt>de</rt></ruby><ruby>寫<rt>xiě</rt></ruby><ruby>作<rt>zuò</rt></ruby><ruby>方<rt>fāng</rt></ruby><ruby>向<rt>xiàng</rt></ruby><span class="punct">。</span></div>
+        </div>
+      </div>
+
+      <div class="line-card" data-audio="audio/l2_11.mp3">
+        <button class="speak-btn" onclick="playLine(this)">🔊 朗讀</button>
+        <div class="line-body">
+          <div class="speaker">慧琳（Huìlín）：</div>
+          <div class="text-ruby"><ruby>不<rt>Bù</rt></ruby><ruby>知<rt>zhī</rt></ruby><ruby>您<rt>nín</rt></ruby><ruby>有<rt>yǒu</rt></ruby><ruby>沒<rt>méi</rt></ruby><ruby>有<rt>yǒu</rt></ruby><ruby>甚<rt>shén</rt></ruby><ruby>麼<rt>me</rt></ruby><ruby>建<rt>jiàn</rt></ruby><ruby>議<rt>yì</rt></ruby><ruby>給<rt>gěi</rt></ruby><ruby>剛<rt>gāng</rt></ruby><ruby>開<rt>kāi</rt></ruby><ruby>始<rt>shǐ</rt></ruby><ruby>嘗<rt>cháng</rt></ruby><ruby>試<rt>shì</rt></ruby><ruby>創<rt>chuàng</rt></ruby><ruby>作<rt>zuò</rt></ruby><ruby>的<rt>de</rt></ruby><ruby>小<rt>xiǎo</rt></ruby><ruby>作<rt>zuò</rt></ruby><ruby>者<rt>zhě</rt></ruby><ruby>呢<rt>ne</rt></ruby><span class="punct">？</span></div>
+        </div>
+      </div>
+
+      <div class="line-card" data-audio="audio/l2_12.mp3">
+        <button class="speak-btn" onclick="playLine(this)">🔊 朗讀</button>
+        <div class="line-body">
+          <div class="speaker">莫文文（Mò Wénwén）：</div>
+          <div class="text-ruby"><ruby>我<rt>Wǒ</rt></ruby><ruby>認<rt>rèn</rt></ruby><ruby>為<rt>wéi</rt></ruby><ruby>靈<rt>líng</rt></ruby><ruby>感<rt>gǎn</rt></ruby><ruby>對<rt>duì</rt></ruby><ruby>創<rt>chuàng</rt></ruby><ruby>作<rt>zuò</rt></ruby><ruby>十<rt>shí</rt></ruby><ruby>分<rt>fēn</rt></ruby><ruby>重<rt>zhòng</rt></ruby><ruby>要<rt>yào</rt></ruby><span class="punct">，</span><ruby>這<rt>zhè</rt></ruby><ruby>需<rt>xū</rt></ruby><ruby>要<rt>yào</rt></ruby><ruby>大<rt>dà</rt></ruby><ruby>量<rt>liàng</rt></ruby><ruby>的<rt>de</rt></ruby><ruby>閱<rt>yuè</rt></ruby><ruby>讀<rt>dú</rt></ruby><span class="punct">，</span><ruby>也<rt>yě</rt></ruby><ruby>需<rt>xū</rt></ruby><ruby>要<rt>yào</rt></ruby><ruby>細<rt>xì</rt></ruby><ruby>心<rt>xīn</rt></ruby><ruby>觀<rt>guān</rt></ruby><ruby>察<rt>chá</rt></ruby><span class="punct">，</span><ruby>從<rt>cóng</rt></ruby><ruby>現<rt>xiàn</rt></ruby><ruby>實<rt>shí</rt></ruby><ruby>生<rt>shēng</rt></ruby><ruby>活<rt>huó</rt></ruby><ruby>中<rt>zhōng</rt></ruby><ruby>積<rt>jī</rt></ruby><ruby>累<rt>lěi</rt></ruby><ruby>素<rt>sù</rt></ruby><ruby>材<rt>cái</rt></ruby><span class="punct">，</span><ruby>再<rt>zài</rt></ruby><ruby>加<rt>jiā</rt></ruby><ruby>以<rt>yǐ</rt></ruby><ruby>創<rt>chuàng</rt></ruby><ruby>作<rt>zuò</rt></ruby><span class="punct">。</span></div>
+        </div>
+      </div>
+
+      <div class="line-card" data-audio="audio/l2_13.mp3">
+        <button class="speak-btn" onclick="playLine(this)">🔊 朗讀</button>
+        <div class="line-body">
+          <div class="speaker">慧琳（Huìlín）：</div>
+          <div class="text-ruby"><ruby>今<rt>Jīn</rt></ruby><ruby>天<rt>tiān</rt></ruby><ruby>的<rt>de</rt></ruby><ruby>訪<rt>fǎng</rt></ruby><ruby>問<rt>wèn</rt></ruby><ruby>真<rt>zhēn</rt></ruby><ruby>是<rt>shì</rt></ruby><ruby>讓<rt>ràng</rt></ruby><ruby>我<rt>wǒ</rt></ruby><ruby>受<rt>shòu</rt></ruby><ruby>益<rt>yì</rt></ruby><ruby>匪<rt>fěi</rt></ruby><ruby>淺<rt>qiǎn</rt></ruby><span class="punct">，</span><ruby>再<rt>zài</rt></ruby><ruby>次<rt>cì</rt></ruby><ruby>謝<rt>xiè</rt></ruby><ruby>謝<rt>xie</rt></ruby><ruby>您<rt>nín</rt></ruby><span class="punct">！</span></div>
+        </div>
+      </div>
+
+      <div class="line-card" data-audio="audio/l2_14.mp3">
+        <button class="speak-btn" onclick="playLine(this)">🔊 朗讀</button>
+        <div class="line-body">
+          <div class="speaker">莫文文（Mò Wénwén）：</div>
+          <div class="text-ruby"><ruby>不<rt>Bú</rt></ruby><ruby>謝<rt>xiè</rt></ruby><span class="punct">。</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson" id="reading1">
+      <div class="lesson-header">
+        <h2>附：第 1 課作業《放聲讀》短文</h2>
+        <button class="btn btn-primary" onclick="playSection('reading1')">▶ 朗讀短文</button>
+      </div>
+
+      <div class="line-card" data-audio="audio/r1_01.mp3">
+        <button class="speak-btn" onclick="playLine(this)">🔊 朗讀</button>
+        <div class="line-body">
+          
+          <div class="text-ruby"><ruby>書<rt>Shū</rt></ruby><ruby>籍<rt>jí</rt></ruby><ruby>好<rt>hǎo</rt></ruby><ruby>比<rt>bǐ</rt></ruby><ruby>食<rt>shí</rt></ruby><ruby>品<rt>pǐn</rt></ruby><span class="punct">。</span><ruby>有<rt>Yǒu</rt></ruby><ruby>些<rt>xiē</rt></ruby><ruby>只<rt>zhǐ</rt></ruby><ruby>須<rt>xū</rt></ruby><ruby>淺<rt>qiǎn</rt></ruby><ruby>嚐<rt>cháng</rt></ruby><span class="punct">，</span><ruby>有<rt>yǒu</rt></ruby><ruby>些<rt>xiē</rt></ruby><ruby>可<rt>kě</rt></ruby><ruby>以<rt>yǐ</rt></ruby><ruby>吞<rt>tūn</rt></ruby><ruby>嚥<rt>yàn</rt></ruby><span class="punct">。</span><ruby>只<rt>Zhǐ</rt></ruby><ruby>有<rt>yǒu</rt></ruby><ruby>少<rt>shǎo</rt></ruby><ruby>數<rt>shù</rt></ruby><ruby>需<rt>xū</rt></ruby><ruby>要<rt>yào</rt></ruby><ruby>仔<rt>zǐ</rt></ruby><ruby>細<rt>xì</rt></ruby><ruby>咀<rt>jǔ</rt></ruby><ruby>嚼<rt>jué</rt></ruby><span class="punct">，</span><ruby>慢<rt>màn</rt></ruby><ruby>慢<rt>màn</rt></ruby><ruby>品<rt>pǐn</rt></ruby><ruby>味<rt>wèi</rt></ruby><span class="punct">。</span><ruby>所<rt>Suǒ</rt></ruby><ruby>以<rt>yǐ</rt></ruby><span class="punct">，</span><ruby>有<rt>yǒu</rt></ruby><ruby>的<rt>de</rt></ruby><ruby>書<rt>shū</rt></ruby><ruby>只<rt>zhǐ</rt></ruby><ruby>要<rt>yào</rt></ruby><ruby>讀<rt>dú</rt></ruby><ruby>其<rt>qí</rt></ruby><ruby>中<rt>zhōng</rt></ruby><ruby>一<rt>yí</rt></ruby><ruby>部<rt>bù</rt></ruby><ruby>分<rt>fen</rt></ruby><span class="punct">，</span><ruby>有<rt>yǒu</rt></ruby><ruby>的<rt>de</rt></ruby><ruby>書<rt>shū</rt></ruby><ruby>只<rt>zhǐ</rt></ruby><ruby>須<rt>xū</rt></ruby><ruby>知<rt>zhī</rt></ruby><ruby>其<rt>qí</rt></ruby><ruby>中<rt>zhōng</rt></ruby><ruby>梗<rt>gěng</rt></ruby><ruby>概<rt>gài</rt></ruby><span class="punct">，</span><ruby>而<rt>ér</rt></ruby><ruby>對<rt>duì</rt></ruby><ruby>於<rt>yú</rt></ruby><ruby>少<rt>shǎo</rt></ruby><ruby>數<rt>shù</rt></ruby><ruby>好<rt>hǎo</rt></ruby><ruby>書<rt>shū</rt></ruby><span class="punct">，</span><ruby>則<rt>zé</rt></ruby><ruby>要<rt>yào</rt></ruby><ruby>讀<rt>dú</rt></ruby><ruby>通<rt>tōng</rt></ruby><span class="punct">，</span><ruby>細<rt>xì</rt></ruby><ruby>讀<rt>dú</rt></ruby><span class="punct">，</span><ruby>反<rt>fǎn</rt></ruby><ruby>覆<rt>fù</rt></ruby><ruby>地<rt>de</rt></ruby><ruby>讀<rt>dú</rt></ruby><span class="punct">。</span></div>
+        </div>
+      </div>
+      <div class="source-note">（節選自〔英〕培根《論求知》）</div>
+    </section>
+  </div>
+
+  <script>
+    const player = new Audio();
+    const rateSelect = document.getElementById('rateSelect');
+    const statusText = document.getElementById('statusText');
+    let queue = [];
+    let queueIdx = 0;
+
+    function clearHighlight() {
+      document.querySelectorAll('.line-card.speaking').forEach(el => el.classList.remove('speaking'));
+    }
+
+    function updateRate() {
+      player.playbackRate = parseFloat(rateSelect.value) || 1;
+    }
+
+    function stopAudio() {
+      queue = [];
+      queueIdx = 0;
+      player.pause();
+      player.currentTime = 0;
+      clearHighlight();
+      statusText.textContent = '已停止';
+    }
+
+    function playCard(card, onDone) {
+      clearHighlight();
+      card.classList.add('speaking');
+      card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+      player.src = card.dataset.audio;
+      player.playbackRate = parseFloat(rateSelect.value) || 1;
+      statusText.textContent = '正在朗讀…';
+
+      player.onended = () => {
+        card.classList.remove('speaking');
+        if (onDone) onDone();
+      };
+      player.onerror = () => {
+        card.classList.remove('speaking');
+        statusText.textContent = '音頻載入失敗（請確認 audio 資料夾與 HTML 在同一目錄）';
+      };
+
+      player.play().catch(() => {
+        statusText.textContent = '無法播放音頻';
+      });
+    }
+
+    function playLine(btn) {
+      queue = [];
+      const card = btn.closest('.line-card');
+      playCard(card, () => {
+        statusText.textContent = '就緒（Edge TTS 已就緒）';
+      });
+    }
+
+    function playSection(sectionId) {
+      queue = Array.from(document.querySelectorAll(`#${sectionId} .line-card`));
+      queueIdx = 0;
+      if (!queue.length) return;
+
+      function next() {
+        if (queueIdx >= queue.length) {
+          statusText.textContent = '朗讀完成';
+          return;
+        }
+        const card = queue[queueIdx++];
+        playCard(card, next);
+      }
+      next();
+    }
+
+    function togglePinyin() {
+      document.body.classList.toggle('hide-pinyin');
+      const hidden = document.body.classList.contains('hide-pinyin');
+      document.getElementById('pinyinBtn').textContent = hidden ? '顯示拼音' : '隱藏拼音';
+    }
+  </script>
+</body>
+</html>
