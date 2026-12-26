@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>中二普通話（S2T1）— 第一學期模擬試卷</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --primary: #2563eb;
+      --primary-soft: #eff6ff;
+      --ok: #047857;
+      --ok-soft: #ecfdf5;
+      --bad: #b91c1c;
+      --bad-soft: #fef2f2;
+      --warn: #b45309;
+      --warn-soft: #fffbeb;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 24px 16px 80px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+      line-height: 1.7;
+    }
+
+    .container {
+      max-width: 940px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #ffffff;
+      padding: 26px 30px;
+      border-radius: 16px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 24px rgba(37, 99, 235, 0.16);
+    }
+
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 1.65rem;
+    }
+
+    header p {
+      margin: 0;
+      opacity: 0.92;
+      font-size: 0.95rem;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 10px;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    }
+
+    .timer {
+      font-weight: 700;
+      font-size: 1rem;
+      color: #1e3a8a;
+      background: var(--primary-soft);
+      padding: 6px 12px;
+      border-radius: 8px;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text);
+      padding: 7px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .btn:hover { background: #f3f4f6; }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover { background: #1d4ed8; }
+
+    .btn-success {
+      background: var(--ok);
+      border-color: var(--ok);
+      color: #ffffff;
+    }
+
+    .btn-success:hover { background: #065f46; }
+
+    .score-banner {
+      display: none;
+      background: var(--card);
+      border: 2px solid var(--primary);
+      border-radius: 14px;
+      padding: 18px 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.1);
+    }
+
+    .score-banner.show { display: block; }
+
+    .score-big {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #1e3a8a;
+    }
+
+    section.part {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 26px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+
+    section.part h2 {
+      margin: 0 0 6px;
+      font-size: 1.22rem;
+      color: #1e3a8a;
+      border-bottom: 2px solid var(--primary-soft);
+      padding-bottom: 8px;
+    }
+
+    .part-desc {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .q-item {
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 12px;
+      background: #fcfcfd;
+    }
+
+    .q-item.correct {
+      border-color: var(--ok);
+      background: var(--ok-soft);
+    }
+
+    .q-item.wrong {
+      border-color: var(--bad);
+      background: var(--bad-soft);
+    }
+
+    .q-title {
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 8px;
+    }
+
+    label.opt {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #ffffff;
+      cursor: pointer;
+      font-size: 0.94rem;
+    }
+
+    label.opt:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    input[type="text"] {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 1rem;
+      width: 220px;
+      max-width: 100%;
+    }
+
+    code.pinyin {
+      font-family: "SFMono-Regular", Menlo, Consolas, "Noto Sans", sans-serif;
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 0.93em;
+    }
+
+    .audio-play {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border: 1px solid var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-radius: 8px;
+      padding: 4px 11px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-left: 8px;
+    }
+
+    .audio-play:hover { background: #dbeafe; }
+
+    .feedback {
+      display: none;
+      margin-top: 10px;
+      font-size: 0.9rem;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.85);
+      border-left: 3px solid var(--muted);
+    }
+
+    .q-item.correct .feedback {
+      display: block;
+      border-color: var(--ok);
+      color: var(--ok);
+    }
+
+    .q-item.wrong .feedback {
+      display: block;
+      border-color: var(--bad);
+      color: var(--bad);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>中二普通話（S2T1）— 第一學期模擬試卷</h1>
+      <p>範圍：漢語拼音與標調、輕聲區別詞義、第 1 課《開卷有益》、第 2 課《做訪問》、「一」「不」變調、第三聲連讀變調｜滿分 100 分</p>
+    </header>
+
+    <div class="topbar">
+      <div class="timer" id="timerDisplay">⏱ 45:00</div>
+      <button class="btn" onclick="toggleTimer()" id="timerBtn">暫停計時</button>
+      <button class="btn btn-success" onclick="gradeExam()">✓ 批改試卷</button>
+      <button class="btn btn-primary" onclick="showAllAnswers()">顯示參考答案</button>
+      <button class="btn" onclick="resetExam()">↻ 重做試卷</button>
+    </div>
+
+    <div class="score-banner" id="scoreBanner">
+      <div class="score-big" id="scoreText"></div>
+      <div id="scoreDetail" style="margin-top:6px;color:#4b5563;"></div>
+    </div>
+
+    <!-- Part 1: 漢語拼音與標調 (20分) -->
+    <section class="part" data-part="1">
+      <h2>甲部：漢語拼音基礎與標調規則（共 20 分，每題 4 分）</h2>
+      <p class="part-desc">選出最合適的答案。</p>
+
+      <div class="q-item" data-type="mcq" data-pts="4" data-ans="B" data-exp="四聲的正確全稱順序為：陰平（ˉ）、陽平（ˊ）、上聲（ˇ）、去聲（ˋ）。">
+        <div class="q-title">1. 普通話四聲的正確名稱順序是甚麼？</div>
+        <div class="options">
+          <label class="opt"><input type="radio" name="q1" value="A"> A. 陰、陽、上、去</label>
+          <label class="opt"><input type="radio" name="q1" value="B"> B. 陰平、陽平、上聲、去聲</label>
+          <label class="opt"><input type="radio" name="q1" value="C"> C. 平聲、上聲、去聲、入聲</label>
+          <label class="opt"><input type="radio" name="q1" value="D"> D. 陽平、陰平、去聲、上聲</label>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <div class="q-item" data-type="mcq" data-pts="4" data-ans="C" data-exp="根據標調口訣「有 a 標在 a，無 a 找 o、e；i、u 並列標在後」，「蟹」的韻母是 ie，無 a、o，所以標在 e 上；「蟹」讀第四聲，故為 chǎo xiè。">
+        <div class="q-title">2. 「炒蟹」的正確漢語拼音是哪一項？</div>
+        <div class="options">
+          <label class="opt"><input type="radio" name="q2" value="A"> A. <code class="pinyin">chǎo xǐe</code></label>
+          <label class="opt"><input type="radio" name="q2" value="B"> B. <code class="pinyin">chǎo xié</code></label>
+          <label class="opt"><input type="radio" name="q2" value="C"> C. <code class="pinyin">chǎo xiè</code></label>
+          <label class="opt"><input type="radio" name="q2" value="D"> D. <code class="pinyin">cháo xìe</code></label>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <div class="q-item" data-type="mcq" data-pts="4" data-ans="A" data-exp="「i、u 並列標在後」：jiù（u 在後標在 u 上），guī（i 在後標在 i 上，並把點抹去）。">
+        <div class="q-title">3. 下列哪一項的標調位置完全正確？</div>
+        <div class="options">
+          <label class="opt"><input type="radio" name="q3" value="A"> A. <code class="pinyin">jiù jiu</code>（舅舅）</label>
+          <label class="opt"><input type="radio" name="q3" value="B"> B. <code class="pinyin">jìu jiu</code>（舅舅）</label>
+          <label class="opt"><input type="radio" name="q3" value="C"> C. <code class="pinyin">lǚ xíng</code> 寫成 <code class="pinyin">lǔ xíng</code>（旅行）</label>
+          <label class="opt"><input type="radio" name="q3" value="D"> D. <code class="pinyin">guān chǎ</code>（觀察）</label>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <div class="q-item" data-type="mcq" data-pts="4" data-ans="D" data-exp="「觀察」是 guān chá，「體驗」是 tǐ yàn，「演說家」是 yǎn shuō jiā，「優異獎」是 yōu yì jiǎng。">
+        <div class="q-title">4. 下列哪個詞語的聲調完全正確？</div>
+        <div class="options">
+          <label class="opt"><input type="radio" name="q4" value="A"> A. 觀察 <code class="pinyin">guān chǎ</code></label>
+          <label class="opt"><input type="radio" name="q4" value="B"> B. 體驗 <code class="pinyin">tí yàn</code></label>
+          <label class="opt"><input type="radio" name="q4" value="C"> C. 演說家 <code class="pinyin">yán shuō jiā</code></label>
+          <label class="opt"><input type="radio" name="q4" value="D"> D. 優異獎 <code class="pinyin">yōu yì jiǎng</code></label>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <div class="q-item" data-type="mcq" data-pts="4" data-ans="B" data-exp="「優異獎」的 yōu（ou 找 o）、yì（i 上標調把點抹）、jiǎng（有 a 標在 a）。">
+        <div class="q-title">5. 「這張書單上的故事真叫人感動」中，下列哪一項拼音正確？</div>
+        <div class="options">
+          <label class="opt"><input type="radio" name="q5" value="A"> A. 書單 <code class="pinyin">sū dān</code></label>
+          <label class="opt"><input type="radio" name="q5" value="B"> B. 故事 <code class="pinyin">gù shi</code></label>
+          <label class="opt"><input type="radio" name="q5" value="C"> C. 感動 <code class="pinyin">gǎn dōng</code></label>
+          <label class="opt"><input type="radio" name="q5" value="D"> D. 自傳 <code class="pinyin">zǐ zhuàn</code></label>
+        </div>
+        <div class="feedback"></div>
+      </div>
+    </section>
+
+    <!-- Part 2: 輕聲與聆聽辨別 (20分) -->
+    <section class="part" data-part="2">
+      <h2>乙部：輕聲與區別詞義（含聆聽題）（共 20 分，每題 4 分）</h2>
+      <p class="part-desc">點擊播放鍵聆聽普通話讀音，或根據語境選出正確答案。</p>
+
+      <div class="q-item" data-type="mcq" data-pts="4" data-ans="C" data-exp="「大意」讀作 dà yi（輕聲）時表示粗心、疏忽；讀作 dà yì（第四聲）時表示中心大意／基本意思。">
+        <div class="q-title">6. 聆聽錄音，選出句子中「大意」的正確讀音和意思：
+          <button class="audio-play" type="button" onclick="playClip('audio/n_11b.mp3')">🔊 播放錄音</button>
+        </div>
+        <div class="options">
+          <label class="opt"><input type="radio" name="q6" value="A"> A. <code class="pinyin">dà yì</code>（基本意思）</label>
+          <label class="opt"><input type="radio" name="q6" value="B"> B. <code class="pinyin">dà yì</code>（粗心、疏忽）</label>
+          <label class="opt"><input type="radio" name="q6" value="C"> C. <code class="pinyin">dà yi</code>（粗心、疏忽）</label>
+          <label class="opt"><input type="radio" name="q6" value="D"> D. <code class="pinyin">dà yi</code>（基本意思）</label>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <div class="q-item" data-type="mcq" data-pts="4" data-ans="A" data-exp="「多少」讀作 duō shao（輕聲）時表示「稍微」（天氣多少涼快了一些）；讀作 duō shǎo（第三聲）時表示「數量」。">
+        <div class="q-title">7. 聆聽錄音，「多少」在這句中的讀音和意思是：
+          <button class="audio-play" type="button" onclick="playClip('audio/n_14b.mp3')">🔊 播放錄音</button>
+        </div>
+        <div class="options">
+          <label class="opt"><input type="radio" name="q7" value="A"> A. <code class="pinyin">duō shao</code>（稍微）</label>
+          <label class="opt"><input type="radio" name="q7" value="B"> B. <code class="pinyin">duō shǎo</code>（稍微）</label>
+          <label class="opt"><input type="radio" name="q7" value="C"> C. <code class="pinyin">duō shǎo</code>（數量）</label>
+          <label class="opt"><input type="radio" name="q7" value="D"> D. <code class="pinyin">duō shao</code>（數量）</label>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <div class="q-item" data-type="mcq" data-pts="4" data-ans="D" data-exp="「大方」讀 dà fang（輕聲）解作不小氣、不拘束；「自然」讀 zì ran（輕聲）解作不勉強；「地下」讀 dì xia（輕聲）指地面上；「買賣」讀 mǎi mai（輕聲）解作做生意。">
+        <div class="q-title">8. 下列哪一句中的劃線詞語<strong>必須讀輕聲</strong>？</div>
+        <div class="options">
+          <label class="opt"><input type="radio" name="q8" value="A"> A. 這幅畫十分貼近<u>自然</u>界。</label>
+          <label class="opt"><input type="radio" name="q8" value="B"> B. 他們正進行秘密的<u>地下</u>活動。</label>
+          <label class="opt"><input type="radio" name="q8" value="C"> C. 這條是<u>東西</u>走向的街道。</label>
+          <label class="opt"><input type="radio" name="q8" value="D"> D. 他待人接物非常<u>大方</u>，毫不拘束。</label>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <div class="q-item" data-type="mcq" data-pts="4" data-ans="B" data-exp="「男子」不是輕聲詞（nán zǐ）；「熱鬧」（rè nao）、「打算」（dǎ suan）、「動靜」（dòng jing）、「石頭」（shí tou）都是輕聲詞。">
+        <div class="q-title">9. 下列哪一組詞語<strong>全部</strong>都是輕聲詞？</div>
+        <div class="options">
+          <label class="opt"><input type="radio" name="q9" value="A"> A. 男子、打算、明白</label>
+          <label class="opt"><input type="radio" name="q9" value="B"> B. 熱鬧、動靜、石頭</label>
+          <label class="opt"><input type="radio" name="q9" value="C"> C. 眼睛、眼鏡、朋友</label>
+          <label class="opt"><input type="radio" name="q9" value="D"> D. 自傳、耳朵、擺設</label>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <div class="q-item" data-type="mcq" data-pts="4" data-ans="C" data-exp="「眉目」讀 méi mu（輕聲）時表示「頭緒」；「門道」讀 mén dao（輕聲）表示「門路／方法」；「合計」讀 hé ji（輕聲）表示「商量」。">
+        <div class="q-title">10. 「這件事情終於弄出點眉目來了。」句中「眉目」應讀作：</div>
+        <div class="options">
+          <label class="opt"><input type="radio" name="q10" value="A"> A. <code class="pinyin">méi mù</code>（眉毛和眼睛）</label>
+          <label class="opt"><input type="radio" name="q10" value="B"> B. <code class="pinyin">méi mù</code>（頭緒）</label>
+          <label class="opt"><input type="radio" name="q10" value="C"> C. <code class="pinyin">méi mu</code>（頭緒）</label>
+          <label class="opt"><input type="radio" name="q10" value="D"> D. <code class="pinyin">méi mu</code>（外貌）</label>
+        </div>
+        <div class="feedback"></div>
+      </div>
+    </section>
+
+    <!-- Part 3: 一、不、第三聲變調 (25分) -->
+    <section class="part" data-part="3">
+      <h2>丙部：「一」、「不」變調與第三聲連讀變調（共 25 分，每題 5 分）</h2>
+      <p class="part-desc">選出正確的變調讀音。</p>
+
+      <div class="q-item" data-type="mcq" data-pts="5" data-ans="A" data-exp="「一」表示序數或固定說法（第一、大年初一、一五一十）時讀原調 yī；「一步登天」中「步」是第四聲，故「一」讀第二聲 yí；「一心一意」中「心」是第一聲（讀 yì），「意」是第四聲（讀 yí）；「說一說」夾在詞語中間讀輕聲 yi。">
+        <div class="q-title">11. 下列哪個詞語中的「一」讀<strong>原調第一聲（<code class="pinyin">yī</code>）</strong>？</div>
+        <div class="options">
+          <label class="opt"><input type="radio" name="q11" value="A"> A. 始終如<u>一</u></label>
+          <label class="opt"><input type="radio" name="q11" value="B"> B. <u>一</u>步登天</label>
+          <label class="opt"><input type="radio" name="q11" value="C"> C. <u>一</u>手包辦</label>
+          <label class="opt"><input type="radio" name="q11" value="D"> D. 說<u>一</u>說</label>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <div class="q-item" data-type="mcq" data-pts="5" data-ans="D" data-exp="「一」在第一、二、三聲前讀第四聲（yì），在第四聲前讀第二聲（yí）。「張」（zhāng，一聲）前讀 yì；「弛」（chí，二聲）前讀 yì。故「一張一弛」為 yì zhāng yì chí。">
+        <div class="q-title">12. 「一張一弛」中兩個「一」字的正確讀音分別是：</div>
+        <div class="options">
+          <label class="opt"><input type="radio" name="q12" value="A"> A. <code class="pinyin">yī ... yī</code></label>
+          <label class="opt"><input type="radio" name="q12" value="B"> B. <code class="pinyin">yí ... yí</code></label>
+          <label class="opt"><input type="radio" name="q12" value="C"> C. <code class="pinyin">yì ... yí</code></label>
+          <label class="opt"><input type="radio" name="q12" value="D"> D. <code class="pinyin">yì ... yì</code></label>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <div class="q-item" data-type="mcq" data-pts="5" data-ans="B" data-exp="「不」在第四聲前讀第二聲（bú），如「不動聲色」（動 dòng 是第四聲）、「不痛不癢」（痛 tòng 是第四聲，癢 yǎng 是第三聲）。">
+        <div class="q-title">13. 下列哪個詞語中的「不」<strong>兩個都讀第二聲（<code class="pinyin">bú</code>）</strong>？</div>
+        <div class="options">
+          <label class="opt"><input type="radio" name="q13" value="A"> A. 不知不覺</label>
+          <label class="opt"><input type="radio" name="q13" value="B"> B. 不快不慢</label>
+          <label class="opt"><input type="radio" name="q13" value="C"> C. 不痛不癢</label>
+          <label class="opt"><input type="radio" name="q13" value="D"> D. 不折不扣</label>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <div class="q-item" data-type="mcq" data-pts="5" data-ans="C" data-exp="「是不是」中「不」夾在重疊字中間讀輕聲（shì bu shì）；「好不好」「對不起」「吃不了」中的「不」也讀輕聲。">
+        <div class="q-title">14. 「訪問是一定要準時，否則不太禮貌」—— 下列哪個「不」字讀<strong>輕聲（<code class="pinyin">bu</code>）</strong>？</div>
+        <div class="options">
+          <label class="opt"><input type="radio" name="q14" value="A"> A. 欲速<u>不</u>達</label>
+          <label class="opt"><input type="radio" name="q14" value="B"> B. 學會說「<u>不</u>」</label>
+          <label class="opt"><input type="radio" name="q14" value="C"> C. 對<u>不</u>起</label>
+          <label class="opt"><input type="radio" name="q14" value="D"> D. <u>不</u>卑<u>不</u>亢</label>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <div class="q-item" data-type="mcq" data-pts="5" data-ans="A" data-exp="「紙老虎」後兩個字（老虎）結合較緊密，所以第一個字「紙」讀半三聲（zhǐ），第二個字「老」讀第二聲（láo），第三個字「虎」讀本調（hǔ）。而「展覽館」「演講稿」前兩字結合緊密，前兩字讀第二聲。">
+        <div class="q-title">15. 根據第三聲連讀變調規則，「紙老虎」的正確變調讀音是：</div>
+        <div class="options">
+          <label class="opt"><input type="radio" name="q15" value="A"> A. <code class="pinyin">zhǐ láo hǔ</code></label>
+          <label class="opt"><input type="radio" name="q15" value="B"> B. <code class="pinyin">zhí láo hǔ</code></label>
+          <label class="opt"><input type="radio" name="q15" value="C"> C. <code class="pinyin">zhí lǎo hǔ</code></label>
+          <label class="opt"><input type="radio" name="q15" value="D"> D. <code class="pinyin">zhǐ lǎo hǔ</code></label>
+        </div>
+        <div class="feedback"></div>
+      </div>
+    </section>
+
+    <!-- Part 4: 譯寫漢字 (20分) -->
+    <section class="part" data-part="4">
+      <h2>丁部：根據漢語拼音寫出正確漢字（共 20 分，每題 5 分）</h2>
+      <p class="part-desc">請輸入繁體漢字（注意容易寫錯的字！）。</p>
+
+      <div class="q-item" data-type="text" data-pts="5" data-ans="拼搏" data-exp="注意是「拼搏」（提手旁「搏」），不可寫成「拼博」。">
+        <div class="q-title">16. <code class="pinyin">pīn bó</code>：<input type="text" name="q16" placeholder="輸入漢字" /></div>
+        <div class="feedback"></div>
+      </div>
+
+      <div class="q-item" data-type="text" data-pts="5" data-ans="聾啞人" data-exp="「聾啞人」（lóng yǎ rén）出自第 1 課課文。">
+        <div class="q-title">17. <code class="pinyin">lóng yǎ rén</code>：<input type="text" name="q17" placeholder="輸入漢字" /></div>
+        <div class="feedback"></div>
+      </div>
+
+      <div class="q-item" data-type="text" data-pts="5" data-ans="瓶頸期" data-exp="「瓶頸期」（píng jǐng qī）出自第 2 課莫文文的訪問。">
+        <div class="q-title">18. <code class="pinyin">píng jǐng qī</code>：<input type="text" name="q18" placeholder="輸入漢字" /></div>
+        <div class="feedback"></div>
+      </div>
+
+      <div class="q-item" data-type="text" data-pts="5" data-ans="受益匪淺" data-exp="「受益匪淺」（shòu yì fěi qiǎn）出自第 2 課課文，指得到很多好處和啟發。">
+        <div class="q-title">19. <code class="pinyin">shòu yì fěi qiǎn</code>：<input type="text" name="q19" placeholder="輸入漢字" /></div>
+        <div class="feedback"></div>
+      </div>
+    </section>
+
+    <!-- Part 5: 課文內容理解 (15分) -->
+    <section class="part" data-part="5">
+      <h2>戊部：課文內容理解（共 15 分，每題 5 分）</h2>
+      <p class="part-desc">根據第 1 課《開卷有益》及第 2 課《做訪問》內容選出正確答案。</p>
+
+      <div class="q-item" data-type="mcq" data-pts="5" data-ans="C" data-exp="《假如給我三天光明》是美國又盲又聾的作家海倫・凱勒的自傳，文俊讀完後提醒自己要珍惜健康和生命，並用眼睛和耳朵感受世界的美。">
+        <div class="q-title">20. 在第 1 課中，李文俊讀完《假如給我三天光明》後有甚麼體會？</div>
+        <div class="options">
+          <label class="opt"><input type="radio" name="q20" value="A"> A. 應該多參加閱讀報告比賽</label>
+          <label class="opt"><input type="radio" name="q20" value="B"> B. 科技進步能解決所有問題</label>
+          <label class="opt"><input type="radio" name="q20" value="C"> C. 要珍惜健康和生命，用眼睛和耳朵感受世界的美</label>
+          <label class="opt"><input type="radio" name="q20" value="D"> D. 要成為著名的演說家</label>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <div class="q-item" data-type="mcq" data-pts="5" data-ans="B" data-exp="莫文文完成第二本作品後，覺得內容千篇一律都是旅行感受，陷入瓶頸期；後來她從個人見聞擴展到寫各地的地理歷史和風土人情，找到新方向。">
+        <div class="q-title">21. 在第 2 課中，作家莫文文是如何克服創作瓶頸期的？</div>
+        <div class="options">
+          <label class="opt"><input type="radio" name="q21" value="A"> A. 暫停寫作，專心攝影</label>
+          <label class="opt"><input type="radio" name="q21" value="B"> B. 從個人見聞擴展到寫各地的地理歷史和風土人情</label>
+          <label class="opt"><input type="radio" name="q21" value="C"> C. 把日記直接整理成書</label>
+          <label class="opt"><input type="radio" name="q21" value="D"> D. 只寫社交網站的旅行感想</label>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <div class="q-item" data-type="mcq" data-pts="5" data-ans="D" data-exp="培根《論求知》指出：「有的書只要讀其中一部分，有的書只須知其中梗概，而對於少數好書，則要讀通，細讀，反覆地讀。」">
+        <div class="q-title">22. 根據第 1 課作業《放聲讀》短文，對於「少數好書」，我們應該怎樣讀？</div>
+        <div class="options">
+          <label class="opt"><input type="radio" name="q22" value="A"> A. 只須淺嚐</label>
+          <label class="opt"><input type="radio" name="q22" value="B"> B. 可以吞嚥</label>
+          <label class="opt"><input type="radio" name="q22" value="C"> C. 只須知其中梗概</label>
+          <label class="opt"><input type="radio" name="q22" value="D"> D. 讀通，細讀，反覆地讀</label>
+        </div>
+        <div class="feedback"></div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // Timer (45 minutes)
+    let secondsLeft = 45 * 60;
+    let timerRunning = true;
+    const timerDisplay = document.getElementById('timerDisplay');
+    const timerBtn = document.getElementById('timerBtn');
+
+    setInterval(() => {
+      if (!timerRunning || secondsLeft <= 0) return;
+      secondsLeft--;
+      const m = String(Math.floor(secondsLeft / 60)).padStart(2, '0');
+      const s = String(secondsLeft % 60).padStart(2, '0');
+      timerDisplay.textContent = `⏱ ${m}:${s}`;
+    }, 1000);
+
+    function toggleTimer() {
+      timerRunning = !timerRunning;
+      timerBtn.textContent = timerRunning ? '暫停計時' : '繼續計時';
+    }
+
+    // Audio player for listening questions
+    const audioPlayer = new Audio();
+    function playClip(src) {
+      audioPlayer.src = src;
+      audioPlayer.play().catch(() => alert('音頻載入失敗，請確認 audio 資料夾與本試卷在同一目錄。'));
+    }
+
+    // Grading
+    function gradeExam() {
+      let total = 0;
+      let earned = 0;
+      let correctCount = 0;
+      const items = document.querySelectorAll('.q-item');
+
+      items.forEach((item) => {
+        const pts = parseInt(item.dataset.pts, 10);
+        const ans = item.dataset.ans;
+        const exp = item.dataset.exp;
+        const type = item.dataset.type;
+        const fb = item.querySelector('.feedback');
+        total += pts;
+
+        item.classList.remove('correct', 'wrong');
+        let userAns = '';
+
+        if (type === 'mcq') {
+          const checked = item.querySelector('input[type="radio"]:checked');
+          userAns = checked ? checked.value : '';
+        } else {
+          const inp = item.querySelector('input[type="text"]');
+          userAns = inp ? inp.value.trim() : '';
+        }
+
+        if (userAns === ans) {
+          earned += pts;
+          correctCount++;
+          item.classList.add('correct');
+          fb.innerHTML = `<strong>✓ 正確（+${pts} 分）</strong> — ${exp}`;
+        } else {
+          item.classList.add('wrong');
+          fb.innerHTML = `<strong>✗ 錯誤（正確答案：${ans}）</strong> — ${exp}`;
+        }
+      });
+
+      const banner = document.getElementById('scoreBanner');
+      banner.classList.add('show');
+      document.getElementById('scoreText').textContent = `總分：${earned} / ${total} 分（答對 ${correctCount} / ${items.length} 題）`;
+      document.getElementById('scoreDetail').textContent =
+        earned >= 85 ? '表現優異！繼續保持！' :
+        earned >= 65 ? '不錯，請重點複習標紅色的錯題！' :
+        '建議先複習溫習摘要及課文錄音，再重做一次。';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showAllAnswers() {
+      document.querySelectorAll('.q-item').forEach((item) => {
+        const ans = item.dataset.ans;
+        const exp = item.dataset.exp;
+        const fb = item.querySelector('.feedback');
+        item.classList.remove('wrong');
+        item.classList.add('correct');
+        fb.innerHTML = `<strong>參考答案：${ans}</strong> — ${exp}`;
+      });
+    }
+
+    function resetExam() {
+      document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+      document.querySelectorAll('input[type="text"]').forEach(t => t.value = '');
+      document.querySelectorAll('.q-item').forEach(item => {
+        item.classList.remove('correct', 'wrong');
+        item.querySelector('.feedback').innerHTML = '';
+      });
+      document.getElementById('scoreBanner').classList.remove('show');
+      secondsLeft = 45 * 60;
+      timerDisplay.textContent = '⏱ 45:00';
+      timerRunning = true;
+      timerBtn.textContent = '暫停計時';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
