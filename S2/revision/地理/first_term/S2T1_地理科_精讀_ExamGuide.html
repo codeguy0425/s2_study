@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>S2 Geography — 1st Term Exam 精讀 (Whole C4 Trouble of Water)</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+      --err: #b91c1c;
+      --err-bg: #fee2e2;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .nav {
+      background: #0f172a;
+      color: #fff;
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-title { font-weight: 700; font-size: 0.95rem; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .nav-links a {
+      color: #cbd5e1;
+      text-decoration: none;
+      padding: 0.35rem 0.65rem;
+      border-radius: 6px;
+      font-size: 0.8rem;
+    }
+    .nav-links a:hover { background: #1e293b; color: #fff; }
+    .nav-links a.active { background: var(--accent); color: #fff; font-weight: 600; }
+    .container { max-width: 1020px; margin: 1.5rem auto 3rem; padding: 0 1rem; }
+    .header-card, .section-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.25rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .header-card {
+      border-top: 5px solid var(--accent);
+    }
+    .header-card h1 { margin: 0 0 0.35rem; font-size: 1.5rem; }
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 0.4rem;
+    }
+    .section-card h2 {
+      margin: 0 0 0.85rem;
+      font-size: 1.2rem;
+      color: #0f172a;
+      border-bottom: 2px solid var(--accent-soft);
+      padding-bottom: 0.4rem;
+    }
+    .section-card h3 {
+      margin: 1rem 0 0.45rem;
+      font-size: 1.02rem;
+      color: #1e3a8a;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.75rem 0;
+      font-size: 0.9rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.55rem 0.7rem;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: #f8fafc; font-weight: 600; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin: 0.65rem 0;
+    }
+    @media (max-width: 720px) { .grid-2 { grid-template-columns: 1fr; } }
+    .box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.95rem 1.05rem;
+      background: #fafbfc;
+    }
+    .alert-tip {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      padding: 0.75rem 1rem;
+      border-radius: 0 8px 8px 0;
+      margin: 0.75rem 0;
+      font-size: 0.92rem;
+    }
+    .alert-warn {
+      background: var(--warn-bg);
+      border-left: 4px solid var(--warn);
+      padding: 0.75rem 1rem;
+      border-radius: 0 8px 8px 0;
+      margin: 0.75rem 0;
+      font-size: 0.92rem;
+    }
+    .alert-ok {
+      background: var(--ok-bg);
+      border-left: 4px solid var(--ok);
+      padding: 0.75rem 1rem;
+      border-radius: 0 8px 8px 0;
+      margin: 0.75rem 0;
+      font-size: 0.92rem;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .badge-ok { background: var(--ok-bg); color: var(--ok); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn); }
+    .badge-err { background: var(--err-bg); color: var(--err); }
+    .figure-img {
+      max-width: 100%;
+      height: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      display: block;
+      margin: 0.6rem auto;
+    }
+    ul { margin: 0.35rem 0; padding-left: 1.25rem; }
+    li { margin-bottom: 0.3rem; }
+    @media print {
+      .nav { display: none; }
+      body { background: #fff; }
+      .section-card, .header-card { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-title">S2 Geography — Study Hub</div>
+    <div class="nav-links">
+      <a href="S2T1_%E5%9C%B0%E7%90%86%E7%A7%91_%E7%B2%BE%E8%AE%80_ExamGuide.html" class="active">★ 精讀 Exam Guide</a>
+      <a href="S2T1_%E5%9C%B0%E7%90%86%E7%A7%91_%E5%B7%A5%E4%BD%9C%E7%B4%99_DrawingPieChart.html">WS 1: Pie Chart</a>
+      <a href="S2T1_%E5%9C%B0%E7%90%86%E7%A7%91_%E5%B7%A5%E4%BD%9C%E7%B4%99_ExploringTheGeographyOfChina.html">WS 2: Exploring China</a>
+      <a href="S2T1_%E5%9C%B0%E7%90%86%E7%A7%91_%E5%B7%A5%E4%BD%9C%E7%B4%99_noTitle.html">WS 3: Map &amp; Rainfall</a>
+      <a href="S2T1_%E5%9C%B0%E7%90%86%E7%A7%91_%E4%BD%9C%E6%A5%ADC1.html">WB C1: Workbook</a>
+      <a href="S2T1_%E5%9C%B0%E7%90%86%E7%A7%91_%E8%AA%B2%E6%96%87C1.html">TB C1: Textbook</a>
+      <a href="S2T1_%E5%9C%B0%E7%90%86%E7%A7%91_1stCommonTest.html">Test 1: Common Test</a>
+      <a href="S2T1_%E5%9C%B0%E7%90%86%E7%A7%91_Test%20(with%20answer).html">Test 2: Practice Test</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- HEADER & EXAM BLUEPRINT -->
+    <div class="header-card">
+      <h1>S.2 Geography 2026–2027 1st Term Exam 精讀 (C4: The Trouble of Water)</h1>
+      <div class="meta">
+        <span><strong>Date:</strong> 8 Jan 2027 (Fri)</span>
+        <span><strong>Time:</strong> 08:30 – 09:30 (60 mins)</span>
+        <span><strong>Scope:</strong> Whole C4 (Units 1 – 6)</span>
+        <span><strong>Total:</strong> 70 marks + 7 BONUS</span>
+      </div>
+
+      <table>
+        <thead>
+          <tr><th>Section</th><th>Format</th><th>Marks</th><th>Suggested Time</th><th>Key Focus</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>A</strong></td><td>Multiple-Choice Questions (MC sheet)</td><td>22</td><td>15 mins</td><td>All Units 1–6 concepts, map/graph reading</td></tr>
+          <tr><td><strong>B</strong></td><td>Map Reading Question (Answer sheet)</td><td>8</td><td>5 mins</td><td>China's major rivers &amp; freshwater lakes (easy 8/8!)</td></tr>
+          <tr><td><strong>C</strong></td><td>Geographical Concepts (Answer sheet)</td><td>10</td><td>8 mins</td><td>Key terms, definitions, water cycle / zoning / measures</td></tr>
+          <tr><td><strong>D</strong></td><td>Data/Skill-based Structured Questions</td><td>30</td><td>25 mins</td><td>Pie chart, rainfall/climatic graph, cause-impact-solution</td></tr>
+          <tr><td><strong>E (Opt.)</strong></td><td>Challenging Question (BONUS)</td><td>+7</td><td>7 mins</td><td>Contour map flooding / data synthesis</td></tr>
+        </tbody>
+      </table>
+
+      <div class="alert-tip">
+        <strong>Stationery Checklist:</strong> Electronic calculator, <strong>protractor (量角器)</strong>, ruler, pencil, eraser. Bringing a protractor + calculator means a <strong>Pie Chart question</strong> is very likely in Section D or E!
+      </div>
+    </div>
+
+    <!-- SECTION B: MUST-SCORE CHINA MAP -->
+    <section class="section-card">
+      <h2>1. Section B Guaranteed 8/8: China's Major Rivers &amp; Lakes</h2>
+      <div class="grid-2" style="align-items:center;">
+        <img src="images/t1_secB_map.png" alt="China rivers and lakes map" class="figure-img" style="max-width:400px;" />
+        <div>
+          <h3>Rivers (North to South)</h3>
+          <ul>
+            <li><strong>① Songhua Jiang</strong> (松花江 — NE China, Heilongjiang)</li>
+            <li><strong>② Liao He</strong> (遼河 — NE China, Liaoning)</li>
+            <li><strong>Hai He</strong> (海河 — flows past Beijing/Tianjin)</li>
+            <li><strong>④ Huang He</strong> (黃河 — 2nd longest, "Mother River", most sediment)</li>
+            <li><strong>Huai He</strong> (淮河 — between Huang He &amp; Chang Jiang)</li>
+            <li><strong>③ Chang Jiang</strong> (長江 — longest in China, 3rd in world)</li>
+            <li><strong>⑤ Zhu Jiang</strong> (珠江 — southern China, flows to Pearl River Delta)</li>
+          </ul>
+          <h3>Lakes (Middle &amp; Lower Chang Jiang)</h3>
+          <ul>
+            <li><strong>C. Dongting Hu</strong> (洞庭湖 — west of Poyang Hu, Hunan)</li>
+            <li><strong>B. Poyang Hu</strong> (鄱陽湖 — <strong>largest freshwater lake</strong>, Jiangxi)</li>
+            <li><strong>A. Tai Hu</strong> (太湖 — near Shanghai/Chang Jiang mouth)</li>
+            <li><em>Bonus:</em> <strong>Qinghai Hu</strong> (青海湖 — largest saltwater lake, NW China)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- UNITS 1 & 2 -->
+    <section class="section-card">
+      <h2>2. Units 1 &amp; 2: Water Cycle &amp; China's Water Resources</h2>
+      <div class="grid-2">
+        <div class="box">
+          <h3>Unit 1 — Water Cycle &amp; Global Water</h3>
+          <ul>
+            <li><strong>6 Processes:</strong> Evaporation → Condensation → Precipitation → Transpiration (from plants) → Infiltration (into soil/groundwater) → Surface runoff (overland flow).</li>
+            <li><strong>Energy source:</strong> <strong>The sun</strong> (solar energy).</li>
+            <li><strong>Earth's water:</strong> Seawater <strong>97%</strong> (349.2°), Ice caps/glaciers <strong>2%</strong> (7.2°), Accessible freshwater <strong>1%</strong> (3.6°).</li>
+            <li><strong>Total vs Per Capita:</strong> China ranks <strong>5th</strong> in total freshwater, but per capita is only ~1/4 of world average due to its huge population.</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>Unit 2 — Distribution in China</h3>
+          <ul>
+            <li><strong>Pattern:</strong> Uneven; decreases from <strong>south-east to north-west</strong> (more in south, less in north).</li>
+            <li><strong>Extremes:</strong> Wettest = <strong>Huoshaoliao</strong> (Taiwan, ~6,500 mm); Driest = <strong>Turpan</strong> (Xinjiang, ~16 mm).</li>
+            <li><strong>Per Capita:</strong> Richest = <strong>Xizang</strong> (low pop.); Lowest = <strong>Tianjin</strong>.</li>
+            <li><strong>3 Factors:</strong>
+              <ol>
+                <li><strong>Monsoon system:</strong> <em>Summer</em> = wet onshore SE/SW monsoons (sea → land); <em>Winter</em> = dry offshore NW/NE monsoons (land → sea).</li>
+                <li><strong>Distance from sea:</strong> Coastal places receive more moisture; inland NW air becomes dry.</li>
+                <li><strong>Relief:</strong> High mountain ranges block moist onshore winds from reaching inland areas.</li>
+              </ol>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>Major Water Projects in China</h3>
+      <table>
+        <thead><tr><th>Project</th><th>Purpose</th><th>Key Details to Remember</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>South–North Water Transfer Project</strong></td>
+            <td>Divert water from Chang Jiang to <strong>northern</strong> China</td>
+            <td><strong>West route:</strong> Upper Chang Jiang → Upper Huang He<br /><strong>Central route:</strong> Middle Chang Jiang → Beijing &amp; Tianjin<br /><strong>East route:</strong> Lower Chang Jiang → Tianjin</td>
+          </tr>
+          <tr>
+            <td><strong>Three Gorges (Sanxia) Dam</strong></td>
+            <td>Control flooding in Chang Jiang basin (Yichang, Hubei)</td>
+            <td>Three Gorges = <strong>Qutang Xia, Wuxia, Xiling Xia</strong>.<br /><strong>Pros:</strong> Regulates discharge, stores rainwater, generates HEP, improves navigation.<br /><strong>Cons:</strong> Relocates residents, drowns farmland/wildlife habitats/historic sites, reduces downstream nutrients.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- UNIT 3: FLOODING -->
+    <section class="section-card">
+      <h2>3. Unit 3: Flooding in China (Causes, Impacts &amp; Measures)</h2>
+      <div class="grid-2">
+        <div class="box">
+          <h3>Causes of Flooding</h3>
+          <ul>
+            <li><strong>Natural causes:</strong>
+              <ul>
+                <li>Heavy &amp; prolonged rainfall (summer monsoons &amp; typhoons)</li>
+                <li>Rapid <strong>snowmelt / meltwater</strong> in spring/summer</li>
+                <li>Low-lying &amp; gentle relief in middle/lower courses</li>
+              </ul>
+            </li>
+            <li><strong>Human causes (4-step chain!):</strong>
+              <ul>
+                <li><strong>Deforestation:</strong> Less interception/infiltration → higher surface runoff → <strong>soil erosion</strong> → sediments washed into rivers → <strong>silting</strong> → lower channel capacity → flooding.</li>
+                <li><strong>Lake reclamation:</strong> Reduces natural water storage capacity.</li>
+                <li><strong>Urbanisation:</strong> Impermeable concrete surfaces reduce infiltration → rapid surface runoff.</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>Measures to Ease Flooding</h3>
+          <ul>
+            <li><strong>Preventive (Structural):</strong> Building dams/reservoirs, building dykes, dredging river beds, straightening channels (speeds up flow), restoring lakes, afforestation.</li>
+            <li><strong>Preventive (Non-structural):</strong> Flood warning signals (e.g. Blue Flood Warning), <strong>Land use zoning</strong>:
+              <ul>
+                <li><strong>Zone ① (near river, HIGHER risk):</strong> <strong>Low-density</strong> land use (parks, green belts, farmland).</li>
+                <li><strong>Zone ② (away from river, LOWER risk):</strong> <strong>High-density</strong> land use (schools, hospitals, housing).</li>
+              </ul>
+            </li>
+            <li><strong>Remedial (After flood):</strong> Evacuation, rescue operations, <strong>clean-up of affected area</strong>, financial aid.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- UNITS 4, 5, 6 -->
+    <section class="section-card">
+      <h2>4. Units 4, 5 &amp; 6: Drought, Water Pollution &amp; Sustainable Management</h2>
+      <table>
+        <thead><tr><th>Topic</th><th>Causes</th><th>Impacts</th><th>Solutions / Measures</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>Unit 4: Drought</strong><br />(Central, N, NE China)</td>
+            <td>Prolonged low rainfall, climate change (more hot days), deforestation (less transpiration/rainfall), rapid population &amp; economic growth, <strong>wastage/leakage</strong>, low water prices, water pollution.</td>
+            <td>Crop failure &amp; less farm income, higher risk of <strong>desertification</strong>, no drinking water, <strong>less HEP supply</strong>, industrial production disrupted, river transport hindered.</td>
+            <td><strong>Increase supply:</strong> Reservoirs, <strong>desalination</strong>, sewage recycling, South–North Water Transfer.<br /><strong>Reduce consumption:</strong> Raise water prices, <strong>drip irrigation</strong>, drought-resistant crops, public education campaigns.</td>
+          </tr>
+          <tr>
+            <td><strong>Unit 5: Water Pollution</strong><br />(e.g. Tai Hu, Zhujiang Delta)</td>
+            <td>Untreated <strong>industrial sewage</strong>, <strong>domestic sewage</strong>, agricultural runoff (excessive fertilisers &amp; pesticides → <strong>algal bloom</strong>).<br /><em>Zhujiang Delta:</em> Quality declines upper → lower course (Dongguan worst).</td>
+            <td>Freshwater unusable (worsens shortage), harms human health, kills fish (reduces catch), high treatment cost.</td>
+            <td><strong>Polluter-pays principle</strong> (sewage charges), strict laws &amp; factory inspections, heavier fines, build <strong>sewage treatment works</strong>.</td>
+          </tr>
+          <tr>
+            <td><strong>Unit 6: Sustainable Management</strong><br />("Sponge Cities")</td>
+            <td>Urbanisation replaces green areas with concrete → infiltration ↓, transpiration ↓, surface runoff ↑ sharply.</td>
+            <td>Urban flooding during heavy rain + less groundwater recharge.</td>
+            <td><strong>Nature-based designs:</strong> Afforestation, <strong>wetlands/mangroves</strong> (store floodwater &amp; filter pollutants), <strong>permeable pavements</strong>, <strong>green roofs</strong>, flood bypasses.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- EXAM SKILLS & PERSONAL MISTAKE CHECKLIST -->
+    <section class="section-card">
+      <h2>5. High-Yield Exam Skills &amp; Personal Mistake Checklist</h2>
+
+      <div class="grid-2">
+        <div class="box">
+          <h3>Skill 1: Pie Chart (Bring Protractor + Calculator!)</h3>
+          <ol>
+            <li>Calculate %: <code>(Part ÷ Total) × 100%</code></li>
+            <li>Calculate angle: <code>(Part ÷ Total) × 360°</code> (check sum = 360°!)</li>
+            <li>Draw segments clockwise from 12 o'clock using your <strong>protractor</strong>.</li>
+            <li>Write a clear <strong>Title</strong> + label <strong>every slice with its name AND %</strong>!</li>
+          </ol>
+        </div>
+        <div class="box">
+          <h3>Skill 2: Contour Map Evidence (Section E Bonus!)</h3>
+          <ul>
+            <li><strong>Flooding risk evidence:</strong> Low-lying land (&lt; 50 m), widely spaced contours (gentle slope), confluence of tributaries.</li>
+            <li><strong>Negative impacts + Map evidence:</strong>
+              <ul>
+                <li><em>Crop failure</em> → <strong>Farmlands / cultivation</strong> near rivers</li>
+                <li><em>Loss of life &amp; property</em> → <strong>Built-up areas / settlements</strong> near rivers</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="alert-warn">
+        <strong>Personal Mistake Checklist (From Your 1st Common Test &amp; Workbook C1 — Do NOT Repeat!):</strong>
+        <ul>
+          <li><strong>Spelling:</strong> <code>Precipitation</code> (not Perticipation), <code>Deforestation</code> (not Deforrestation), <code>campaigns</code> (not campains), <code>receive</code> (not recieve), <code>Sources</code> (not Soures).</li>
+          <li><strong>Land Use Zoning:</strong> Near river = <strong>Higher</strong> flood risk → <strong>Low-density</strong> (parks). Away from river = <strong>Lower</strong> flood risk → <strong>High-density</strong> (buildings). Do not swap them!</li>
+          <li><strong>Monsoon Answers:</strong> Always state <strong>both seasons</strong> (<em>Summer</em>: wet onshore wind sea → land; <em>Winter</em>: dry offshore wind land → sea).</li>
+          <li><strong>Warning Signals:</strong> Issuing flood warnings is a <strong>preventive</strong> measure (not just "non-structural" if the blank contrasts preventive vs remedial).</li>
+          <li><strong>Read Map Instructions:</strong> If a question says <em>"draw arrows to indicate wind direction"</em>, draw the arrows from <strong>H → L</strong> on the map!</li>
+          <li><strong>Deforestation → Flooding Chain:</strong> Don't say "groundwater overfills" — write: <strong>less interception/infiltration → higher surface runoff + soil erosion → silting → lower channel capacity → flooding</strong>.</li>
+        </ul>
+      </div>
+
+      <div class="alert-ok">
+        <strong>Final 15-Minute Drill Before 8/1/2027:</strong> Practice labelling the 7 rivers &amp; 3 lakes on <a href="S2T1_%E5%9C%B0%E7%90%86%E7%A7%91_%E5%B7%A5%E4%BD%9C%E7%B4%99_noTitle.html">WS 3</a>, redo the 8 unanswered MCQs in <a href="S2T1_%E5%9C%B0%E7%90%86%E7%A7%91_%E5%B7%A5%E4%BD%9C%E7%B4%99_ExploringTheGeographyOfChina.html">WS 2</a> &amp; 7 MCQs in <a href="S2T1_%E5%9C%B0%E7%90%86%E7%A7%91_%E8%AA%B2%E6%96%87C1.html">TB C1</a>, and test yourself on <a href="S2T1_%E5%9C%B0%E7%90%86%E7%A7%91_Test%20(with%20answer).html">Test 2</a> with "Toggle Suggested Answers" hidden!
+      </div>
+    </section>
+  </main>
+</body>
+</html>

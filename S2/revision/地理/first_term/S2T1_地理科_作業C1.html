@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>S2 Geography — Workbook C4: The Trouble of Water (Review)</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+      --err: #b91c1c;
+      --err-bg: #fee2e2;
+      --todo: #475569;
+      --todo-bg: #f1f5f9;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .nav {
+      background: #0f172a;
+      color: #fff;
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-title { font-weight: 700; font-size: 0.95rem; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .nav-links a {
+      color: #cbd5e1;
+      text-decoration: none;
+      padding: 0.35rem 0.7rem;
+      border-radius: 6px;
+      font-size: 0.83rem;
+    }
+    .nav-links a:hover { background: #1e293b; color: #fff; }
+    .nav-links a.active { background: var(--accent); color: #fff; font-weight: 600; }
+    .container { max-width: 1000px; margin: 1.5rem auto 3rem; padding: 0 1rem; }
+    .header-card, .section-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.25rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .header-card h1 { margin: 0 0 0.25rem; font-size: 1.45rem; }
+    .summary-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      align-items: center;
+      justify-content: space-between;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .badge-ok { background: var(--ok-bg); color: var(--ok); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn); }
+    .badge-err { background: var(--err-bg); color: var(--err); }
+    .badge-todo { background: var(--todo-bg); color: var(--todo); }
+    .section-card h2 {
+      margin: 0 0 0.85rem;
+      font-size: 1.18rem;
+      color: #0f172a;
+      border-bottom: 2px solid var(--accent-soft);
+      padding-bottom: 0.4rem;
+    }
+    .section-card h3 {
+      margin: 1.1rem 0 0.5rem;
+      font-size: 1rem;
+      color: #1e3a8a;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.75rem 0;
+      font-size: 0.88rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.5rem 0.65rem;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: #f8fafc; font-weight: 600; }
+    .handwriting {
+      font-family: "Comic Sans MS", "Chalkboard SE", cursive, sans-serif;
+      color: #1d4ed8;
+      font-weight: 600;
+    }
+    .teacher { color: #dc2626; font-weight: 600; }
+    .suggested { color: var(--ok); font-weight: 600; }
+    .q-block {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.9rem 1rem;
+      margin-bottom: 0.8rem;
+      background: #fafbfc;
+    }
+    .q-title { font-weight: 600; margin-bottom: 0.35rem; }
+    .figure-img {
+      max-width: 100%;
+      height: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      display: block;
+      margin: 0.6rem auto;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin: 0.6rem 0;
+    }
+    @media (max-width: 720px) { .grid-2 { grid-template-columns: 1fr; } }
+    button.toggle-btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button.toggle-btn:hover { background: #1d4ed8; }
+    body.hide-suggested .suggested-block { display: none; }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-title">S2 Geography — Worksheets &amp; Tests</div>
+    <div class="nav-links">
+      <a href="S2T1_%E5%9C%B0%E7%90%86%E7%A7%91_%E7%B2%BE%E8%AE%80_ExamGuide.html">★ 精讀 Exam Guide</a>
+      <a href="S2T1_%E5%9C%B0%E7%90%86%E7%A7%91_%E5%B7%A5%E4%BD%9C%E7%B4%99_DrawingPieChart.html">WS 1: Pie Chart</a>
+      <a href="S2T1_%E5%9C%B0%E7%90%86%E7%A7%91_%E5%B7%A5%E4%BD%9C%E7%B4%99_ExploringTheGeographyOfChina.html">WS 2: Exploring China</a>
+      <a href="S2T1_%E5%9C%B0%E7%90%86%E7%A7%91_%E5%B7%A5%E4%BD%9C%E7%B4%99_noTitle.html">WS 3: Map &amp; Rainfall</a>
+      <a href="S2T1_%E5%9C%B0%E7%90%86%E7%A7%91_%E4%BD%9C%E6%A5%ADC1.html" class="active">WB C1: Workbook</a>
+      <a href="S2T1_%E5%9C%B0%E7%90%86%E7%A7%91_%E8%AA%B2%E6%96%87C1.html">TB C1: Textbook</a>
+      <a href="S2T1_%E5%9C%B0%E7%90%86%E7%A7%91_1stCommonTest.html">Test 1: 1st Common Test</a>
+      <a href="S2T1_%E5%9C%B0%E7%90%86%E7%A7%91_Test%20(with%20answer).html">Test 2: Practice Test</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div class="header-card">
+      <h1>S.2 Geography — Workbook C4: The Trouble of Water (Units 1–6)</h1>
+      <div class="summary-bar">
+        <div>
+          <span class="badge badge-ok">Unit 1: 19/19</span>
+          <span class="badge badge-warn">Unit 2: 36/44 (graded)</span>
+          <span class="badge badge-warn">Unit 3: 32/41</span>
+          <span class="badge badge-warn">Unit 4: 15/18 (graded)</span>
+          <span class="badge badge-ok">Units 5 &amp; 6: Completed (All Correct!)</span>
+        </div>
+        <button class="toggle-btn" onclick="document.body.classList.toggle('hide-suggested')">Toggle Suggested Answers</button>
+      </div>
+    </div>
+
+    <!-- UNIT 1 -->
+    <section class="section-card">
+      <h2>Unit 1: Water cycle and global water resources <span class="badge badge-ok">19 / 19</span></h2>
+
+      <h3>1.1 Where does water come from? (p.1 — 10/10)</h3>
+      <div class="q-block">
+        <img src="images/wb_u1_watercycle.png" alt="Unit 1 Water cycle" class="figure-img" style="max-width:380px;" />
+        <p><strong>Q1.</strong> The <span class="handwriting">water cycle</span> refers to the continuous movement of water between the oceans, atmosphere and land. <span class="badge badge-ok">✓</span></p>
+        <p><strong>Q2a.</strong> ① <span class="handwriting">Precipitation</span>, ② <span class="handwriting">Transpiration</span>, ③ <span class="handwriting">Condensation</span>, ④ <span class="handwriting">Infiltration</span>, ⑤ <span class="handwriting">Surface runoff</span>, ⑥ <span class="handwriting">Evaporation</span> <span class="badge badge-ok">✓ 6/6</span></p>
+        <p><strong>Q2b.</strong> Driven by the energy of the <span class="handwriting">sun</span> <span class="badge badge-ok">✓</span> | <strong>Q2c.</strong> X is <span class="handwriting">groundwater</span>, infiltrated into the <span class="handwriting">soil</span> <span class="badge badge-ok">✓ 2/2</span></p>
+      </div>
+
+      <h3>1.2 How are global water resources distributed? (p.2 — 9/9)</h3>
+      <div class="q-block">
+        <img src="images/wb_u1_freshwater.png" alt="Distribution of freshwater on Earth" class="figure-img" style="max-width:340px;" />
+        <p><strong>Q3.</strong> Water resources refer to the <span class="handwriting">freshwater</span> available for human use. <span class="badge badge-ok">✓</span></p>
+        <p><strong>Q4a.</strong> X: <span class="handwriting">Ice caps and glaciers</span>, Y: <span class="handwriting">Groundwater</span>, Z: <span class="handwriting">Surface water</span> <span class="badge badge-ok">✓ 3/3</span></p>
+        <p><strong>Q4b.</strong> Which description about Z is <em>not</em> correct? <span class="handwriting">C</span> (Mainly found in rivers) <span class="badge badge-ok">✓</span></p>
+        <p><strong>Q5a.</strong> More water resources: <span class="handwriting">City P</span> <span class="badge badge-ok">✓</span> | <strong>Q5b.</strong> City Q water per capita: <span class="handwriting">7,707</span> m³/year <span class="badge badge-ok">✓</span> | <strong>Q5c.</strong> City <span class="handwriting">Q</span> has higher water resources per capita; affected by its <span class="handwriting">population</span>. <span class="badge badge-ok">✓ 2/2</span></p>
+      </div>
+    </section>
+
+    <!-- UNIT 2 -->
+    <section class="section-card">
+      <h2>Unit 2: Water resources in China <span class="badge badge-warn">36 / 44 (graded) + Adv. Ex.</span></h2>
+
+      <h3>2.1 Major types of water resources in China (p.5 — 16/18)</h3>
+      <div class="q-block">
+        <img src="images/wb_u2_rivers_map.png" alt="Unit 2 China rivers and lakes map" class="figure-img" style="max-width:400px;" />
+        <p><strong>Q1.</strong> Mainly supplied by <span class="handwriting">surface water</span>, rest comes from <span class="handwriting">groundwater</span>. <span class="badge badge-ok">✓ 2/2</span></p>
+        <p><strong>Q2a.</strong> ① <span class="handwriting">Songhua Jiang</span>, ② <span class="handwriting">Liao He</span>, ③ <span class="handwriting">Huang He</span>, ④ <span class="handwriting">Hai He</span>, ⑤ <span class="handwriting">Huai He</span>, ⑥ <span class="handwriting">Chang Jiang</span>, ⑦ <span class="handwriting">Zhu Jiang</span> <span class="badge badge-ok">✓ 7/7</span></p>
+        <p><strong>Q2b.</strong> Located in <span class="handwriting">eastern</span> and <span class="handwriting">southern</span> China <span class="badge badge-warn">1/2 (Teacher: Southern)</span></p>
+        <p><strong>Q3a.</strong> O: <span class="handwriting">Dongting Hu</span>, P: <span class="handwriting">Poyang Hu</span>, Q: <span class="handwriting">Tai Hu</span> <span class="badge badge-ok">✓ 3/3</span></p>
+        <p><strong>Q3b.</strong> Mainly found in the <span class="handwriting">upper</span> <span class="badge badge-err">✗</span> courses of <span class="handwriting">Chang Jiang</span> <span class="badge badge-ok">✓</span> — <span class="teacher">Teacher: middle and lower</span></p>
+        <p><strong>Q4.</strong> X are <span class="handwriting">major glaciers</span>, found in mountainous regions in the <span class="handwriting">west</span>. <span class="badge badge-ok">✓ 2/2</span></p>
+      </div>
+
+      <h3>2.2 How are water resources distributed in China? (p.6 — 9/11)</h3>
+      <div class="q-block">
+        <img src="images/wb_u2_shortage_map.png" alt="Water shortage provinces map" class="figure-img" style="max-width:340px;" />
+        <p><strong>Q5.</strong> <span class="handwriting">unevenly</span> distributed with <span class="handwriting">more</span> in the south but <span class="handwriting">less</span> in the north. <span class="badge badge-ok">✓ 3/3</span></p>
+        <p><strong>Q6.</strong> Handwritten: <span class="handwriting">A</span> <span class="badge badge-err">✗</span> → <span class="teacher">Teacher: B</span> <span class="suggested-block suggested">((2) only: Higher rainfall in the south than in the north)</span></p>
+        <p><strong>Q7.</strong> a. <span class="handwriting">F</span> <span class="badge badge-ok">✓</span> | b. <span class="handwriting">T</span> <span class="badge badge-ok">✓</span> | c. <span class="handwriting">F</span> <span class="badge badge-ok">✓</span> | d. <span class="handwriting">T</span> <span class="badge badge-err">✗</span> → <span class="suggested-block suggested">Suggested for d: F (Most severe in northern/north-western China)</span></p>
+        <p><strong>Q8a.</strong> Below <span class="handwriting">500</span> m³ <span class="badge badge-ok">✓</span> | <strong>Q8b.</strong> Circled (2) and (4) on map <span class="badge badge-ok">✓ 2/2</span></p>
+      </div>
+
+      <h3>2.3 Why are water resources distributed in such a way? (p.7 — 11/15)</h3>
+      <div class="q-block">
+        <img src="images/wb_u2_monsoon_map.png" alt="Summer monsoon pressure map" class="figure-img" style="max-width:300px;" />
+        <p><strong>Q9.</strong> <span class="handwriting">Monsoons</span> <span class="badge badge-ok">✓</span> | <strong>Q10a.</strong> Land: <span class="handwriting">L</span>, Sea: <span class="handwriting">H</span> <span class="badge badge-ok">✓ 2/2</span></p>
+        <p><strong>Q10b.</strong> Land: higher, rise, <span class="handwriting">low</span> <span class="badge badge-ok">✓</span> | Sea: lower, sink, <span class="handwriting">high</span> <span class="badge badge-ok">✓</span></p>
+        <p><strong>Q10c.</strong> <span class="badge badge-err">0/1</span> <span class="teacher">Teacher: "Pay attention to key / question words"</span> (Forgot to draw wind arrows from H to L on the map).</p>
+        <p><strong>Q10d.</strong> Handwritten: <span class="handwriting">eastern sea → southern land; eastern onshore wind &amp; typhoons; northwest</span> <span class="badge badge-warn">2/5</span> <span class="suggested-block suggested">Suggested: Summer monsoons blow from the sea to the land, bringing abundant rainfall to eastern and southern China; north-west China is not affected and is drier.</span></p>
+      </div>
+
+      <h3>Advanced Exercise (p.8–9 — Unmarked)</h3>
+      <div class="q-block">
+        <div class="grid-2" style="align-items:center;">
+          <img src="images/wb_u2_nanning_lanzhou.png" alt="Nanning and Lanzhou map and graphs" class="figure-img" />
+          <img src="images/wb_u2_humid_map.png" alt="Dry and humid areas in China" class="figure-img" />
+        </div>
+        <p><strong>Q11a.</strong> Graph A: <span class="handwriting">Lanzhou</span>, Graph B: <span class="handwriting">Nanning</span> <span class="badge badge-ok">✓ 2/2</span></p>
+        <p><strong>Q11b–c.</strong> Monsoon system, distance from sea, and relief explained <span class="badge badge-ok">✓</span> <span class="suggested-block suggested">(Tip: In Q11c, add that high mountains block moist onshore winds from reaching Lanzhou.)</span></p>
+        <p><strong>Q12a–b.</strong> <span class="handwriting">Lanzhou</span> has higher risk of water shortage; calculation (~157 m³/year) &amp; comparison <span class="badge badge-ok">✓ 4/4</span></p>
+        <p><strong>Q13a.</strong> Ascending order: <span class="handwriting">1 &lt; 2 &lt; 3 &lt; 4</span> <span class="badge badge-ok">✓ 4/4</span> | <strong>Q13b.</strong> <span class="handwriting">A</span> ((1) and (2) only) <span class="badge badge-ok">✓ 1/1</span></p>
+      </div>
+    </section>
+
+    <!-- UNIT 3 -->
+    <section class="section-card">
+      <h2>Unit 3: Flooding in China <span class="badge badge-warn">32 / 41</span></h2>
+
+      <h3>3.1 What is flooding? Impacts on China (p.10 — 6/6)</h3>
+      <div class="q-block">
+        <div class="grid-2" style="align-items:center;">
+          <img src="images/wb_u3_flood_photo.png" alt="Flooding photo" class="figure-img" />
+          <img src="images/wb_u3_flood_map.png" alt="Flooding regions map" class="figure-img" />
+        </div>
+        <p><strong>Q1a.</strong> <span class="handwriting">Flooding</span> <span class="badge badge-ok">✓</span> | <strong>Q1b.</strong> <span class="handwriting">volume</span> (<span class="teacher">discharge</span>), <span class="handwriting">capacity</span> <span class="badge badge-ok">✓ 2/2</span></p>
+        <p><strong>Q1c.</strong> <span class="handwriting">D</span> ((2) and (3) only) <span class="badge badge-ok">✓</span> | <strong>Q1d.</strong> Social &amp; Economic impacts <span class="badge badge-ok">✓ 2/2</span></p>
+      </div>
+
+      <h3>3.2 Causes of flooding in China (p.11–12 — 16/17)</h3>
+      <div class="q-block">
+        <div class="grid-2" style="align-items:center;">
+          <img src="images/wb_u3_factors_photos.png" alt="Lake reclamation and snowmelt" class="figure-img" />
+          <img src="images/wb_u3_deforest_photo.png" alt="Deforestation photo" class="figure-img" />
+        </div>
+        <p><strong>Q2a.</strong> Photo A: Lake <span class="handwriting">reclamation</span>, decrease in channel capacity <span class="badge badge-ok">✓ 2/2</span> | Photo B: <span class="handwriting">surface runoff</span> <span class="badge badge-err">✗</span> → <span class="teacher">Meltwater</span>; increase in river discharge <span class="badge badge-ok">✓</span></p>
+        <p><strong>Q2b.</strong> Natural: Photo <span class="handwriting">B</span>; Human: Photo <span class="handwriting">A</span> <span class="badge badge-ok">✓ 2/2</span> | <strong>Q2c.</strong> <span class="handwriting">monsoon winds, typhoons, storm surges</span> <span class="badge badge-ok">✓ 3/3</span></p>
+        <p><strong>Q3.</strong> <span class="handwriting">D</span> ((1), (2) and (3)) <span class="badge badge-ok">✓ 1/1</span> | <strong>Q4a–c.</strong> <span class="handwriting">Deforestation</span>; ticks on i, iii, iv, v; <span class="handwriting">increase</span> <span class="badge badge-ok">✓ 8/8</span></p>
+      </div>
+
+      <h3>3.3 Measures to ease flooding in China (p.13–14 — 10/18)</h3>
+      <div class="q-block">
+        <div class="grid-2" style="align-items:center;">
+          <img src="images/wb_u3_measures_photos.png" alt="Flood measures photos" class="figure-img" />
+          <img src="images/wb_u3_zoning_fig.png" alt="Land use zoning diagram" class="figure-img" />
+        </div>
+        <p><strong>Q5a.</strong> i. <span class="handwriting">Afforestation</span> <span class="badge badge-ok">✓</span>, ii. <span class="handwriting">Dredging</span> <span class="badge badge-ok">✓</span>, iii. <span class="handwriting">Evacuation</span> <span class="badge badge-err">✗</span> (<span class="teacher">Clean-up of affected area</span>), iv. Building <span class="handwriting">dykes</span> <span class="badge badge-ok">✓</span></p>
+        <p><strong>Q5b.</strong> Preventive: <span class="handwriting">i, ii, iv</span>; Remedial: <span class="handwriting">iii</span> <span class="badge badge-ok">✓ 4/4</span> | <strong>Q5c.</strong> <span class="handwriting">River straightening</span> <span class="badge badge-ok">✓ 1/1</span></p>
+        <p><strong>Q6a.</strong> <span class="badge badge-err">0/4</span> Swapped! <span class="suggested-block suggested">Suggested: Zone ① (near river): Flood risk is <strong>higher</strong>, <strong>low</strong>-density development is preferred. Zone ② (away from river): Flood risk is <strong>lower</strong>, <strong>high</strong>-density development is allowed.</span></p>
+        <p><strong>Q6b.</strong> <span class="handwriting">Floodplain zoning</span> <span class="badge badge-err">✗</span> → <span class="teacher">Land use zoning</span> | <strong>Q6c.</strong> <span class="handwriting">C</span> ((1) and (3) only) <span class="badge badge-ok">✓ 1/1</span></p>
+        <p><strong>Q7a.</strong> <span class="handwriting">Issued the Blue Flood Warning Signal</span> <span class="badge badge-ok">✓ 1/1</span> | <strong>Q7b.</strong> <span class="handwriting">non-structural</span> <span class="badge badge-err">✗</span> → <span class="teacher">preventive</span></p>
+      </div>
+    </section>
+
+    <!-- UNIT 4 -->
+    <section class="section-card">
+      <h2>Unit 4: Drought in China <span class="badge badge-warn">15 / 18 (4.1–4.2 p.18) + Unmarked (p.19–20)</span></h2>
+
+      <h3>4.1 What is drought? Impacts on China (p.17 — 5/8)</h3>
+      <div class="q-block">
+        <img src="images/wb_u4_drought_photo.png" alt="Drought photo" class="figure-img" style="max-width:300px;" />
+        <p><strong>Q1a.</strong> <span class="handwriting">drought</span> <span class="badge badge-ok">✓</span> | <strong>Q1b.</strong> <span class="handwriting">is lower than normal</span> <span class="badge badge-ok">✓</span> | <strong>Q2.</strong> <span class="handwriting">A</span> <span class="badge badge-ok">✓</span> | <strong>Q3a.</strong> <span class="handwriting">Higher risk of desertification</span> <span class="badge badge-ok">✓</span></p>
+        <p><strong>Q3b.</strong> Residents: <span class="handwriting">no drinking water, less farm food</span> <span class="badge badge-ok">✓</span> (water pollution crossed); Factory owners: <span class="handwriting">reduction in HEP supply</span> <span class="badge badge-ok">✓</span>, <span class="handwriting">less workers</span> <span class="badge badge-err">✗</span> <span class="suggested-block suggested">(Suggested: production disrupted / lower industrial output)</span></p>
+      </div>
+
+      <h3>4.2 Causes of drought &amp; activities worsening water shortage (p.18–19)</h3>
+      <div class="q-block">
+        <img src="images/wb_u4_pollution_photo.png" alt="Sewage discharge photo" class="figure-img" style="max-width:300px;" />
+        <p><strong>Q4a–c (10/10):</strong> Rainfall <span class="handwriting">33.8% lower</span>, Hot days <span class="handwriting">102.5% more</span>, <span class="handwriting">higher</span> risk, <span class="handwriting">A</span> <span class="badge badge-ok">✓ 6/6</span> | <strong>Q5:</strong> <span class="handwriting">Transpiration, Rainfall, Infiltration, increases</span> <span class="badge badge-ok">✓ 4/4</span></p>
+        <p><strong>Q6 (Unmarked):</strong> a. <span class="handwriting">leakage</span> <span class="badge badge-ok">✓</span> | b. <span class="handwriting">reduced</span> <span class="badge badge-ok">✓</span> | c. <span class="handwriting">low water prices</span> <span class="badge badge-ok">✓</span></p>
+        <p><strong>Q7 (Unmarked):</strong> a. <span class="handwriting">sewage, water pollution</span> <span class="badge badge-ok">✓</span> | b. <span class="handwriting">A</span> ((1) only) <span class="badge badge-ok">✓</span></p>
+      </div>
+
+      <h3>4.3 Measures to ease drought in China (p.20 — Unmarked)</h3>
+      <div class="q-block">
+        <p><strong>Q8a.</strong> i. <span class="handwriting">desalination</span>, ii. <span class="handwriting">water prices</span>, iii. <span class="handwriting">reservoirs</span>, iv. <span class="handwriting">drought-resistant</span> <span class="badge badge-ok">✓ 4/4</span></p>
+        <p><strong>Q8b.</strong> Increasing supply: <span class="handwriting">i, iii</span>; Reducing consumption: <span class="handwriting">ii, iv</span> <span class="badge badge-ok">✓ 4/4</span></p>
+        <p><strong>Q9a–c.</strong> <span class="handwriting">protect water resources</span>; <span class="handwriting">Educational campains</span> <span class="badge badge-warn">SP: campaigns</span>; <span class="handwriting">Low education level of the public</span> <span class="badge badge-ok">✓</span></p>
+      </div>
+    </section>
+
+    <!-- UNIT 5 -->
+    <section class="section-card">
+      <h2>Unit 5: Water pollution in China (p.23–24 — Unmarked) <span class="badge badge-ok">All Correct</span></h2>
+      <div class="q-block">
+        <img src="images/wb_u5_algal_photo.png" alt="Algal bloom in Tai Hu" class="figure-img" style="max-width:360px;" />
+        <p><strong>5.1 Q1:</strong> <span class="handwriting">harmful, worse</span> <span class="badge badge-ok">✓</span> | <strong>Q2:</strong> <span class="handwriting">B</span> ((1) and (3) only) <span class="badge badge-ok">✓</span></p>
+        <p><strong>5.1 Q3a–c:</strong> <span class="handwriting">poor, rubbish</span>; <span class="handwriting">Large population</span>; <span class="handwriting">Fish catch decreases as many fish die, decrease in supply of drinking water</span> <span class="badge badge-ok">✓</span></p>
+        <p><strong>5.2 Q4a–d:</strong> <span class="handwriting">Algal bloom</span>; red sketch on photo; <span class="handwriting">sewage, industrial, domestic, pesticides, sewage treatment</span>; <span class="handwriting">Ban release of untreated industrial sewage by law, increase factory inspection, increase punishment</span> <span class="badge badge-ok">✓</span></p>
+      </div>
+    </section>
+
+    <!-- UNIT 6 -->
+    <section class="section-card">
+      <h2>Unit 6: Sustainable water resource management (p.27–28 — Unmarked) <span class="badge badge-ok">All Correct</span></h2>
+      <div class="q-block">
+        <div class="grid-2" style="align-items:center;">
+          <img src="images/wb_u6_shenzhen_photo.png" alt="Shenzhen urban development" class="figure-img" />
+          <img src="images/wb_u6_sponge_photo.png" alt="Yanweizhou Park sponge city" class="figure-img" />
+        </div>
+        <p><strong>6.1 Q1–3:</strong> ① <span class="handwriting">High</span>, ② <span class="handwriting">concrete</span>, ③ <span class="handwriting">green areas</span>; Q2a: <span class="handwriting">Surface runoff, increase in impermeable surface</span>; Q2b: <span class="handwriting">increased</span>; Q3: <span class="handwriting">Reduced vegetation cover, both evaporation and transpiration decrease, causing a decline in rainfall</span> <span class="badge badge-ok">✓ 8/8</span></p>
+        <p><strong>6.2 Q4–5:</strong> <span class="handwriting">nature-based, sponge cities</span>; Q5a: ① <span class="handwriting">afforestation</span>, ② <span class="handwriting">wetlands</span>, ③ <span class="handwriting">permeable</span>; Q5b: Flooding (<span class="handwriting">①, ②, ③</span>), Drought (<span class="handwriting">①, ③</span>), Water pollution (<span class="handwriting">②</span>); Q5c: <span class="handwriting">Green roofs</span> <span class="badge badge-ok">✓ 12/12</span></p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

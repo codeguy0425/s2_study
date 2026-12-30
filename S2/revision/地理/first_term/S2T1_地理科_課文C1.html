@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>S2 Geography — Textbook C4: The Trouble of Water (Exercises &amp; Review)</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+      --err: #b91c1c;
+      --err-bg: #fee2e2;
+      --todo: #475569;
+      --todo-bg: #f1f5f9;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .nav {
+      background: #0f172a;
+      color: #fff;
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-title { font-weight: 700; font-size: 0.95rem; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .nav-links a {
+      color: #cbd5e1;
+      text-decoration: none;
+      padding: 0.35rem 0.7rem;
+      border-radius: 6px;
+      font-size: 0.82rem;
+    }
+    .nav-links a:hover { background: #1e293b; color: #fff; }
+    .nav-links a.active { background: var(--accent); color: #fff; font-weight: 600; }
+    .container { max-width: 1000px; margin: 1.5rem auto 3rem; padding: 0 1rem; }
+    .header-card, .section-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.25rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .header-card h1 { margin: 0 0 0.25rem; font-size: 1.45rem; }
+    .summary-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      align-items: center;
+      justify-content: space-between;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .badge-ok { background: var(--ok-bg); color: var(--ok); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn); }
+    .badge-todo { background: var(--todo-bg); color: var(--todo); }
+    .section-card h2 {
+      margin: 0 0 0.85rem;
+      font-size: 1.18rem;
+      color: #0f172a;
+      border-bottom: 2px solid var(--accent-soft);
+      padding-bottom: 0.4rem;
+    }
+    .q-block {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.9rem 1rem;
+      margin-bottom: 0.85rem;
+      background: #fafbfc;
+    }
+    .q-title { font-weight: 600; margin-bottom: 0.35rem; }
+    .handwriting {
+      font-family: "Comic Sans MS", "Chalkboard SE", cursive, sans-serif;
+      color: #1d4ed8;
+      font-weight: 600;
+    }
+    .suggested { color: var(--ok); font-weight: 600; }
+    .figure-img {
+      max-width: 100%;
+      height: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      display: block;
+      margin: 0.65rem auto;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin: 0.65rem 0;
+    }
+    @media (max-width: 720px) { .grid-2 { grid-template-columns: 1fr; } }
+    button.toggle-btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button.toggle-btn:hover { background: #1d4ed8; }
+    body.hide-suggested .suggested-block { display: none; }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-title">S2 Geography — Worksheets &amp; Tests</div>
+    <div class="nav-links">
+      <a href="S2T1_%E5%9C%B0%E7%90%86%E7%A7%91_%E7%B2%BE%E8%AE%80_ExamGuide.html">★ 精讀 Exam Guide</a>
+      <a href="S2T1_%E5%9C%B0%E7%90%86%E7%A7%91_%E5%B7%A5%E4%BD%9C%E7%B4%99_DrawingPieChart.html">WS 1: Pie Chart</a>
+      <a href="S2T1_%E5%9C%B0%E7%90%86%E7%A7%91_%E5%B7%A5%E4%BD%9C%E7%B4%99_ExploringTheGeographyOfChina.html">WS 2: Exploring China</a>
+      <a href="S2T1_%E5%9C%B0%E7%90%86%E7%A7%91_%E5%B7%A5%E4%BD%9C%E7%B4%99_noTitle.html">WS 3: Map &amp; Rainfall</a>
+      <a href="S2T1_%E5%9C%B0%E7%90%86%E7%A7%91_%E4%BD%9C%E6%A5%ADC1.html">WB C1: Workbook</a>
+      <a href="S2T1_%E5%9C%B0%E7%90%86%E7%A7%91_%E8%AA%B2%E6%96%87C1.html" class="active">TB C1: Textbook</a>
+      <a href="S2T1_%E5%9C%B0%E7%90%86%E7%A7%91_1stCommonTest.html">Test 1: 1st Common Test</a>
+      <a href="S2T1_%E5%9C%B0%E7%90%86%E7%A7%91_Test%20(with%20answer).html">Test 2: Practice Test</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div class="header-card">
+      <h1>S.2 Geography — Textbook C4: The Trouble of Water (Exercises &amp; Review)</h1>
+      <div class="summary-bar">
+        <div>
+          <span class="badge badge-ok">✓ Units 1–3 &amp; 6 Handwritten Exercises Verified</span>
+          <span class="badge badge-todo">— Concept Checking &amp; Map Reading Practice (Suggested Answers Added)</span>
+        </div>
+        <button class="toggle-btn" onclick="document.body.classList.toggle('hide-suggested')">Toggle Suggested Answers</button>
+      </div>
+    </div>
+
+    <!-- Page 9: Units 1 & 2 Review -->
+    <section class="section-card">
+      <h2>Let's Review (Units 1 &amp; 2) — PDF Page 9</h2>
+      <div class="grid-2" style="align-items:center;">
+        <img src="images/tb_p9_q9_map.png" alt="Q9 Map of China" class="figure-img" style="max-width:260px;" />
+        <img src="images/tb_p9_q11_graphs.png" alt="Q11 Climatic graphs A and B" class="figure-img" />
+      </div>
+      <div class="q-block">
+        <div class="q-title">Q9. Match areas (1), (2), (3) with their water resource characteristics.</div>
+        <p><strong>Handwritten:</strong> (1) <span class="handwriting">Low water resources</span>, (2) <span class="handwriting">Medium</span>, (3) <span class="handwriting">High</span> <span class="badge badge-ok">✓ Correct</span></p>
+      </div>
+      <div class="q-block">
+        <div class="q-title">Q11. Climatic Graphs A and B (Inland vs Coastal China)</div>
+        <p><strong>(a)</strong> Graph A: <span class="handwriting">Inland / Arid (e.g. Ürümqi)</span>, Graph B: <span class="handwriting">Coastal / Humid (e.g. Hong Kong)</span> <span class="badge badge-ok">✓ Correct</span></p>
+        <p><strong>(b)–(c)</strong> Explained using distance from the sea and summer/winter monsoons <span class="badge badge-ok">✓ Correct</span></p>
+      </div>
+    </section>
+
+    <!-- Page 13: Unit 3.2 Let's Revise -->
+    <section class="section-card">
+      <h2>Unit 3.2 Let's Revise — Causes of Flooding (PDF Page 13)</h2>
+      <img src="images/tb_p13_revise.png" alt="Unit 3.2 Causes of flooding" class="figure-img" style="max-width:520px;" />
+      <div class="q-block">
+        <p><strong>Handwritten Notes:</strong></p>
+        <ul>
+          <li><strong>Natural causes:</strong> Heavy rainfall (monsoon rains &amp; typhoons), snowmelt, low-lying relief <span class="badge badge-ok">✓ Correct</span></li>
+          <li><strong>Human activities:</strong> Deforestation (increases surface runoff &amp; silting), reclamation of lakes (reduces water storage capacity), urban development (impermeable concrete surfaces) <span class="badge badge-ok">✓ Correct</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Page 17: Unit 3 Let's Review -->
+    <section class="section-card">
+      <h2>Let's Review (Unit 3: Flooding) — PDF Page 17</h2>
+      <div class="grid-2" style="align-items:center;">
+        <img src="images/tb_p17_q8_graph.png" alt="Q8 Flooding graph" class="figure-img" style="max-width:300px;" />
+        <img src="images/tb_p17_q9_map.png" alt="Q9 River map" class="figure-img" style="max-width:300px;" />
+      </div>
+      <div class="q-block">
+        <div class="q-title">Q6–Q7. Matching &amp; True/False on Flooding Causes and Measures</div>
+        <p><strong>Handwritten:</strong> All matching and T/F items completed accurately (deforestation, silting, building dykes, dredging, afforestation, restoring lakes). <span class="badge badge-ok">✓ Correct</span></p>
+      </div>
+      <div class="q-block">
+        <div class="q-title">Q8–Q9. Graph &amp; Map Analysis</div>
+        <p><strong>Handwritten:</strong> Identified higher flood risk in the lower course / gentle lowland plain and matched preventive vs remedial measures. <span class="badge badge-ok">✓ Correct</span></p>
+      </div>
+    </section>
+
+    <!-- Page 33: Unit 6.2 Let's Revise -->
+    <section class="section-card">
+      <h2>Unit 6.2 Let's Revise — Sustainable Water Resource Management (PDF Page 33)</h2>
+      <img src="images/tb_p33_revise.png" alt="Unit 6.2 Sustainable water management" class="figure-img" style="max-width:520px;" />
+      <div class="q-block">
+        <p><strong>Handwritten Notes:</strong> Completed nature-based elements / sponge city features (afforestation, wetlands, permeable pavements, green roofs, flood bypasses) and their functions in reducing flooding, easing drought, and filtering pollutants. <span class="badge badge-ok">✓ Correct</span></p>
+      </div>
+    </section>
+
+    <!-- Page 35: Unit 6 Let's Review MCQs -->
+    <section class="section-card">
+      <h2>Let's Review — Concept Checking MCQs (PDF Page 35) <span class="badge badge-todo">Unanswered</span></h2>
+      <img src="images/tb_p35_q2_map.png" alt="Q2 Area 1 and 2 map" class="figure-img" style="max-width:260px;" />
+
+      <div class="q-block">
+        <div class="q-title">1. Reason(s) why southeastern China receives abundant rainfall in summer: (1) Coastal area (2) Northeast monsoons (3) Blocked by mountains</div>
+        <div class="suggested-block"><span class="suggested">Suggested Answer: A ((1) only)</span> — Southeastern China receives summer rainfall from <strong>southeast/southwest</strong> monsoons (not northeast monsoons).</div>
+      </div>
+      <div class="q-block">
+        <div class="q-title">2. Comparison between Area (1) [NW inland] and Area (2) [SE coastal]:</div>
+        <div class="suggested-block"><span class="suggested">Suggested Answer: D (Frequency of drought: Area 1 Higher, Area 2 Lower)</span></div>
+      </div>
+      <div class="q-block">
+        <div class="q-title">3. Correct matches: (1) Overusing fertilisers → Water pollution (2) Recycling sewage → More serious water shortage (3) Over-extracting groundwater → Land subsidence</div>
+        <div class="suggested-block"><span class="suggested">Suggested Answer: B ((1) and (3) only)</span> — Recycling sewage <em>eases</em> water shortage.</div>
+      </div>
+      <div class="q-block">
+        <div class="q-title">4. Measures helping reduce losses caused by flooding: (1) Predicting rainfall (2) Sending rescue teams (3) Buffer zones along river banks</div>
+        <div class="suggested-block"><span class="suggested">Suggested Answer: D ((1), (2) and (3))</span></div>
+      </div>
+      <div class="q-block">
+        <div class="q-title">5. How urban development changes the water cycle: (1) Infiltration decreases (2) Transpiration decreases (3) Surface runoff increases rapidly</div>
+        <div class="suggested-block"><span class="suggested">Suggested Answer: D ((1), (2) and (3))</span></div>
+      </div>
+      <div class="q-block">
+        <div class="q-title">6. Characteristics of sustainable water resource management: (1) Stable supply (2) Natural elements in urban designs (3) Replacing sewage treatment with wetlands</div>
+        <div class="suggested-block"><span class="suggested">Suggested Answer: A ((1) and (2) only)</span> — Wetlands supplement, not replace, sewage treatment facilities.</div>
+      </div>
+      <div class="q-block">
+        <div class="q-title">7. Correct matches: (1) Flood bypass → Store floodwater (2) Green area → Increase infiltration (3) Mangroves → Filter out pollutants</div>
+        <div class="suggested-block"><span class="suggested">Suggested Answer: D ((1), (2) and (3))</span></div>
+      </div>
+    </section>
+
+    <!-- Page 37 & 39: Summary & Map Reading -->
+    <section class="section-card">
+      <h2>Unit Summary &amp; Map Reading Practice (PDF Pages 37 &amp; 39)</h2>
+      <img src="images/tb_p37_summary.png" alt="Unit Summary Mind Map" class="figure-img" />
+      <img src="images/tb_p39_map.png" alt="Map Reading contour map practice" class="figure-img" style="max-width:460px;" />
+      <div class="q-block suggested-block">
+        <div class="q-title">Map Reading Practice Key Points (p.39)</div>
+        <p class="suggested">Check contour spacing (gentle lowland near river mouth vs steep upland), river flow direction (from high to low contour values), and land use near the river (farmlands and settlements on low-lying floodplains face higher flood risk).</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

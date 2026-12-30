@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>S2 Geography — Practice Test (with Official Marking Scheme)</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .nav {
+      background: #0f172a;
+      color: #fff;
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-title { font-weight: 700; font-size: 0.95rem; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .nav-links a {
+      color: #cbd5e1;
+      text-decoration: none;
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+    }
+    .nav-links a:hover { background: #1e293b; color: #fff; }
+    .nav-links a.active { background: var(--accent); color: #fff; font-weight: 600; }
+    .container { max-width: 980px; margin: 1.5rem auto 3rem; padding: 0 1rem; }
+    .header-card, .section-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.25rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .header-card h1 { margin: 0 0 0.25rem; font-size: 1.45rem; }
+    .summary-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      align-items: center;
+      justify-content: space-between;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: var(--ok-bg);
+      color: var(--ok);
+    }
+    .section-card h2 {
+      margin: 0 0 0.85rem;
+      font-size: 1.15rem;
+      color: #0f172a;
+      border-bottom: 2px solid var(--accent-soft);
+      padding-bottom: 0.4rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.85rem 0;
+      font-size: 0.9rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.55rem 0.7rem;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: #f8fafc; font-weight: 600; }
+    .q-block {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+      margin-bottom: 0.85rem;
+      background: #fafbfc;
+    }
+    .q-title { font-weight: 600; margin-bottom: 0.4rem; }
+    .suggested-box {
+      margin-top: 0.5rem;
+      padding: 0.65rem 0.9rem;
+      background: #f0fdf4;
+      border-left: 4px solid var(--ok);
+      border-radius: 0 8px 8px 0;
+      color: #14532d;
+      font-size: 0.92rem;
+    }
+    .suggested-box ul { margin: 0.25rem 0; padding-left: 1.25rem; }
+    .figure-img {
+      max-width: 100%;
+      height: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      display: block;
+      margin: 0.65rem auto;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin: 0.65rem 0;
+    }
+    @media (max-width: 720px) { .grid-2 { grid-template-columns: 1fr; } }
+    button.toggle-btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button.toggle-btn:hover { background: #1d4ed8; }
+    body.hide-suggested .suggested-block { display: none; }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-title">S2 Geography — Worksheets &amp; Tests</div>
+    <div class="nav-links">
+      <a href="S2T1_%E5%9C%B0%E7%90%86%E7%A7%91_%E7%B2%BE%E8%AE%80_ExamGuide.html">★ 精讀 Exam Guide</a>
+      <a href="S2T1_%E5%9C%B0%E7%90%86%E7%A7%91_%E5%B7%A5%E4%BD%9C%E7%B4%99_DrawingPieChart.html">WS 1: Pie Chart</a>
+      <a href="S2T1_%E5%9C%B0%E7%90%86%E7%A7%91_%E5%B7%A5%E4%BD%9C%E7%B4%99_ExploringTheGeographyOfChina.html">WS 2: Exploring China</a>
+      <a href="S2T1_%E5%9C%B0%E7%90%86%E7%A7%91_%E5%B7%A5%E4%BD%9C%E7%B4%99_noTitle.html">WS 3: Map &amp; Rainfall</a>
+      <a href="S2T1_%E5%9C%B0%E7%90%86%E7%A7%91_%E4%BD%9C%E6%A5%ADC1.html">WB C1: Workbook</a>
+      <a href="S2T1_%E5%9C%B0%E7%90%86%E7%A7%91_%E8%AA%B2%E6%96%87C1.html">TB C1: Textbook</a>
+      <a href="S2T1_%E5%9C%B0%E7%90%86%E7%A7%91_1stCommonTest.html">Test 1: 1st Common Test</a>
+      <a href="S2T1_%E5%9C%B0%E7%90%86%E7%A7%91_Test%20(with%20answer).html" class="active">Test 2: Practice Test</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div class="header-card">
+      <h1>S.2 Geography — Practice Test (Sections B, C &amp; D with Official Marking Scheme)</h1>
+      <div class="summary-bar">
+        <div>
+          <span class="badge">Blank Practice Paper (No handwriting)</span>
+          <span class="badge">Official Marking Scheme Included (57 marks total)</span>
+        </div>
+        <button class="toggle-btn" onclick="document.body.classList.toggle('hide-suggested')">Toggle Suggested Answers</button>
+      </div>
+    </div>
+
+    <!-- Section B -->
+    <section class="section-card">
+      <h2>Section B — Map Reading Questions (Total 8 marks; 1 mark each)</h2>
+      <p>Identify the names of the lakes ①, ②, ③ and rivers A to E respectively.</p>
+      <img src="images/t2_secB_map.png" alt="Section B Map of China rivers and lakes" class="figure-img" style="max-width:460px;" />
+      <table>
+        <thead>
+          <tr><th>Lakes</th><th class="suggested-block">Suggested Answer</th><th>Rivers</th><th class="suggested-block">Suggested Answer</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>①</td><td class="suggested-block"><strong>Tai Hu</strong></td><td>A</td><td class="suggested-block"><strong>Songhua Jiang</strong></td></tr>
+          <tr><td>②</td><td class="suggested-block"><strong>Poyang Hu</strong></td><td>B</td><td class="suggested-block"><strong>Liao He</strong></td></tr>
+          <tr><td>③</td><td class="suggested-block"><strong>Dongting Hu</strong></td><td>C</td><td class="suggested-block"><strong>Huang He</strong></td></tr>
+          <tr><td></td><td class="suggested-block"></td><td>D</td><td class="suggested-block"><strong>Chang Jiang</strong></td></tr>
+          <tr><td></td><td class="suggested-block"></td><td>E</td><td class="suggested-block"><strong>Zhu Jiang</strong></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Section C -->
+    <section class="section-card">
+      <h2>Section C — Structured Questions (Total 42 marks)</h2>
+
+      <h3>Question 1 (17 marks) — Place X (Eastern coast / Chang Jiang), Flooding, Deforestation &amp; Structure Y</h3>
+      <div class="grid-2" style="align-items:center;">
+        <img src="images/t2_secC_fig1a.png" alt="Figure 1a Place X and climatic graph" class="figure-img" />
+        <img src="images/t2_secC_photos.png" alt="Photographs 1b and 1c" class="figure-img" />
+      </div>
+
+      <div class="q-block">
+        <div class="q-title">(a)(i) Refer to Figure 1a. Describe the distribution of rainfall in place X. (2 marks)</div>
+        <div class="suggested-box suggested-block">
+          <ul><li>Unevenly distributed</li><li>Most of the rainfall concentrates in summer</li></ul>
+        </div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-title">(a)(ii) Explain the rainfall pattern in place X. (3 marks)</div>
+        <div class="suggested-box suggested-block">
+          <ul>
+            <li>Place X is located in the eastern coast of China and is affected by monsoons.</li>
+            <li><strong>Summer monsoons</strong> / wet onshore winds blow from the sea to the land, carrying much moisture and bringing plenty of rainfall in summer.</li>
+            <li><strong>Winter monsoons</strong> / dry offshore winds blow from the land to the sea, bringing little moisture, resulting in low rainfall in winter.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-title">(b)(i) Identify the water problem shown in photograph 1b. (1 mark)</div>
+        <div class="suggested-box suggested-block">Flooding</div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-title">(b)(ii) Explain the occurrence of water problem shown in photograph 1b. (4 marks)</div>
+        <div class="suggested-box suggested-block">
+          <ul>
+            <li>Summer monsoons and typhoons may bring heavy rain to place X for a prolonged period of time, leading to a sudden and large increase in river flow that the river channel may not hold.</li>
+            <li>The human activity shown in Photograph 1c is <strong>deforestation / removal of vegetation</strong>.</li>
+            <li>Deforestation leads to soil erosion; sediments washed into rivers increase, causing <strong>silting</strong> and a drop in the carrying capacity of the river channel.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-title">(d)(i) Refer to Figure 1d. Identify structure Y. (1 mark)</div>
+        <img src="images/t2_secC_fig1d.png" alt="Figure 1d Structure Y" class="figure-img" style="max-width:420px;" />
+        <div class="suggested-box suggested-block">Dam / The Sanxia Dam / The Three Gorges Dam</div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-title">(d)(ii) Explain how structure Y can solve the water problem mentioned in (b)(i). (2 marks)</div>
+        <div class="suggested-box suggested-block">
+          <ul>
+            <li>The Sanxia Dam creates a big reservoir behind it to store water from upstream areas.</li>
+            <li>When there is heavy rain in the upper course, the dam/reservoir can hold and slow down river water flowing downstream, regulating river flow and lowering flooding risk.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-title">(d)(iii) Apart from the benefit mentioned in (d)(ii), describe two benefits brought by structure Y. (2 marks)</div>
+        <div class="suggested-box suggested-block">
+          <ul>
+            <li>Residents are relocated to areas with better living environment.</li>
+            <li>Supply of water and hydro-electric power supports farming and industrial development (and reduces fossil fuel use / carbon emissions).</li>
+            <li>Navigation is improved, facilitating water transport; promotes tourism.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-title">(d)(iv) Describe two negative impacts brought by structure Y. (2 marks)</div>
+        <div class="suggested-box suggested-block">
+          <ul>
+            <li>Many people are forced to leave their homeland; social ties are lost.</li>
+            <li>Farmlands downstream lose nutrient supply from the river; wildlife habitats, natural scenery, and historical sites are drowned.</li>
+            <li>Supply of HEP may be unstable; ships may be stranded during dry season; water/silt pressure may trigger earthquakes.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>Question 2 (13 marks) — Water Problem Z &amp; Water Consumption in Anhui Province</h3>
+      <div class="grid-2" style="align-items:center;">
+        <img src="images/t2_secC_fig2a.png" alt="Figure 2a Distribution of water problem Z" class="figure-img" />
+        <img src="images/t2_secC_fig2b.png" alt="Figure 2b Impacts of natural hazard Z" class="figure-img" />
+      </div>
+
+      <div class="q-block">
+        <div class="q-title">(a)(i) Identify water problem Z. (1 mark)</div>
+        <div class="suggested-box suggested-block">Drought</div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-title">(a)(ii) Describe the spatial distribution of water problem Z. (2 marks)</div>
+        <div class="suggested-box suggested-block">Central part of China, northern part of China, and northeastern part of China.</div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-title">(a)(iii) Explain the socio-economic impacts of water problem Z. (3 marks)</div>
+        <div class="suggested-box suggested-block">
+          <ul>
+            <li>Insufficient supply of irrigation water reduces farm outputs and farmers' income.</li>
+            <li>River water levels decline, hindering water transport and tourism development.</li>
+            <li>Less water in rivers to dilute pollutants, worsening water pollution.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-title">(b)(i) Refer to Table 2c (Agricultural: 150.2, Industrial: 85.2, Domestic: 34.7, Other: 7.7 hundred million m³). Draw a pie chart to show water consumption in Anhui Province in 2019. (4 marks)</div>
+        <div class="suggested-box suggested-block" style="display:flex;flex-wrap:wrap;gap:1.5rem;align-items:center;">
+          <div>
+            <strong>Marking:</strong> Title (1), Accuracy (2), Labelling (1)<br />
+            • Agricultural purpose: <strong>54%</strong> (195°)<br />
+            • Industrial purpose: <strong>31%</strong> (110°)<br />
+            • Domestic purpose: <strong>12%</strong> (45°)<br />
+            • Other purposes: <strong>3%</strong> (10°)
+          </div>
+          <svg width="160" height="160" viewBox="-100 -100 200 200" aria-label="Pie chart of water consumption in Anhui Province in 2019">
+            <!-- Agricultural 54% (0 to 194.4 deg) -->
+            <path d="M 0 0 L 0 -85 A 85 85 0 1 1 -21.14 82.33 Z" fill="#86efac" stroke="#1e293b" stroke-width="1.2" />
+            <!-- Industrial 31% (194.4 to 306 deg) -->
+            <path d="M 0 0 L -21.14 82.33 A 85 85 0 0 1 -68.77 -49.96 Z" fill="#93c5fd" stroke="#1e293b" stroke-width="1.2" />
+            <!-- Domestic 12% (306 to 349.2 deg) -->
+            <path d="M 0 0 L -68.77 -49.96 A 85 85 0 0 1 -15.93 -83.49 Z" fill="#fde047" stroke="#1e293b" stroke-width="1.2" />
+            <!-- Other 3% (349.2 to 360 deg) -->
+            <path d="M 0 0 L -15.93 -83.49 A 85 85 0 0 1 0 -85 Z" fill="#cbd5e1" stroke="#1e293b" stroke-width="1.2" />
+            <text x="42" y="15" text-anchor="middle" font-size="10" font-weight="bold">Agri 54%</text>
+            <text x="-48" y="20" text-anchor="middle" font-size="10" font-weight="bold">Ind 31%</text>
+            <text x="-30" y="-48" text-anchor="middle" font-size="9" font-weight="bold">Dom 12%</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-title">(b)(ii) Which human activity had the largest water consumption in Anhui Province in 2019? (1 mark)</div>
+        <div class="suggested-box suggested-block">Agriculture</div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-title">(b)(iii) Suggest two measures to be adopted by the local government to reduce water consumption in agriculture. (2 marks)</div>
+        <div class="suggested-box suggested-block">
+          <ul>
+            <li>Teach farmers to improve farming methods (e.g. drip irrigation, drought-resistant crops, mulching).</li>
+            <li>Educate farmers on recycling sewage and water conservation; legislate agricultural water use; or increase water charges.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>Question 3 (12 marks) — River Water Quality in Zhujiang Delta Region</h3>
+      <img src="images/t2_secC_fig3a.png" alt="Figure 3a Water quality rating in Zhujiang Delta" class="figure-img" style="max-width:460px;" />
+
+      <div class="q-block">
+        <div class="q-title">(a) Describe the distribution pattern of river water quality shown in Figure 3a. (2 marks)</div>
+        <div class="suggested-box suggested-block">
+          <ul>
+            <li>River water quality declines from the upper course to the lower course.</li>
+            <li>Zhongshan, Zhaoqing and Huizhou are ranked 2 (better water quality), Guangzhou and Foshan are ranked 4 (worse), and Dongguan is ranked 5 (worst).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-title">(b)(i) Compare the river water quality of Zhaoqing and that of Dongguan. (1 mark)</div>
+        <div class="suggested-box suggested-block">The river water quality in Zhaoqing is better than that in Dongguan.</div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-title">(b)(ii) Explain the difference mentioned in (b)(i). (3 marks)</div>
+        <div class="suggested-box suggested-block">
+          <ul>
+            <li>Dongguan has higher GDP per capita (higher living standards), so people consume more water and discharge more sewage.</li>
+            <li>Dongguan's industrial sewage discharge (2.42 hundred million tons) is higher than Zhaoqing's (1.02).</li>
+            <li>Zhaoqing is at the upper course, whereas river tributaries join the main stream at Dongguan, accumulating pollutants.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-title">(b)(iii) State the water problem reflected by the river water quality in Dongguan. (1 mark)</div>
+        <div class="suggested-box suggested-block">Water pollution</div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-title">(b)(iv) What are the negative impacts of the water problem mentioned in (b)(iii)? (2 marks)</div>
+        <div class="suggested-box suggested-block">
+          <ul>
+            <li>Untreated sewage makes freshwater resources unusable, intensifying freshwater shortage.</li>
+            <li>Contaminated water harms human health if drunk; sewage treatment increases financial burden on government and citizens.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-title">(c) What measures can the Dongguan Municipal Government take to improve the water quality? (3 marks)</div>
+        <div class="suggested-box suggested-block">
+          <ul>
+            <li>Apply the polluter-pays principle (charge companies and the public sewage charges).</li>
+            <li>Set up laws to regulate sewage discharge from different parties.</li>
+            <li>Build comprehensive sewage facilities and sewage treatment works to treat sewage before release.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section D -->
+    <section class="section-card">
+      <h2>Section D — Challenging Questions (Total 7 marks)</h2>
+      <img src="images/t2_secD_fig4.png" alt="Figure 4 Map extract of rural area in Hong Kong" class="figure-img" style="max-width:480px;" />
+
+      <div class="q-block">
+        <div class="q-title">1(a) Refer to Figure 4. What water problem may be found along river AB? (1 mark)</div>
+        <div class="suggested-box suggested-block">Flooding</div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-title">1(b) What are the possible negative impacts of the water problem? Quote map evidence to support your answer. (4 marks)</div>
+        <div class="suggested-box suggested-block">
+          <table>
+            <thead><tr><th>Negative impact</th><th>Map evidence</th></tr></thead>
+            <tbody>
+              <tr><td>Crop failure (1)</td><td>Farmlands (cultivation) are found on both sides of rivers (1)</td></tr>
+              <tr><td>Loss of life and property (1)</td><td>Built-up areas are found near rivers (1)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-title">1(c) Suggest one measure to reduce the risk of water problem mentioned in (a). Explain your answer. (2 marks)</div>
+        <div class="suggested-box suggested-block">Construction of dykes — to increase channel capacity and prevent rivers from overflowing. (Any reasonable answers)</div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
