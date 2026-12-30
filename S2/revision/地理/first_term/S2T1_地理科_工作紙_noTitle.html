@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>S2 Geography — Map, Water Cycle &amp; Rainfall (Worksheet Review)</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .nav {
+      background: #0f172a;
+      color: #fff;
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-title { font-weight: 700; font-size: 0.95rem; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .nav-links a {
+      color: #cbd5e1;
+      text-decoration: none;
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+    }
+    .nav-links a:hover { background: #1e293b; color: #fff; }
+    .nav-links a.active { background: var(--accent); color: #fff; font-weight: 600; }
+    .container { max-width: 960px; margin: 1.5rem auto 3rem; padding: 0 1rem; }
+    .header-card, .section-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.25rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .header-card h1 { margin: 0 0 0.25rem; font-size: 1.45rem; }
+    .summary-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      align-items: center;
+      justify-content: space-between;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .badge-ok { background: var(--ok-bg); color: var(--ok); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn); }
+    .section-card h2 {
+      margin: 0 0 0.85rem;
+      font-size: 1.15rem;
+      color: #0f172a;
+      border-bottom: 2px solid var(--accent-soft);
+      padding-bottom: 0.4rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.85rem 0;
+      font-size: 0.9rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.55rem 0.7rem;
+      text-align: left;
+    }
+    th { background: #f8fafc; font-weight: 600; }
+    .handwriting {
+      font-family: "Comic Sans MS", "Chalkboard SE", cursive, sans-serif;
+      color: #1d4ed8;
+      font-weight: 600;
+    }
+    .suggested {
+      color: var(--ok);
+      font-weight: 600;
+    }
+    .ans-box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.9rem 1rem;
+      margin: 0.65rem 0;
+      background: #fafbfc;
+    }
+    .ans-box h3 {
+      margin: 0 0 0.4rem;
+      font-size: 0.88rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .note-box {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      padding: 0.75rem 1rem;
+      border-radius: 0 8px 8px 0;
+      margin-top: 0.75rem;
+      font-size: 0.9rem;
+    }
+    button.toggle-btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button.toggle-btn:hover { background: #1d4ed8; }
+    body.hide-suggested .suggested-block { display: none; }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-title">S2 Geography Worksheets</div>
+    <div class="nav-links">
+      <a href="S2T1_%E5%9C%B0%E7%90%86%E7%A7%91_%E5%B7%A5%E4%BD%9C%E7%B4%99_DrawingPieChart.html">1. Drawing Pie Chart</a>
+      <a href="S2T1_%E5%9C%B0%E7%90%86%E7%A7%91_%E5%B7%A5%E4%BD%9C%E7%B4%99_ExploringTheGeographyOfChina.html">2. Exploring China</a>
+      <a href="S2T1_%E5%9C%B0%E7%90%86%E7%A7%91_%E5%B7%A5%E4%BD%9C%E7%B4%99_noTitle.html" class="active">3. Map, Water Cycle &amp; Rainfall</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div class="header-card">
+      <h1>S2 Geography — Rivers &amp; Lakes, Water Cycle, and Rainfall Analysis</h1>
+      <div class="summary-bar">
+        <div>
+          <span class="badge badge-ok">✓ Q1 Map: 8/8 Correct</span>
+          <span class="badge badge-ok">✓ Q2 Water Cycle: 7/7 Marks</span>
+          <span class="badge badge-ok">✓ Q3 Rainfall: All Correct</span>
+          <span class="badge badge-warn">⚠ 1 Minor Spelling Note ("recieve" → "receive")</span>
+        </div>
+        <button class="toggle-btn" onclick="document.body.classList.toggle('hide-suggested')">Toggle Suggested Answers</button>
+      </div>
+    </div>
+
+    <!-- Q1 -->
+    <section class="section-card">
+      <h2>Question 1 — Identify the names of the lakes ①, ②, ③ and rivers A to E</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Lakes</th>
+            <th>Handwritten</th>
+            <th class="suggested-block">Suggested Answer</th>
+            <th>Status</th>
+            <th>Rivers</th>
+            <th>Handwritten</th>
+            <th class="suggested-block">Suggested Answer</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>①</td>
+            <td class="handwriting">Dongting Hu</td>
+            <td class="suggested-block suggested">Dongting Hu</td>
+            <td><span class="badge badge-ok">✓</span></td>
+            <td>A</td>
+            <td class="handwriting">Huang He</td>
+            <td class="suggested-block suggested">Huang He</td>
+            <td><span class="badge badge-ok">✓</span></td>
+          </tr>
+          <tr>
+            <td>②</td>
+            <td class="handwriting">Poyang Hu</td>
+            <td class="suggested-block suggested">Poyang Hu</td>
+            <td><span class="badge badge-ok">✓</span></td>
+            <td>B</td>
+            <td class="handwriting">Chang Jiang</td>
+            <td class="suggested-block suggested">Chang Jiang</td>
+            <td><span class="badge badge-ok">✓</span></td>
+          </tr>
+          <tr>
+            <td>③</td>
+            <td class="handwriting">Tai Hu</td>
+            <td class="suggested-block suggested">Tai Hu</td>
+            <td><span class="badge badge-ok">✓</span></td>
+            <td>C</td>
+            <td class="handwriting">Zhu Jiang</td>
+            <td class="suggested-block suggested">Zhu Jiang</td>
+            <td><span class="badge badge-ok">✓</span></td>
+          </tr>
+          <tr>
+            <td></td><td></td><td class="suggested-block"></td><td></td>
+            <td>D</td>
+            <td class="handwriting">Songhua Jiang</td>
+            <td class="suggested-block suggested">Songhua Jiang</td>
+            <td><span class="badge badge-ok">✓</span></td>
+          </tr>
+          <tr>
+            <td></td><td></td><td class="suggested-block"></td><td></td>
+            <td>E</td>
+            <td class="handwriting">Liao He</td>
+            <td class="suggested-block suggested">Liao He</td>
+            <td><span class="badge badge-ok">✓</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Q2 -->
+    <section class="section-card">
+      <h2>Question 2 — Simplified Water Cycle (7 marks)</h2>
+      <p><strong>(a)</strong> Identify processes A to F. (6 marks)</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Label</th>
+            <th>Handwritten Answer</th>
+            <th class="suggested-block">Suggested Answer</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>A</td><td class="handwriting">Transpiration</td><td class="suggested-block suggested">Transpiration</td><td><span class="badge badge-ok">✓ Correct</span></td></tr>
+          <tr><td>B</td><td class="handwriting">Evaporation</td><td class="suggested-block suggested">Evaporation</td><td><span class="badge badge-ok">✓ Correct</span></td></tr>
+          <tr><td>C</td><td class="handwriting">Condensation</td><td class="suggested-block suggested">Condensation</td><td><span class="badge badge-ok">✓ Correct</span></td></tr>
+          <tr><td>D</td><td class="handwriting">Precipitation</td><td class="suggested-block suggested">Precipitation</td><td><span class="badge badge-ok">✓ Correct</span></td></tr>
+          <tr><td>E</td><td class="handwriting">Infiltration</td><td class="suggested-block suggested">Infiltration</td><td><span class="badge badge-ok">✓ Correct</span></td></tr>
+          <tr><td>F</td><td class="handwriting">Surface runoff</td><td class="suggested-block suggested">Surface runoff / Overland flow</td><td><span class="badge badge-ok">✓ Correct</span></td></tr>
+        </tbody>
+      </table>
+
+      <p><strong>(b)</strong> What is the source of energy driving the water cycle? (1 mark)</p>
+      <div class="ans-box">
+        <strong>Handwritten:</strong> <span class="handwriting">The sun</span> <span class="badge badge-ok">✓ Correct</span>
+        <div class="suggested-block"><span class="suggested">Suggested Answer:</span> The sun / Solar energy</div>
+      </div>
+    </section>
+
+    <!-- Q3 -->
+    <section class="section-card">
+      <h2>Question 3 — Physical Conditions &amp; Precipitation of Hong Kong and Urumqi (13 marks)</h2>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Precipitation (mm)</th>
+              <th>Jan</th><th>Feb</th><th>Mar</th><th>Apr</th><th>May</th><th>Jun</th>
+              <th>Jul</th><th>Aug</th><th>Sep</th><th>Oct</th><th>Nov</th><th>Dec</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th>City P</th>
+              <td>25</td><td>55</td><td>83</td><td>175</td><td>305</td><td>456</td>
+              <td>377</td><td>432</td><td>328</td><td>101</td><td>38</td><td>27</td>
+            </tr>
+            <tr>
+              <th>City Q</th>
+              <td>16</td><td>10</td><td>9</td><td>11</td><td>18</td><td>14</td>
+              <td>22</td><td>14</td><td>15</td><td>17</td><td>19</td><td>16</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p><strong>(a)</strong> Calculate the annual rainfall of City P and City Q. (2 marks)</p>
+      <div class="ans-box">
+        <div><strong>City P:</strong> <span class="handwriting">2402 mm</span> <span class="badge badge-ok">✓ Correct</span> <span class="suggested-block suggested">(25+55+83+175+305+456+377+432+328+101+38+27 = 2,402 mm)</span></div>
+        <div><strong>City Q:</strong> <span class="handwriting">181 mm</span> <span class="badge badge-ok">✓ Correct</span> <span class="suggested-block suggested">(16+10+9+11+18+14+22+14+15+17+19+16 = 181 mm)</span></div>
+      </div>
+
+      <p><strong>(b)</strong> Match City P and City Q to Hong Kong and Urumqi. (2 marks)</p>
+      <div class="ans-box">
+        <div><strong>City P:</strong> <span class="handwriting">Hong Kong</span> <span class="badge badge-ok">✓ Correct</span></div>
+        <div><strong>City Q:</strong> <span class="handwriting">Urumqi</span> <span class="badge badge-ok">✓ Correct</span></div>
+      </div>
+
+      <p><strong>(c)(i)</strong> Compare the total amount and seasonal distribution of precipitation of Hong Kong and Urumqi. (2 marks)</p>
+      <div class="ans-box">
+        <h3>Handwritten Answer <span class="badge badge-ok">✓ Correct</span></h3>
+        <ul class="handwriting" style="margin:0.25rem 0;">
+          <li>annual precipitation of Hong Kong higher than Urumqi.</li>
+          <li>precipitation in Hong Kong concentrated in summer / no distinct seasonal precipitation in Urumqi.</li>
+        </ul>
+      </div>
+      <div class="ans-box suggested-block">
+        <h3>Suggested Answer</h3>
+        <ul class="suggested" style="margin:0.25rem 0;">
+          <li><strong>Total amount:</strong> Hong Kong has a much higher annual precipitation (2,402 mm) than Urumqi (181 mm).</li>
+          <li><strong>Seasonal distribution:</strong> Precipitation in Hong Kong is concentrated in summer (wet summer, dry winter), whereas Urumqi has low precipitation evenly distributed throughout the year with no distinct wet/dry season.</li>
+        </ul>
+      </div>
+
+      <p><strong>(c)(ii)</strong> Explain the difference mentioned in (c)(i). (7 marks)</p>
+      <div class="ans-box">
+        <h3>Handwritten Answer <span class="badge badge-ok">✓ Very Strong</span> <span class="badge badge-warn">⚠ Spelling: "recieve" → "receive"</span></h3>
+        <ul class="handwriting" style="margin:0.25rem 0;">
+          <li>in summer, southeast and southwest monsoons blow from the sea to the land.</li>
+          <li>Hong Kong is affected by the monsoon system.</li>
+          <li>warm and moist onshore winds bring a lot of rainfall.</li>
+          <li>Urumqi is not affected by monsoon system. It recieves less rainfall / drier.</li>
+          <li>Hong Kong is close to the sea.</li>
+          <li>places located closer to the sea recieve more rainfall</li>
+          <li>in summer, onshore winds / typhoons bring abundant rainfall.</li>
+          <li>Urumqi is located in northwest inland.</li>
+          <li>the air becomes dry when it reaches Urumqi, resulting in a dry climate.</li>
+        </ul>
+      </div>
+      <div class="ans-box suggested-block">
+        <h3>Suggested Answer</h3>
+        <ul class="suggested" style="margin:0.25rem 0;">
+          <li><strong>Monsoon system:</strong> Hong Kong is affected by the monsoon system. In summer, warm and moist onshore southeast and southwest monsoons blow from the sea to the land, bringing abundant rainfall (along with typhoons). In winter, dry offshore monsoons blow from the land to the sea, resulting in a dry winter. Urumqi is not affected by the summer monsoon.</li>
+          <li><strong>Distance from the sea:</strong> Hong Kong is a coastal city close to the sea, so it receives plenty of moisture. Urumqi is located deep in the north-west inland, far from the sea; by the time air masses reach it, most moisture has already been lost.</li>
+          <li><strong>Relief (mountain barriers):</strong> As shown in Figure 2a, high mountain ranges block moist onshore winds from reaching inland Urumqi, further reducing its rainfall.</li>
+        </ul>
+      </div>
+      <div class="note-box">
+        <strong>Exam Tip:</strong> Your answer already covers monsoon winds and distance from the sea very well! Adding one point about <strong>mountain ranges blocking moist winds</strong> (shown in the map key of Figure 2a) will make sure you get full marks on similar 7-mark questions.
+      </div>
+    </section>
+  </main>
+</body>
+</html>

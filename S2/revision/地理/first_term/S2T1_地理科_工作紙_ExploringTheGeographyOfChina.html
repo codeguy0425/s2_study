@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>S2 Geography — Exploring the Geography of China (Worksheet Review)</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+      --todo: #475569;
+      --todo-bg: #f1f5f9;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .nav {
+      background: #0f172a;
+      color: #fff;
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-title { font-weight: 700; font-size: 0.95rem; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .nav-links a {
+      color: #cbd5e1;
+      text-decoration: none;
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+    }
+    .nav-links a:hover { background: #1e293b; color: #fff; }
+    .nav-links a.active { background: var(--accent); color: #fff; font-weight: 600; }
+    .container { max-width: 960px; margin: 1.5rem auto 3rem; padding: 0 1rem; }
+    .header-card, .section-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.25rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .header-card h1 { margin: 0 0 0.25rem; font-size: 1.45rem; }
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 0.5rem;
+    }
+    .summary-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      align-items: center;
+      justify-content: space-between;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .badge-ok { background: var(--ok-bg); color: var(--ok); }
+    .badge-todo { background: var(--todo-bg); color: var(--todo); }
+    .section-card h2 {
+      margin: 0 0 0.85rem;
+      font-size: 1.15rem;
+      color: #0f172a;
+      border-bottom: 2px solid var(--accent-soft);
+      padding-bottom: 0.4rem;
+    }
+    .blank {
+      display: inline-block;
+      border-bottom: 2px solid #93c5fd;
+      padding: 0 0.35rem;
+      font-family: "Comic Sans MS", "Chalkboard SE", cursive, sans-serif;
+      color: #1d4ed8;
+      font-weight: 600;
+    }
+    .circled {
+      display: inline-block;
+      border: 2px solid #1d4ed8;
+      border-radius: 999px;
+      padding: 0 0.45rem;
+      color: #1d4ed8;
+      font-weight: 700;
+    }
+    .suggested {
+      color: var(--ok);
+      font-weight: 600;
+    }
+    ul.qa-list { padding-left: 1.25rem; margin: 0.5rem 0; }
+    ul.qa-list li { margin-bottom: 0.65rem; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+      font-size: 0.9rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.6rem 0.75rem;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: #f8fafc; font-weight: 600; }
+    .mcq-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+      margin-bottom: 0.85rem;
+      background: #fafbfc;
+    }
+    .mcq-q { font-weight: 600; margin-bottom: 0.4rem; }
+    .mcq-opts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 0.35rem 1rem;
+      margin: 0.5rem 0;
+      font-size: 0.92rem;
+    }
+    .mcq-ans {
+      margin-top: 0.5rem;
+      padding-top: 0.5rem;
+      border-top: 1px dashed var(--border);
+      font-size: 0.9rem;
+    }
+    button.toggle-btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button.toggle-btn:hover { background: #1d4ed8; }
+    body.hide-suggested .suggested-block { display: none; }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-title">S2 Geography Worksheets</div>
+    <div class="nav-links">
+      <a href="S2T1_%E5%9C%B0%E7%90%86%E7%A7%91_%E5%B7%A5%E4%BD%9C%E7%B4%99_DrawingPieChart.html">1. Drawing Pie Chart</a>
+      <a href="S2T1_%E5%9C%B0%E7%90%86%E7%A7%91_%E5%B7%A5%E4%BD%9C%E7%B4%99_ExploringTheGeographyOfChina.html" class="active">2. Exploring China</a>
+      <a href="S2T1_%E5%9C%B0%E7%90%86%E7%A7%91_%E5%B7%A5%E4%BD%9C%E7%B4%99_noTitle.html">3. Map, Water Cycle &amp; Rainfall</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div class="header-card">
+      <h1>S2 Geography — Exploring the Geography of China (1 Water resources in China)</h1>
+      <div class="meta">
+        <span><strong>Student:</strong> Wong Tsz Him Anson (27), Class 2C</span>
+        <span><strong>Pages:</strong> 1–6 (3 PDF sheets)</span>
+      </div>
+      <div class="summary-bar">
+        <div>
+          <span class="badge badge-ok">✓ Fill-in-the-blanks: All 21/21 Correct</span>
+          <span class="badge badge-todo">— Checkpoint MCQs (Q1–8): Unanswered (Suggested answers provided)</span>
+        </div>
+        <button class="toggle-btn" onclick="document.body.classList.toggle('hide-suggested')">Toggle Suggested Answers</button>
+      </div>
+    </div>
+
+    <!-- Section 1A(a) -->
+    <section class="section-card">
+      <h2>A. Freshwater resources in China — (a) Major rivers and lakes in China</h2>
+      <ul class="qa-list">
+        <li>
+          The longest river in China is the <span class="blank">Chang Jiang</span>. It is also the <span class="blank">third</span> longest river in the world.
+          <span class="badge badge-ok">✓ Correct</span>
+        </li>
+        <li>
+          The three most important river basins in China are the <span class="blank">Chang Jiang</span>, the <span class="blank">Huang He</span> and the <span class="blank">Zhu Jiang</span> basins.
+          <span class="badge badge-ok">✓ Correct</span>
+        </li>
+        <li>
+          The <span class="blank">Huang He</span> is the river with the largest amount of sediment in the world. There is used to be a saying: <em>'you get one bowl of water from the river and the bowl will be half of sand.'</em>
+          <span class="badge badge-ok">✓ Correct</span>
+        </li>
+        <li>
+          <span class="blank">Qinghai Hu</span> is the largest saltwater lake, as well as the largest lake in China.
+          <span class="badge badge-ok">✓ Correct</span>
+        </li>
+        <li>
+          <span class="blank">Poyang Hu</span> is the largest freshwater lake in the country.
+          <span class="badge badge-ok">✓ Correct</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Section 1A(b) -->
+    <section class="section-card">
+      <h2>(b) Distribution of precipitation in China</h2>
+      <ul class="qa-list">
+        <li>
+          The distribution of precipitation in China is ( even / <span class="circled">uneven</span> ). In general, precipitation in China decreases from the <span class="blank">south-east</span> (direction) to the <span class="blank">north-west</span> (direction).
+          <span class="badge badge-ok">✓ Correct</span>
+        </li>
+        <li>
+          Turpan (吐魯番) in <span class="blank">Xinjiang</span> is the place with the least amount of annual precipitation in China. The average annual rainfall there is only about 16 mm.
+          <span class="badge badge-ok">✓ Correct</span>
+        </li>
+        <li>
+          Huoshaoliao (火燒寮) in <span class="blank">Taiwan</span> is also known as the 'centre of rainstorms'. The annual precipitation there is around 6,500 mm, which is about three times the annual precipitation of Hong Kong.
+          <span class="badge badge-ok">✓ Correct</span>
+        </li>
+        <li>
+          China ranks the ( third / <span class="circled">fifth</span> ) as a water-rich country in the world (in 2017). However, for per capita amount, China is far below the world average.
+          <span class="badge badge-ok">✓ Correct</span>
+        </li>
+        <li>
+          In terms of per capita freshwater resources, ( Tianjin / <span class="circled">Xizang</span> ) is the richest administrative area in China, while ( <span class="circled">Tianjin</span> / Xizang ) is the lowest.
+          <span class="badge badge-ok">✓ Correct</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Section 1B(a) -->
+    <section class="section-card">
+      <h2>B. Major water projects in China — (a) South–North Water Transfer Project</h2>
+      <ul class="qa-list">
+        <li>
+          Huge amounts of water from the <span class="blank">Chang Jiang</span> are being diverted to <span class="blank">northern</span> China. This aims at increasing the water supply there.
+          <span class="badge badge-ok">✓ Correct</span>
+        </li>
+      </ul>
+
+      <table>
+        <thead>
+          <tr>
+            <th></th>
+            <th>West route</th>
+            <th>Central route</th>
+            <th>East route</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th>Starting point</th>
+            <td><span class="blank">Upper</span> course of the Chang Jiang <span class="badge badge-ok">✓</span></td>
+            <td>Middle course of the Chang Jiang</td>
+            <td><span class="blank">Lower</span> course of the Chang Jiang <span class="badge badge-ok">✓</span></td>
+          </tr>
+          <tr>
+            <th>Receiving point</th>
+            <td>Upper course of the <span class="blank">Huang He</span> <span class="badge badge-ok">✓</span></td>
+            <td><span class="blank">Beijing</span> and Tianjin <span class="badge badge-ok">✓</span></td>
+            <td>Tianjin</td>
+          </tr>
+          <tr>
+            <th>Expected amount of water transferred</th>
+            <td>17 billion m³/year (17× HK yearly consumption)</td>
+            <td>13 billion m³/year (Meets HK water demand for 13 years)</td>
+            <td>14.8 billion m³/year (Nearly 15× annual water demand of HK)</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Section 1B(b) -->
+    <section class="section-card">
+      <h2>(b) Three Gorges Dam Project</h2>
+      <ul class="qa-list">
+        <li>
+          The Three Gorges / Sanxia mean the <span class="blank">Qutang Xia</span>, <span class="blank">Wuxia</span> and <span class="blank">Xiling Xia</span> (Figure 4).
+          <span class="badge badge-ok">✓ Correct</span>
+        </li>
+        <li>
+          The Three Gorges Dam Project aims at controlling the flooding problem in the <span class="blank">Chang Jiang</span> basin. It is the largest flood control project in China.
+          <span class="badge badge-ok">✓ Correct</span>
+        </li>
+        <li>
+          The project involves the construction of the <span class="blank">Sanxia</span> Dam.
+          <span class="badge badge-ok">✓ Correct</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Checkpoint -->
+    <section class="section-card">
+      <h2>Checkpoint (Multiple-Choice Questions 1–8) <span class="badge badge-todo">— Unanswered on worksheet</span></h2>
+
+      <div class="mcq-item">
+        <div class="mcq-q">1. Refer to the map (X = northern river, Y = central river, Z = southern river). Which of the following matches is correct?</div>
+        <div class="mcq-opts">
+          <div>A. Chang Jiang | Liao He | Huang He</div>
+          <div>B. Huang He | Zhu Jiang | Tarim He</div>
+          <div>C. Huang He | Chang Jiang | Zhu Jiang</div>
+          <div>D. Huai He | Huang He | Zhu Jiang</div>
+        </div>
+        <div class="mcq-ans suggested-block">
+          <span class="suggested">Suggested Answer: C</span> — X is Huang He (Yellow River), Y is Chang Jiang (Yangtze River), and Z is Zhu Jiang (Pearl River).
+        </div>
+      </div>
+
+      <div class="mcq-item">
+        <div class="mcq-q">2. Which of the following is the second longest river within the territory of China?</div>
+        <div class="mcq-opts">
+          <div>A. Zhu Jiang</div>
+          <div>B. Huang He</div>
+          <div>C. Chang Jiang</div>
+          <div>D. Heilong Jiang</div>
+        </div>
+        <div class="mcq-ans suggested-block">
+          <span class="suggested">Suggested Answer: B</span> — Chang Jiang is the longest river in China, and Huang He is the second longest.
+        </div>
+      </div>
+
+      <div class="mcq-item">
+        <div class="mcq-q">3. Which of the following rivers is often called the 'Mother River of China'?</div>
+        <div class="mcq-opts">
+          <div>A. Songhua Jiang</div>
+          <div>B. Chang Jiang</div>
+          <div>C. Huang He</div>
+          <div>D. Zhu Jiang</div>
+        </div>
+        <div class="mcq-ans suggested-block">
+          <span class="suggested">Suggested Answer: C</span> — Huang He is known as the 'Mother River of China'.
+        </div>
+      </div>
+
+      <div class="mcq-item">
+        <div class="mcq-q">4. Which of the following is the largest freshwater lake in China?</div>
+        <div class="mcq-opts">
+          <div>A. Tai Hu</div>
+          <div>B. Dongting Hu</div>
+          <div>C. Qinghai Hu</div>
+          <div>D. Poyang Hu</div>
+        </div>
+        <div class="mcq-ans suggested-block">
+          <span class="suggested">Suggested Answer: D</span> — Poyang Hu is China's largest freshwater lake (Qinghai Hu is the largest saltwater lake).
+        </div>
+      </div>
+
+      <div class="mcq-item">
+        <div class="mcq-q">5. Which of the following cities of China has the largest amount of annual precipitation?</div>
+        <div class="mcq-opts">
+          <div>A. Hong Kong</div>
+          <div>B. Zhengzhou</div>
+          <div>C. Shenyang</div>
+          <div>D. Ürümqi</div>
+        </div>
+        <div class="mcq-ans suggested-block">
+          <span class="suggested">Suggested Answer: A</span> — Hong Kong is located on the south-eastern coast and receives the highest annual precipitation (~2,400 mm).
+        </div>
+      </div>
+
+      <div class="mcq-item">
+        <div class="mcq-q">6. Which of the following descriptions about the South–North Water Transfer Project are correct?<br />
+          1. Water from the Chang Jiang basin is transferred.<br />
+          2. It increases the water supply in north-western China.<br />
+          3. There are three diversion routes.
+        </div>
+        <div class="mcq-opts">
+          <div>A. 1 and 2 only</div>
+          <div>B. 1 and 3 only</div>
+          <div>C. 2 and 3 only</div>
+          <div>D. 1, 2 and 3</div>
+        </div>
+        <div class="mcq-ans suggested-block">
+          <span class="suggested">Suggested Answer: B</span> — Statements 1 and 3 are correct. The project diverts water to <strong>northern</strong> China (not north-western China).
+        </div>
+      </div>
+
+      <div class="mcq-item">
+        <div class="mcq-q">7. Refer to the map showing Structure X (located on the Chang Jiang in Hubei). What is Structure X?</div>
+        <div class="mcq-opts">
+          <div>A. Sanxia Dam</div>
+          <div>B. Longtan Dam (龍灘大壩)</div>
+          <div>C. Danjiangkou Dam</div>
+          <div>D. Longyangxia Dam (龍羊峽大壩)</div>
+        </div>
+        <div class="mcq-ans suggested-block">
+          <span class="suggested">Suggested Answer: A</span> — Structure X is the Sanxia Dam (Three Gorges Dam) in Yichang, Hubei.
+        </div>
+      </div>
+
+      <div class="mcq-item">
+        <div class="mcq-q">8. Which of the following descriptions about Structure X are correct?<br />
+          1. It is located in Hubei.<br />
+          2. It is the largest dam in China.<br />
+          3. It controls the problem of flooding.
+        </div>
+        <div class="mcq-opts">
+          <div>A. 1 and 2 only</div>
+          <div>B. 1 and 3 only</div>
+          <div>C. 2 and 3 only</div>
+          <div>D. 1, 2 and 3</div>
+        </div>
+        <div class="mcq-ans suggested-block">
+          <span class="suggested">Suggested Answer: D</span> — All three statements (1, 2, and 3) are correct.
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

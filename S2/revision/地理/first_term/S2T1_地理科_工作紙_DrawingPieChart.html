@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>S2 Geography — Drawing Pie Chart (Worksheet Review)</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+      --err: #b91c1c;
+      --err-bg: #fee2e2;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .nav {
+      background: #0f172a;
+      color: #fff;
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-title { font-weight: 700; font-size: 0.95rem; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .nav-links a {
+      color: #cbd5e1;
+      text-decoration: none;
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      transition: background 0.15s;
+    }
+    .nav-links a:hover { background: #1e293b; color: #fff; }
+    .nav-links a.active { background: var(--accent); color: #fff; font-weight: 600; }
+    .container { max-width: 960px; margin: 1.5rem auto 3rem; padding: 0 1rem; }
+    .header-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.25rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .header-card h1 { margin: 0 0 0.25rem; font-size: 1.45rem; }
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 0.5rem;
+    }
+    .summary-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      align-items: center;
+      justify-content: space-between;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .badge-ok { background: var(--ok-bg); color: var(--ok); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn); }
+    .badge-err { background: var(--err-bg); color: var(--err); }
+    .section-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.25rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .section-card h2 {
+      margin: 0 0 0.75rem;
+      font-size: 1.15rem;
+      color: #0f172a;
+      border-bottom: 2px solid var(--accent-soft);
+      padding-bottom: 0.4rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+      font-size: 0.92rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.6rem 0.75rem;
+      text-align: center;
+    }
+    th { background: #f8fafc; font-weight: 600; }
+    td:first-child, th:first-child { text-align: left; }
+    .handwriting {
+      font-family: "Comic Sans MS", "Chalkboard SE", cursive, sans-serif;
+      color: #1d4ed8;
+      font-weight: 600;
+    }
+    .suggested {
+      color: var(--ok);
+      font-weight: 600;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+      margin-top: 1rem;
+    }
+    @media (max-width: 720px) { .grid-2 { grid-template-columns: 1fr; } }
+    .box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+      background: #fafbfc;
+    }
+    .box h3 { margin: 0 0 0.5rem; font-size: 0.95rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
+    .chart-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 0.75rem;
+    }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      justify-content: center;
+      margin-top: 0.75rem;
+      font-size: 0.85rem;
+    }
+    .legend-item { display: flex; align-items: center; gap: 0.35rem; }
+    .swatch { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+    .note-box {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      padding: 0.75rem 1rem;
+      border-radius: 0 8px 8px 0;
+      margin-top: 0.75rem;
+      font-size: 0.9rem;
+    }
+    button.toggle-btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button.toggle-btn:hover { background: #1d4ed8; }
+    body.hide-suggested .suggested-block { display: none; }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-title">S2 Geography Worksheets</div>
+    <div class="nav-links">
+      <a href="S2T1_%E5%9C%B0%E7%90%86%E7%A7%91_%E5%B7%A5%E4%BD%9C%E7%B4%99_DrawingPieChart.html" class="active">1. Drawing Pie Chart</a>
+      <a href="S2T1_%E5%9C%B0%E7%90%86%E7%A7%91_%E5%B7%A5%E4%BD%9C%E7%B4%99_ExploringTheGeographyOfChina.html">2. Exploring China</a>
+      <a href="S2T1_%E5%9C%B0%E7%90%86%E7%A7%91_%E5%B7%A5%E4%BD%9C%E7%B4%99_noTitle.html">3. Map, Water Cycle &amp; Rainfall</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div class="header-card">
+      <h1>CCC Kei Yuen College — S.2 Geography: Drawing Pie Chart (1) &amp; (2)</h1>
+      <div class="meta">
+        <span><strong>Module:</strong> Core Module 4: The trouble of water</span>
+        <span><strong>Student:</strong> Anson Wong (27), Class 2C</span>
+        <span><strong>Date:</strong> 22/9</span>
+      </div>
+      <div class="summary-bar">
+        <div>
+          <span class="badge badge-ok">✓ Calculations: 100% Correct</span>
+          <span class="badge badge-ok">✓ Pie Charts: Accurate</span>
+          <span class="badge badge-warn">⚠ 1 Minor Spelling Note</span>
+        </div>
+        <button class="toggle-btn" onclick="document.body.classList.toggle('hide-suggested')">Toggle Suggested Answers</button>
+      </div>
+    </div>
+
+    <!-- Part 1 -->
+    <section class="section-card">
+      <h2>Drawing Pie Chart (1) — Types of Water Source on the Earth</h2>
+      <p>
+        <strong>a.</strong> Calculate the percentage of different types of water source on the Earth.<br />
+        <strong>b.</strong> Convert percentage into angle of segment.<br />
+        <strong>c.</strong> Draw a pie chart to show types of water source on the Earth.
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Source of water</th>
+            <th>Volume of storage ('000 000 m³)</th>
+            <th>Handwritten %</th>
+            <th>Suggested %</th>
+            <th>Handwritten Angle</th>
+            <th>Suggested Angle</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Freshwater</td>
+            <td>14</td>
+            <td class="handwriting">1%</td>
+            <td class="suggested-block suggested">1% (14 ÷ 1400 × 100%)</td>
+            <td class="handwriting">3.6°</td>
+            <td class="suggested-block suggested">3.6° (1% × 360°)</td>
+            <td><span class="badge badge-ok">✓ Correct</span></td>
+          </tr>
+          <tr>
+            <td>Freshwater stored in ice cap</td>
+            <td>28</td>
+            <td class="handwriting">2%</td>
+            <td class="suggested-block suggested">2% (28 ÷ 1400 × 100%)</td>
+            <td class="handwriting">7.2°</td>
+            <td class="suggested-block suggested">7.2° (2% × 360°)</td>
+            <td><span class="badge badge-ok">✓ Correct</span></td>
+          </tr>
+          <tr>
+            <td>Seawater</td>
+            <td>1 358</td>
+            <td class="handwriting">97%</td>
+            <td class="suggested-block suggested">97% (1358 ÷ 1400 × 100%)</td>
+            <td class="handwriting">349.2°</td>
+            <td class="suggested-block suggested">349.2° (97% × 360°)</td>
+            <td><span class="badge badge-ok">✓ Correct</span></td>
+          </tr>
+          <tr>
+            <th>Total</th>
+            <th>1 400</th>
+            <th>100%</th>
+            <th class="suggested-block">100%</th>
+            <th>360°</th>
+            <th class="suggested-block">360°</th>
+            <th><span class="badge badge-ok">✓ Correct</span></th>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="grid-2">
+        <div class="box">
+          <h3>Student's Pie Chart</h3>
+          <p><strong>Title:</strong> <span class="handwriting">Types of water source on the Earth</span> <span class="badge badge-ok">✓</span></p>
+          <p>Segments drawn from 12 o'clock clockwise: <strong>Freshwater</strong> (3.6°), <strong>Fresh water stored in ice cap</strong> (7.2°), and <strong>Seawater</strong> (349.2°).</p>
+          <div class="note-box">
+            <strong>Tip:</strong> Labelling the percentage (e.g. 1%, 2%, 97%) alongside each category makes the pie chart even clearer for exams.
+          </div>
+        </div>
+        <div class="box suggested-block">
+          <h3>Suggested Pie Chart</h3>
+          <div class="chart-wrap">
+            <strong>Types of water source on the Earth</strong>
+            <svg width="200" height="200" viewBox="-110 -110 220 220" aria-label="Pie chart of water sources on Earth">
+              <!-- Seawater: 97% (from 10.8 deg to 360 deg) -->
+              <circle r="95" fill="#3b82f6" stroke="#1e293b" stroke-width="1.5" />
+              <!-- Freshwater: 1% (0 to 3.6 deg) -->
+              <path d="M 0 0 L 0 -95 A 95 95 0 0 1 5.96 -94.81 Z" fill="#22c55e" stroke="#1e293b" stroke-width="1" />
+              <!-- Ice cap: 2% (3.6 to 10.8 deg) -->
+              <path d="M 0 0 L 5.96 -94.81 A 95 95 0 0 1 17.80 -93.32 Z" fill="#e0f2fe" stroke="#1e293b" stroke-width="1" />
+              <text x="0" y="35" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold">Seawater (97%)</text>
+            </svg>
+            <div class="legend">
+              <span class="legend-item"><span class="swatch" style="background:#22c55e"></span> Freshwater (1% / 3.6°)</span>
+              <span class="legend-item"><span class="swatch" style="background:#e0f2fe;border:1px solid #94a3b8"></span> Ice cap (2% / 7.2°)</span>
+              <span class="legend-item"><span class="swatch" style="background:#3b82f6"></span> Seawater (97% / 349.2°)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Part 2 -->
+    <section class="section-card">
+      <h2>Drawing Pie Chart (2) — Sources of Freshwater in Singapore</h2>
+      <p><strong>1.</strong> Draw a pie chart to show sources of freshwater in Singapore.</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Source of freshwater</th>
+            <th>Percentage</th>
+            <th>Handwritten Angle (margin)</th>
+            <th>Suggested Angle</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Reservoirs</td>
+            <td>20%</td>
+            <td class="handwriting">72°</td>
+            <td class="suggested-block suggested">72° (20% × 360°)</td>
+            <td><span class="badge badge-ok">✓ Correct</span></td>
+          </tr>
+          <tr>
+            <td>NEWater or recycled</td>
+            <td>30%</td>
+            <td class="handwriting">108°</td>
+            <td class="suggested-block suggested">108° (30% × 360°)</td>
+            <td><span class="badge badge-ok">✓ Correct</span></td>
+          </tr>
+          <tr>
+            <td>Desalinated water</td>
+            <td>10%</td>
+            <td class="handwriting">36°</td>
+            <td class="suggested-block suggested">36° (10% × 360°)</td>
+            <td><span class="badge badge-ok">✓ Correct</span></td>
+          </tr>
+          <tr>
+            <td>Imported water</td>
+            <td>40%</td>
+            <td class="handwriting">144°</td>
+            <td class="suggested-block suggested">144° (40% × 360°)</td>
+            <td><span class="badge badge-ok">✓ Correct</span></td>
+          </tr>
+          <tr>
+            <th>Total</th>
+            <th>100%</th>
+            <th>360°</th>
+            <th class="suggested-block">360°</th>
+            <th><span class="badge badge-ok">✓ Correct</span></th>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="grid-2">
+        <div class="box">
+          <h3>Student's Pie Chart</h3>
+          <p>
+            <strong>Title:</strong> <span class="handwriting">Soures of freshwater in Singapore</span>
+            <span class="badge badge-warn">⚠ Spelling: "Sources"</span>
+          </p>
+          <p>Segments drawn clockwise from 12 o'clock: <strong>Reservoirs</strong> (72°), <strong>NEWater or recycled</strong> (108°), <strong>Desalinated water</strong> (36°), and <strong>Imported water</strong> (144°). All segment angles and proportions are accurate.</p>
+        </div>
+        <div class="box suggested-block">
+          <h3>Suggested Pie Chart</h3>
+          <div class="chart-wrap">
+            <strong>Sources of freshwater in Singapore</strong>
+            <svg width="200" height="200" viewBox="-110 -110 220 220" aria-label="Pie chart of freshwater sources in Singapore">
+              <!-- Reservoirs: 20% (0 to 72 deg) -->
+              <path d="M 0 0 L 0 -95 A 95 95 0 0 1 90.35 -29.36 Z" fill="#38bdf8" stroke="#1e293b" stroke-width="1.2" />
+              <!-- NEWater: 30% (72 to 180 deg) -->
+              <path d="M 0 0 L 90.35 -29.36 A 95 95 0 0 1 0 95 Z" fill="#34d399" stroke="#1e293b" stroke-width="1.2" />
+              <!-- Desalinated: 10% (180 to 216 deg) -->
+              <path d="M 0 0 L 0 95 A 95 95 0 0 1 -55.84 76.86 Z" fill="#fbbf24" stroke="#1e293b" stroke-width="1.2" />
+              <!-- Imported: 40% (216 to 360 deg) -->
+              <path d="M 0 0 L -55.84 76.86 A 95 95 0 0 1 0 -95 Z" fill="#818cf8" stroke="#1e293b" stroke-width="1.2" />
+              <text x="34" y="-34" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="bold">20%</text>
+              <text x="44" y="34" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="bold">30%</text>
+              <text x="-18" y="60" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="bold">10%</text>
+              <text x="-50" y="-12" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">40%</text>
+            </svg>
+            <div class="legend">
+              <span class="legend-item"><span class="swatch" style="background:#38bdf8"></span> Reservoirs (20%)</span>
+              <span class="legend-item"><span class="swatch" style="background:#34d399"></span> NEWater (30%)</span>
+              <span class="legend-item"><span class="swatch" style="background:#fbbf24"></span> Desalinated (10%)</span>
+              <span class="legend-item"><span class="swatch" style="background:#818cf8"></span> Imported (40%)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
