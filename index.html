@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📚 S2 複習資源庫</title>
+    <style>
+        :root { --accent: #2f5e3b; --bg: #faf8f5; --card: #fff; --text: #2c2c2c; --muted: #777; --border: #e0dcd5; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: "Noto Sans TC", -apple-system, "PingFang TC", "Microsoft JhengHei", sans-serif; background: var(--bg); color: var(--text); padding: 2rem 1rem; }
+        .container { max-width: 760px; margin: 0 auto; }
+        header { background: linear-gradient(135deg, #2f5e3b, #4a8c5a); color: #fff; padding: 32px; border-radius: 16px; margin-bottom: 24px; }
+        header h1 { font-size: 1.8rem; margin-bottom: 8px; }
+        header p { opacity: 0.92; font-size: 0.95rem; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+        a.subject { display: block; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem; text-decoration: none; color: var(--text); transition: transform 0.12s, box-shadow 0.12s; }
+        a.subject:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(47,94,59,0.14); border-color: var(--accent); }
+        a.subject .emoji { font-size: 1.8rem; display: block; margin-bottom: 8px; }
+        a.subject .name { font-weight: 700; font-size: 1.1rem; color: var(--accent); }
+        a.subject .en { color: var(--muted); font-size: 0.85rem; margin-top: 2px; }
+        a.subject .go { display: block; margin-top: 10px; font-size: 0.85rem; color: var(--muted); }
+        footer { color: var(--muted); font-size: 0.85rem; text-align: center; margin-top: 28px; }
+        footer a { color: var(--muted); }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>📚 S2 複習資源庫</h1>
+        <p>Anson 嘅中二複習中心 — 每科嘅 test、考試範圍、筆記一應俱全。</p>
+    </header>
+    <div class="grid">
+        <a class="subject" href="S2/revision/中史/"><span class="emoji">📜</span><span class="name">中國歷史</span><span class="en">中史</span><span class="go">進入溫習 →</span></a>
+        <a class="subject" href="S2/revision/英文/"><span class="emoji">🔤</span><span class="name">英文</span><span class="en">English</span><span class="go">進入溫習 →</span></a>
+        <a class="subject" href="S2/revision/數學/"><span class="emoji">🔢</span><span class="name">數學</span><span class="en">Math</span><span class="go">進入溫習 →</span></a>
+        <a class="subject" href="S2/revision/科學/"><span class="emoji">🔬</span><span class="name">科學</span><span class="en">Science</span><span class="go">進入溫習 →</span></a>
+        <a class="subject" href="S2/revision/地理/"><span class="emoji">🌍</span><span class="name">地理</span><span class="en">Geography</span><span class="go">進入溫習 →</span></a>
+        <a class="subject" href="S2/revision/公民教育/"><span class="emoji">⚖️</span><span class="name">公民教育</span><span class="en">MORAL</span><span class="go">進入溫習 →</span></a>
+        <a class="subject" href="S2/revision/中文/"><span class="emoji">📖</span><span class="name">中文</span><span class="en">Chinese</span><span class="go">進入溫習 →</span></a>
+        <a class="subject" href="S2/revision/PTH/"><span class="emoji">🗣️</span><span class="name">普通話</span><span class="en">Putonghua</span><span class="go">進入溫習 →</span></a>
+    </div>
+    <footer>最後更新：2026-12-30 · <a href="https://github.com/codeguy0425/s2_study">GitHub repo</a></footer>
+</div>
+</body>
+</html>
