@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>S2 Geography — Interactive Self-Test &amp; Blank Map Drill</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --err: #b91c1c;
+      --err-bg: #fee2e2;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .nav {
+      background: #0f172a;
+      color: #fff;
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-title { font-weight: 700; font-size: 0.95rem; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .nav-links a {
+      color: #cbd5e1;
+      text-decoration: none;
+      padding: 0.35rem 0.65rem;
+      border-radius: 6px;
+      font-size: 0.8rem;
+    }
+    .nav-links a:hover { background: #1e293b; color: #fff; }
+    .nav-links a.active { background: var(--accent); color: #fff; font-weight: 600; }
+    .container { max-width: 980px; margin: 1.5rem auto 3rem; padding: 0 1rem; }
+    .header-card, .section-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.25rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .header-card { border-top: 5px solid #16a34a; }
+    .header-card h1 { margin: 0 0 0.25rem; font-size: 1.45rem; }
+    .section-card h2 {
+      margin: 0 0 0.85rem;
+      font-size: 1.18rem;
+      color: #0f172a;
+      border-bottom: 2px solid var(--accent-soft);
+      padding-bottom: 0.4rem;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+      align-items: start;
+    }
+    @media (max-width: 720px) { .grid-2 { grid-template-columns: 1fr; } }
+    .figure-img {
+      max-width: 100%;
+      height: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      display: block;
+      margin: 0 auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.75rem 0;
+      font-size: 0.9rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.5rem 0.65rem;
+      text-align: left;
+    }
+    th { background: #f8fafc; font-weight: 600; }
+    input[type="text"], select {
+      width: 100%;
+      padding: 0.4rem 0.55rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 0.9rem;
+    }
+    .fb {
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-top: 0.25rem;
+      display: block;
+    }
+    .fb.ok { color: var(--ok); }
+    .fb.err { color: var(--err); }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      margin-top: 1rem;
+    }
+    button.primary {
+      background: #16a34a;
+      color: #fff;
+      border: none;
+      padding: 0.55rem 1.1rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button.primary:hover { background: #15803d; }
+    button.secondary {
+      background: #e2e8f0;
+      color: #1e293b;
+      border: none;
+      padding: 0.55rem 1rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .score-pill {
+      font-weight: 700;
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.92rem;
+    }
+    .q-row {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+      margin-bottom: 0.75rem;
+      background: #fafbfc;
+    }
+    .q-label { font-weight: 600; margin-bottom: 0.4rem; }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-title">S2 Geography — Study Hub</div>
+    <div class="nav-links">
+      <a href="S2T1_%E5%9C%B0%E7%90%86%E7%A7%91_%E7%B2%BE%E8%AE%80_ExamGuide.html">★ 精讀 Exam Guide</a>
+      <a href="S2T1_%E5%9C%B0%E7%90%86%E7%A7%91_%E8%87%AA%E6%B8%AC_SelfTest.html" class="active">✓ Self-Test</a>
+      <a href="S2T1_%E5%9C%B0%E7%90%86%E7%A7%91_%E5%B7%A5%E4%BD%9C%E7%B4%99_DrawingPieChart.html">WS 1: Pie Chart</a>
+      <a href="S2T1_%E5%9C%B0%E7%90%86%E7%A7%91_%E5%B7%A5%E4%BD%9C%E7%B4%99_ExploringTheGeographyOfChina.html">WS 2: Exploring China</a>
+      <a href="S2T1_%E5%9C%B0%E7%90%86%E7%A7%91_%E5%B7%A5%E4%BD%9C%E7%B4%99_noTitle.html">WS 3: Map &amp; Rainfall</a>
+      <a href="S2T1_%E5%9C%B0%E7%90%86%E7%A7%91_%E4%BD%9C%E6%A5%ADC1.html">WB C1: Workbook</a>
+      <a href="S2T1_%E5%9C%B0%E7%90%86%E7%A7%91_%E8%AA%B2%E6%96%87C1.html">TB C1: Textbook</a>
+      <a href="S2T1_%E5%9C%B0%E7%90%86%E7%A7%91_1stCommonTest.html">Test 1: Common Test</a>
+      <a href="S2T1_%E5%9C%B0%E7%90%86%E7%A7%91_Test%20(with%20answer).html">Test 2: Practice Test</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div class="header-card">
+      <h1>Interactive Self-Test &amp; Blank Map Drill (8/1/2027 Exam Prep)</h1>
+      <p style="margin:0.25rem 0 0;color:var(--muted);">Type or select your answers below, then click <strong>Check All Answers</strong> to grade yourself instantly.</p>
+      <div class="btn-row">
+        <button class="primary" onclick="checkAll()">Check All Answers</button>
+        <button class="secondary" onclick="resetAll()">Reset</button>
+        <span id="totalScore" class="score-pill">Score: — / 24</span>
+      </div>
+    </div>
+
+    <!-- Part A: Blank Map Drill -->
+    <section class="section-card">
+      <h2>Part A: Section B China Map Drill (8 marks — Aim for 8/8!)</h2>
+      <div class="grid-2">
+        <img src="images/t1_secB_map.png" alt="China rivers and lakes map" class="figure-img" />
+        <div>
+          <table>
+            <thead><tr><th>Label</th><th>Name (exact spelling)</th></tr></thead>
+            <tbody>
+              <tr><td>River ①</td><td><input type="text" data-ans="songhua jiang" placeholder="e.g. ... Jiang" /><span class="fb"></span></td></tr>
+              <tr><td>River ②</td><td><input type="text" data-ans="liao he" placeholder="e.g. ... He" /><span class="fb"></span></td></tr>
+              <tr><td>River ③</td><td><input type="text" data-ans="chang jiang" placeholder="e.g. ... Jiang" /><span class="fb"></span></td></tr>
+              <tr><td>River ④</td><td><input type="text" data-ans="huang he" placeholder="e.g. ... He" /><span class="fb"></span></td></tr>
+              <tr><td>River ⑤</td><td><input type="text" data-ans="zhu jiang" placeholder="e.g. ... Jiang" /><span class="fb"></span></td></tr>
+              <tr><td>Lake A</td><td><input type="text" data-ans="tai hu" placeholder="e.g. ... Hu" /><span class="fb"></span></td></tr>
+              <tr><td>Lake B</td><td><input type="text" data-ans="poyang hu" placeholder="e.g. ... Hu" /><span class="fb"></span></td></tr>
+              <tr><td>Lake C</td><td><input type="text" data-ans="dongting hu" placeholder="e.g. ... Hu" /><span class="fb"></span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Part B: Pie Chart Angle Drill -->
+    <section class="section-card">
+      <h2>Part B: Pie Chart Calculation Drill (6 marks — Use Calculator!)</h2>
+      <p>Water consumption in City X (Total = <strong>200</strong> million m³):</p>
+      <table>
+        <thead><tr><th>Purpose</th><th>Volume (million m³)</th><th>Percentage (%)</th><th>Angle of Segment (°)</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>Agricultural</td><td>110</td>
+            <td><input type="text" data-ans="55" placeholder="%" /><span class="fb"></span></td>
+            <td><input type="text" data-ans="198" placeholder="°" /><span class="fb"></span></td>
+          </tr>
+          <tr>
+            <td>Industrial</td><td>60</td>
+            <td><input type="text" data-ans="30" placeholder="%" /><span class="fb"></span></td>
+            <td><input type="text" data-ans="108" placeholder="°" /><span class="fb"></span></td>
+          </tr>
+          <tr>
+            <td>Domestic</td><td>30</td>
+            <td><input type="text" data-ans="15" placeholder="%" /><span class="fb"></span></td>
+            <td><input type="text" data-ans="54" placeholder="°" /><span class="fb"></span></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Part C: Mistake-Buster Quiz -->
+    <section class="section-card">
+      <h2>Part C: Mistake-Buster Quiz (10 marks — Avoid Past Traps!)</h2>
+
+      <div class="q-row">
+        <div class="q-label">1. Spell the water cycle process when water falls from clouds to the ground:</div>
+        <input type="text" data-ans="precipitation" placeholder="Spelling counts!" /><span class="fb"></span>
+      </div>
+
+      <div class="q-row">
+        <div class="q-label">2. Spell the human activity of cutting down trees on a large scale:</div>
+        <input type="text" data-ans="deforestation" placeholder="Spelling counts!" /><span class="fb"></span>
+      </div>
+
+      <div class="q-row">
+        <div class="q-label">3. In Land Use Zoning, Zone ① (near the river, higher flood risk) should have what type of development?</div>
+        <select data-ans="low-density">
+          <option value="">-- Select --</option>
+          <option value="high-density">High-density development (schools, housing)</option>
+          <option value="low-density">Low-density development (parks, green belts)</option>
+        </select><span class="fb"></span>
+      </div>
+
+      <div class="q-row">
+        <div class="q-label">4. Issuing a Blue Flood Warning Signal is a __________ measure to ease flooding.</div>
+        <select data-ans="preventive">
+          <option value="">-- Select --</option>
+          <option value="preventive">Preventive</option>
+          <option value="remedial">Remedial</option>
+        </select><span class="fb"></span>
+      </div>
+
+      <div class="q-row">
+        <div class="q-label">5. Which natural factor increases river discharge in spring/summer when snow on mountains melts?</div>
+        <input type="text" data-ans="meltwater|snowmelt" placeholder="1 word" /><span class="fb"></span>
+      </div>
+
+      <div class="q-row">
+        <div class="q-label">6. Which remedial measure happens AFTER a flood to restore normal life?</div>
+        <select data-ans="clean-up">
+          <option value="">-- Select --</option>
+          <option value="dredging">Dredging river beds</option>
+          <option value="clean-up">Clean-up of affected area</option>
+          <option value="afforestation">Afforestation</option>
+        </select><span class="fb"></span>
+      </div>
+
+      <div class="q-row">
+        <div class="q-label">7. In summer, onshore monsoons blow from the __________ to the __________, bringing heavy rain.</div>
+        <select data-ans="sea to land">
+          <option value="">-- Select --</option>
+          <option value="sea to land">sea to land</option>
+          <option value="land to sea">land to sea</option>
+        </select><span class="fb"></span>
+      </div>
+
+      <div class="q-row">
+        <div class="q-label">8. What is the environmental problem in Tai Hu caused by excessive fertilisers and domestic sewage?</div>
+        <input type="text" data-ans="algal bloom" placeholder="2 words" /><span class="fb"></span>
+      </div>
+
+      <div class="q-row">
+        <div class="q-label">9. Which Chinese city is the driest (Turpan, ~16 mm/yr) located in?</div>
+        <input type="text" data-ans="xinjiang" placeholder="Autonomous region" /><span class="fb"></span>
+      </div>
+
+      <div class="q-row">
+        <div class="q-label">10. Which Sponge City feature filters out pollutants from runoff while storing floodwater?</div>
+        <select data-ans="wetlands">
+          <option value="">-- Select --</option>
+          <option value="wetlands">Wetlands / Mangroves</option>
+          <option value="dykes">Concrete dykes</option>
+        </select><span class="fb"></span>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function norm(s) {
+      return s.trim().toLowerCase().replace(/[%°]/g, '').replace(/\s+/g, ' ');
+    }
+    function checkAll() {
+      const fields = document.querySelectorAll('[data-ans]');
+      let score = 0;
+      fields.forEach(el => {
+        const expected = el.dataset.ans.split('|').map(norm);
+        const val = norm(el.value);
+        const fb = el.nextElementSibling;
+        if (expected.includes(val)) {
+          score++;
+          fb.textContent = '✓ Correct';
+          fb.className = 'fb ok';
+        } else {
+          fb.textContent = '✗ Suggested: ' + el.dataset.ans.split('|')[0];
+          fb.className = 'fb err';
+        }
+      });
+      document.getElementById('totalScore').textContent = 'Score: ' + score + ' / ' + fields.length;
+    }
+    function resetAll() {
+      document.querySelectorAll('[data-ans]').forEach(el => {
+        el.value = '';
+        el.nextElementSibling.textContent = '';
+      });
+      document.getElementById('totalScore').textContent = 'Score: — / 24';
+    }
+  </script>
+</body>
+</html>
