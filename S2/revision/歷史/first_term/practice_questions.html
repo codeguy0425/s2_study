@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>S.2 History — Extra Practice Questions (Topic 5)</title>
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --surface: #ffffff;
+      --surface-2: #f0f2f8;
+      --text: #1e2433;
+      --muted: #5c667a;
+      --border: #e2e6f0;
+      --primary: #3b5bdb;
+      --primary-light: #edf2ff;
+      --success: #2b8a3e;
+      --success-light: #ebfbee;
+      --danger: #c92a2a;
+      --danger-light: #fff5f5;
+      --warn: #d9480f;
+      --warn-light: #fff4e6;
+      --u1: #7048e8;
+      --u2: #d9480f;
+      --u3: #0c8599;
+      --u4: #2b8a3e;
+      --radius: 14px;
+      --shadow: 0 4px 16px rgba(20, 30, 58, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang HK", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1f3a5f 0%, #3b5bdb 100%);
+      color: #fff;
+      padding: 24px 20px 20px;
+      box-shadow: 0 4px 20px rgba(43, 68, 184, 0.2);
+    }
+    .container { max-width: 1060px; margin: 0 auto; }
+    .header-top {
+      display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 16px;
+    }
+    h1 { margin: 0; font-size: 1.65rem; letter-spacing: -0.02em; }
+    .subtitle { margin: 4px 0 0; opacity: 0.9; font-size: 0.95rem; }
+    .stats-bar { display: flex; gap: 12px; flex-wrap: wrap; }
+    .stat-pill {
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(6px);
+      padding: 8px 14px; border-radius: 999px;
+      font-size: 0.85rem; font-weight: 600;
+    }
+
+    .controls-wrap {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky; top: 0; z-index: 20;
+      padding: 12px 20px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+    }
+    .controls {
+      max-width: 1060px; margin: 0 auto;
+      display: flex; flex-wrap: wrap; gap: 12px;
+      align-items: center; justify-content: space-between;
+    }
+    .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+    .tab-btn {
+      border: 1px solid var(--border); background: var(--surface);
+      color: var(--muted); padding: 8px 14px; border-radius: 10px;
+      font-weight: 600; font-size: 0.9rem; cursor: pointer; transition: all 0.15s;
+    }
+    .tab-btn:hover { background: var(--surface-2); color: var(--text); }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .unit-filters { display: flex; gap: 6px; flex-wrap: wrap; }
+    .filter-btn {
+      border: 1px solid var(--border); background: var(--surface-2);
+      color: var(--muted); padding: 6px 12px; border-radius: 999px;
+      font-size: 0.82rem; font-weight: 600; cursor: pointer; transition: all 0.15s;
+    }
+    .filter-btn.active { background: #1e2433; color: #fff; border-color: #1e2433; }
+
+    main { max-width: 1060px; margin: 24px auto 60px; padding: 0 20px; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px;
+      box-shadow: var(--shadow); margin-bottom: 18px;
+    }
+    .unit-badge {
+      display: inline-block; padding: 3px 10px; border-radius: 999px;
+      font-size: 0.75rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.03em; margin-bottom: 8px; color: #fff;
+    }
+    .u1 { background: var(--u1); }
+    .u2 { background: var(--u2); }
+    .u3 { background: var(--u3); }
+    .u4 { background: var(--u4); }
+    .marks-badge {
+      display: inline-block; padding: 3px 10px; border-radius: 999px;
+      font-size: 0.75rem; font-weight: 700; margin-left: 8px;
+      background: var(--warn-light); color: var(--warn);
+      border: 1px solid #ffd8a8;
+    }
+
+    h2 { margin: 0 0 10px; font-size: 1.2rem; }
+    h3 { margin: 14px 0 6px; font-size: 1rem; color: var(--primary); }
+    ul { margin: 6px 0 12px; padding-left: 20px; }
+    li { margin-bottom: 5px; }
+
+    .callout {
+      background: var(--primary-light);
+      border-left: 4px solid var(--primary);
+      padding: 12px 14px; border-radius: 8px;
+      margin: 12px 0; font-size: 0.92rem;
+    }
+
+    .btn {
+      border: none; padding: 10px 18px; border-radius: 10px;
+      font-weight: 600; font-size: 0.92rem; cursor: pointer;
+      transition: opacity 0.15s, transform 0.1s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-ghost { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+    .btn-sm { padding: 6px 12px; font-size: 0.82rem; }
+
+    /* MC quiz */
+    .quiz-card { max-width: 720px; margin: 0 auto; }
+    .quiz-q { font-size: 1.12rem; font-weight: 700; margin: 10px 0 16px; }
+    .options { display: flex; flex-direction: column; gap: 10px; }
+    .option-btn {
+      text-align: left; padding: 12px 16px; border-radius: 10px;
+      border: 1.5px solid var(--border); background: var(--surface);
+      font-size: 0.95rem; cursor: pointer; transition: all 0.15s;
+    }
+    .option-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-light); }
+    .option-btn.correct { border-color: var(--success); background: var(--success-light); color: var(--success); font-weight: 700; }
+    .option-btn.wrong { border-color: var(--danger); background: var(--danger-light); color: var(--danger); }
+    .feedback {
+      margin-top: 14px; padding: 12px 14px; border-radius: 10px;
+      font-size: 0.92rem; display: none;
+    }
+    .feedback.show { display: block; }
+    .feedback.ok { background: var(--success-light); color: #1b5e20; }
+    .feedback.no { background: var(--danger-light); color: #9b1c1c; }
+
+    /* Fill in the blanks */
+    .fitb-item { margin-bottom: 14px; }
+    .fitb-q { font-size: 0.98rem; margin-bottom: 6px; }
+    .fitb-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .fitb-input {
+      flex: 1; min-width: 220px; padding: 9px 12px;
+      border-radius: 8px; border: 1.5px solid var(--border);
+      font-family: inherit; font-size: 0.95rem;
+    }
+    .fitb-input:focus { outline: none; border-color: var(--primary); }
+    .fitb-input:disabled { background: var(--surface-2); }
+    .fitb-fb { font-size: 0.88rem; font-weight: 600; min-width: 180px; }
+    .fitb-fb.ok { color: var(--success); }
+    .fitb-fb.no { color: var(--danger); }
+
+    /* Written answers */
+    textarea {
+      width: 100%; min-height: 110px; padding: 12px;
+      border-radius: 10px; border: 1px solid var(--border);
+      font-family: inherit; font-size: 0.95rem;
+      margin: 10px 0; resize: vertical;
+    }
+    .model-answer {
+      display: none; background: var(--success-light);
+      border-left: 4px solid var(--success);
+      padding: 12px 14px; border-radius: 8px;
+      margin-top: 12px; font-size: 0.92rem;
+    }
+    .model-answer.show { display: block; }
+    .source-box {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-left: 4px solid var(--muted);
+      padding: 10px 14px; border-radius: 8px;
+      margin: 10px 0; font-size: 0.92rem;
+    }
+    .source-box .src-label {
+      font-weight: 700; font-size: 0.8rem; text-transform: uppercase;
+      letter-spacing: 0.04em; color: var(--muted); display: block; margin-bottom: 4px;
+    }
+    .section-tools { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+
+    @media (max-width: 600px) {
+      h1 { font-size: 1.35rem; }
+      .fitb-fb { min-width: 0; }
+    }
+    @media print {
+      .controls-wrap, .section-tools, .btn { display: none !important; }
+      .model-answer { display: block !important; }
+      .panel { display: block !important; page-break-before: always; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container header-top">
+    <div>
+      <h1>S.2 History — Extra Practice Questions</h1>
+      <p class="subtitle">Topic 5: Renaissance · Reformation · Age of Reason · Industrial Revolution — companion to revision.html</p>
+    </div>
+    <div class="stats-bar">
+      <div class="stat-pill" id="stat-mc">MC Score: 0 / 0</div>
+      <div class="stat-pill" id="stat-fitb">Fill-in Score: 0 / 0</div>
+    </div>
+  </div>
+</header>
+
+<div class="controls-wrap">
+  <div class="controls">
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="mc">📝 MC Questions</button>
+      <button class="tab-btn" data-tab="fitb">✏️ Fill in the Blanks</button>
+      <button class="tab-btn" data-tab="short">📄 Short Questions</button>
+      <button class="tab-btn" data-tab="long">📚 Long / Structured Questions</button>
+    </div>
+    <div class="unit-filters">
+      <button class="filter-btn active" data-unit="all">All Units</button>
+      <button class="filter-btn" data-unit="1">1. Renaissance</button>
+      <button class="filter-btn" data-unit="2">2. Reformation</button>
+      <button class="filter-btn" data-unit="3">3. Age of Reason</button>
+      <button class="filter-btn" data-unit="4">4. Industrial Rev.</button>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="callout">
+    <strong>How to use:</strong> 73 new questions in exam style — MC, fill in the blanks, short questions and long/structured questions (with sources &amp; mark splits).
+    Try each question FIRST, then check the answer. Written answers: write in the box before revealing the model answer (做完先睇).
+    Use the unit buttons to revise one unit at a time.
+  </div>
+
+  <!-- PANEL: MC -->
+  <section id="panel-mc" class="panel active">
+    <div class="card quiz-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <span class="unit-badge u1" id="q-badge">Unit 1</span>
+        <span id="q-progress" style="font-weight:700; color:var(--muted);">Question 1 / 1</span>
+      </div>
+      <div class="quiz-q" id="q-text">Question text</div>
+      <div class="options" id="q-options"></div>
+      <div class="feedback" id="q-feedback"></div>
+      <div style="display:flex; justify-content:space-between; margin-top:16px;">
+        <button class="btn btn-ghost" id="q-reset">↺ Restart Quiz</button>
+        <button class="btn btn-primary" id="q-next" style="display:none;">Next Question →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PANEL: FILL IN THE BLANKS -->
+  <section id="panel-fitb" class="panel">
+    <div id="fitb-list"></div>
+  </section>
+
+  <!-- PANEL: SHORT QUESTIONS -->
+  <section id="panel-short" class="panel">
+    <div class="section-tools">
+      <button class="btn btn-ghost btn-sm" id="short-expand">Expand all model answers</button>
+      <button class="btn btn-ghost btn-sm" id="short-collapse">Collapse all</button>
+    </div>
+    <div id="short-list"></div>
+  </section>
+
+  <!-- PANEL: LONG QUESTIONS -->
+  <section id="panel-long" class="panel">
+    <div class="section-tools">
+      <button class="btn btn-ghost btn-sm" id="long-expand">Expand all model answers</button>
+      <button class="btn btn-ghost btn-sm" id="long-collapse">Collapse all</button>
+    </div>
+    <div id="long-list"></div>
+  </section>
+</main>
+
+<script>
+  // ============ DATA ============
+  // All content grounded in: Renaissance intro slides, Renaissance Conclusion slides,
+  // Reformation slides, Scientific Revolution slides, Enlightenment slides,
+  // Industrial Revolution slides (1 & 2), and workbook teacher copies (Booklets 1-5).
+
+  const MC = [
+    // ---- Unit 1: Renaissance ----
+    { u: 1, q: "The Renaissance was a transitional period in Europe. It marked the change from:",
+      opts: ["Ancient Greco-Roman Times to Medieval Times", "Medieval Times to Modern Times", "Modern Times to the Age of Machines", "The Age of Faith to the Age of Reason"],
+      ans: 1, exp: "The Renaissance was a transitional period from Medieval Times to Modern Times in Europe. (The Age of Faith → Age of Reason shift happened later, in the 17th-18th centuries.)" },
+    { u: 1, q: "Which cause of the Renaissance happened when peasants left their manors to live in towns?",
+      opts: ["Spread of Eastern knowledge", "Rise of universities", "Decline of feudal society", "Decline of Church's influence"],
+      ans: 2, exp: "The decline of feudal society: peasants left manors for towns, where they had more freedom and more time for art and learning." },
+    { u: 1, q: "How did the rise of universities help cause the Renaissance?",
+      opts: ["They trained priests to sell more indulgences", "Students studied subjects beyond biblical teachings and read Greco-Roman books", "They closed all monasteries in Europe", "They taught peasants only how to farm"],
+      ans: 1, exp: "Universities were built in towns. Students studied subjects other than biblical teachings, kept and read books about ancient Greco-Roman civilization, which revived interest in classical art, literature and science." },
+    { u: 1, q: "How did the FAILURE of the Crusades contribute to the decline of the Church's influence?",
+      opts: ["The Crusades destroyed many churches in Europe", "Europeans began to doubt the power of the Church after the failure", "Kings banned all religious activities", "The Pope led the Crusades himself and lost all support"],
+      ans: 1, exp: "The failure of the Crusades undermined the prestige of the Church. Combined with new knowledge from universities and Arab civilization, Europeans began to question the Church's teachings." },
+    { u: 1, q: "In Medieval Times, literature was usually written in Latin. During the Renaissance, writers like Shakespeare wrote in:",
+      opts: ["Latin only", "The native language (e.g. English)", "Arabic", "Greek only"],
+      ans: 1, exp: "Medieval works used Latin (only priests and scholars could read them). Renaissance works like Shakespeare's 'Romeo and Juliet' used the native language, so ordinary people could read them." },
+    { u: 1, q: "Which of the following works was created by Michelangelo?",
+      opts: ["Mona Lisa", "Pieta", "Romeo and Juliet", "The Last Supper"],
+      ans: 1, exp: "Michelangelo created 'Pieta', 'David', 'The Creation' and 'Last Judgement'. 'Mona Lisa' and 'The Last Supper' are by Leonardo da Vinci; 'Romeo and Juliet' is by Shakespeare." },
+    { u: 1, q: "Which features belong to the GOTHIC style of medieval architecture (e.g. Milan Cathedral)?",
+      opts: ["Stone pillars, pediments and domes", "Pointed towers, pointed arches and stained glass windows", "Semi-circular arches and colonnades", "Flat roofs with small windows"],
+      ans: 1, exp: "Gothic style: pointed towers, pointed arches, flying buttresses, stained glass windows (Milan Cathedral). Greco-Roman style (St. Peter's Basilica): stone pillars, pediments, semi-circular arches, domes, colonnades." },
+
+    // ---- Unit 2: Reformation ----
+    { u: 2, q: "In which year did Martin Luther post his 95 Theses on the church door?",
+      opts: ["1483", "1517", "1618", "1848"],
+      ans: 1, exp: "Luther (1483-1546) posted the 95 Theses in 1517 at the Castle Church in Wittenberg, Germany. 1618 = Thirty Years' War began; 1848 = Communist Manifesto." },
+    { u: 2, q: "What did people believe they would get if they bought an indulgence?",
+      opts: ["Free farmland from the Church", "Their sins would be forgiven and punishment reduced", "The right to read the Latin Bible", "A job as a priest"],
+      ans: 1, exp: "An indulgence was a piece of paper ('ticket to heaven') that people bought, supposedly reducing the punishment for their sins. This practice angered German theologians." },
+    { u: 2, q: "Which idea was argued in Martin Luther's 95 Theses?",
+      opts: ["The Pope can sell forgiveness to anyone", "Salvation comes by faith in God alone", "The Church needs more money to build churches", "Only priests are allowed to be saved"],
+      ans: 1, exp: "Luther taught that salvation comes by faith in God alone — you cannot buy salvation. The Pope has no real power to forgive sins; only God can." },
+    { u: 2, q: "What happened to Martin Luther after he criticized the Church?",
+      opts: ["He became the new Pope", "He was excommunicated and set up Lutheranism", "He led the Crusades", "He was made king of Germany"],
+      ans: 1, exp: "Luther was excommunicated (被逐出教會) from the Church. He set up a new sect called Lutheranism; later Calvinism and the Anglican Church also formed — collectively known as Protestantism." },
+    { u: 2, q: "Which of the following is NOT a Protestant sect formed during the Reformation?",
+      opts: ["Lutheranism", "Calvinism", "The Anglican Church", "The Roman Catholic Church"],
+      ans: 3, exp: "Lutheranism, Calvinism and the Anglican Church are the new Protestant sects. The Roman Catholic Church was the original church that split — it started the Counter-Reformation in response." },
+    { u: 2, q: "How did the Roman Catholic Church respond during the Counter-Reformation?",
+      opts: ["It doubled the price of indulgences", "It banned the sale of indulgences to restore its prestige", "It closed all churches in Germany", "It supported Luther's 95 Theses"],
+      ans: 1, exp: "The Counter-Reformation aimed to restore prestige: the sale of indulgences was banned, money could not buy forgiveness, and rulers who stayed Catholic were given more autonomy in religious affairs." },
+    { u: 2, q: "Which teaching of Protestantism helped develop the European economy?",
+      opts: ["Followers should avoid all work", "Followers should glorify God by working hard", "Only monks are allowed to work", "Wealth should be destroyed"],
+      ans: 1, exp: "Protestantism stressed worldly life (like humanism) and encouraged followers to glorify God by working hard — this thinking helped develop the European economy." },
+
+    // ---- Unit 3: Age of Reason ----
+    { u: 3, q: "The Age of Reason took place during the:",
+      opts: ["14th-15th centuries", "15th-16th centuries", "17th-18th centuries", "19th-20th centuries"],
+      ans: 2, exp: "In the 17th-18th centuries, Europeans stressed rational thinking, leading to the Scientific Revolution and the Enlightenment." },
+    { u: 3, q: "Which of the following is NOT a cause of the Scientific Revolution?",
+      opts: ["The Renaissance and the printing press", "The Voyages of Discovery", "Support from kings", "The Enclosure Movement"],
+      ans: 3, exp: "The causes of the Scientific Revolution were: the Renaissance + printing press (more books, more educated people), the Voyages of Discovery (widened horizons), and support from kings (who wanted more power than the Church). The Enclosure Movement belongs to the Industrial Revolution." },
+    { u: 3, q: "Which activity describes the 'Voyages of Discovery'?",
+      opts: ["Wars fought to regain Jerusalem", "Overseas exploration — sailing across unknown oceans to find new sea routes and lands", "Selling indulgences across Europe", "Peasants moving from manors to towns"],
+      ans: 1, exp: "From the 15th-17th centuries, explorers from Portugal, Spain, England and the Netherlands sailed across unknown oceans, discovering new sea routes and lands. This widened Europeans' horizons and motivated scholars to find new knowledge." },
+    { u: 3, q: "In the example of Isaac Newton and the apple, which step shows a 'skeptical attitude'?",
+      opts: ["He experimented with pendulums made from different materials", "He observed a falling apple", "He wondered why the apple fell straight down instead of floating away or moving sideways", "He published a report about gravity"],
+      ans: 2, exp: "Skeptical attitude = questioning (why did the apple fall straight down?). Observation = watching the falling apple. Experiment = testing pendulums from different materials. Together they show the scientific method." },
+    { u: 3, q: "Who was the first person to describe the workings of the heart and the flow of blood around the body?",
+      opts: ["Kepler", "Boyle", "Harvey", "Newton"],
+      ans: 2, exp: "Harvey dissected animals, made observations and formed conclusions — he was the first to describe the workings of the heart and blood flow. Kepler = laws of planetary motion; Boyle = gas laws + vacuum; Newton = universal gravitation." },
+    { u: 3, q: "What were Kepler's contributions to science during the Scientific Revolution?",
+      opts: ["He described the workings of the heart", "He proposed the three laws of planetary motion", "He proved the existence of a vacuum", "He discovered the law of universal gravitation"],
+      ans: 1, exp: "Kepler proposed the three laws of planetary motion. (Harvey: heart/blood; Boyle: gas laws and vacuum; Newton: universal gravitation.)" },
+    { u: 3, q: "Enlightenment ideas contributed to the outbreak of which two major revolutions?",
+      opts: ["The American Revolution and the French Revolution", "The Thirty Years' War and the American Revolution", "The French Revolution and the Industrial Revolution", "The Glorious Revolution and the Crusades"],
+      ans: 0, exp: "The Enlightenment awakened Europeans to the unfairness of political systems and contributed to the American Revolution and the French Revolution. (The Thirty Years' War happened earlier, 1618-1648, because of religious differences.)" },
+
+    // ---- Unit 4: Industrial Revolution ----
+    { u: 4, q: "The Industrial Revolution, also called the 'Age of Machines', first started in:",
+      opts: ["France", "Britain", "Italy", "Germany"],
+      ans: 1, exp: "The Industrial Revolution was a time of great technological advancement in the West. It started in Britain and is also called the 'Age of Machines'." },
+    { u: 4, q: "What was the 'domestic system' of production?",
+      opts: ["Workers operated machines in large factories", "Europeans made goods at home with hand tools", "Merchants sold goods to overseas colonies", "Farmers grew raw materials for factories"],
+      ans: 1, exp: "Before the Industrial Revolution, Europeans made goods at home with hand tools — the domestic system. After: workers operated machines in factories — the factory system." },
+    { u: 4, q: "Before the improved steam engine, which energy sources were used in Europe?",
+      opts: ["Coal and oil", "Humans, animals, wind and water", "Nuclear and solar power", "Electricity only"],
+      ans: 1, exp: "Human, animal, wind and water power were limited and sometimes unstable — they could not power machines for long periods. The improved steam engine (fueled by coal) became a reliable energy source." },
+    { u: 4, q: "Why was wrought iron better than cast iron for industrial production?",
+      opts: ["It was heavier and more expensive", "It could be produced more cheaply, was stronger and easier to shape", "It did not need to be melted", "It was only found in Britain"],
+      ans: 1, exp: "Wrought iron could be produced more cheaply, and was stronger and easier to shape than cast iron (which had to be melted to make things)." },
+    { u: 4, q: "Which inventions made message delivery much faster during the Industrial Revolution?",
+      opts: ["Ox carts and horse carriages", "Morse code, telegraphs and telephone networks", "Canals and steamships", "The printing press"],
+      ans: 1, exp: "Morse code was invented, telegraphs were invented, and telephone networks were built — message delivery became much faster than slow postal letters. (The printing press was much earlier — Renaissance era.)" },
+    { u: 4, q: "Which medical development helped doctors better examine the human body?",
+      opts: ["The X-ray machine", "The steam engine", "The telegraph", "The water pump"],
+      ans: 0, exp: "The X-ray machine was invented, so doctors could better examine the human body. Other medical developments: vaccines for smallpox, cholera and rabies; radium to treat cancer." },
+    { u: 4, q: "What was the purpose of joint-stock companies?",
+      opts: ["To pay workers higher wages", "To let many people buy shares and combine money to fund bigger projects", "To ban child labour in factories", "To control the price of food"],
+      ans: 1, exp: "Capitalists created joint-stock companies to get more money to expand: many people bought shares and combined their money to fund bigger projects." }
+  ];
+
+  const FITB = [
+    // ---- Unit 1 ----
+    { u: 1, q: "The word 'Renaissance' comes from a ______ word, meaning revival or rebirth.", ans: ["French"], zh: "法文" },
+    { u: 1, q: "The Crusades brought Arab books, art and knowledge about Greco-Roman civilization back to ______.", ans: ["Europe"], zh: "歐洲" },
+    { u: 1, q: "Wealthy Italian merchants and bankers used their money to support art and ______.", ans: ["science"], zh: "科學" },
+    { u: 1, q: "Shakespeare's 'Romeo and Juliet' was written in the ______ language, so ordinary people could read it.", ans: ["native"], zh: "母語" },
+    { u: 1, q: "Renaissance paintings looked realistic and three-dimensional, using techniques such as ______ and shadowing.", ans: ["perspective"], zh: "透視法" },
+    { u: 1, q: "The theory that the Earth is the centre of the universe is called ______.", ans: ["geocentrism"], zh: "地心說" },
+
+    // ---- Unit 2 ----
+    { u: 2, q: "An ______ was a piece of paper people could buy to reduce the punishment for their sins.", ans: ["indulgence", "indulgences"], zh: "贖罪券" },
+    { u: 2, q: "In 1517, Martin Luther nailed his 95 Theses to the door of the Castle Church in ______, Germany.", ans: ["Wittenberg"], zh: "維滕貝格" },
+    { u: 2, q: "Martin Luther was a German ______ and teacher who criticized the corruption of the Church.", ans: ["priest"], zh: "神父/牧師" },
+    { u: 2, q: "After being excommunicated, Luther set up a new sect called ______.", ans: ["Lutheranism"], zh: "路德教派" },
+    { u: 2, q: "The Roman Catholic Church started the Counter-Reformation to restore its ______ and banned the sale of indulgences.", ans: ["prestige"], zh: "威信" },
+    { u: 2, q: "Religious differences led to political instability and the ______ Years' War (1618-1648) in Europe.", ans: ["Thirty"], zh: "三十年" },
+
+    // ---- Unit 3 ----
+    { u: 3, q: "In the 17th-18th centuries, Europeans stressed ______ thinking instead of relying on the Church.", ans: ["rational"], zh: "理性" },
+    { u: 3, q: "The Voyages of Discovery widened Europeans' horizons and motivated scholars to find new ______.", ans: ["knowledge"], zh: "知識" },
+    { u: 3, q: "Scientists used a skeptical attitude, observations and ______ to discover natural laws.", ans: ["experiments", "experiment"], zh: "實驗" },
+    { u: 3, q: "Isaac Newton discovered the law of universal ______ after observing a falling apple.", ans: ["gravitation"], zh: "萬有引力" },
+    { u: 3, q: "Enlightenment thinkers said all people are born with rights to ______ and liberty.", ans: ["equality"], zh: "平等" },
+    { u: 3, q: "According to the social contract, if the government breaks the contract, people can ______ against it.", ans: ["fight"], zh: "反抗" },
+
+    // ---- Unit 4 ----
+    { u: 4, q: "The Industrial Revolution is also called the 'Age of ______'.", ans: ["Machines"], zh: "機械" },
+    { u: 4, q: "Before the Industrial Revolution, Europeans made goods at home with hand tools — this was called the ______ system.", ans: ["domestic"], zh: "家庭手工業" },
+    { u: 4, q: "______ iron was cheaper, stronger and easier to shape than cast iron.", ans: ["Wrought"], zh: "熟鐵/鍛鐵" },
+    { u: 4, q: "Europeans built ______ roads, which were less bumpy than the poor roads before.", ans: ["Macadam"], zh: "馬卡adam路" },
+    { u: 4, q: "In the 1830s, the British government passed laws that made ______ labour illegal and improved working conditions.", ans: ["child"], zh: "兒童" },
+    { u: 4, q: "Capitalists owned the 'means of ______' — everything needed to make goods.", ans: ["production"], zh: "生產資料/生產工具" }
+  ];
+
+  const SHORT = [
+    // ---- Unit 1 ----
+    { u: 1, q: "What does the word 'Renaissance' mean? What change did it mark in Europe?", marks: "2 marks",
+      model: "<b>(1 mark)</b> 'Renaissance' is a French word meaning revival or rebirth — the revival of ancient Greco-Roman civilization. <b>(1 mark)</b> It marked the transitional period / change from Medieval Times to Modern Times in Europe." },
+    { u: 1, q: "Explain how the decline of feudal society contributed to the Renaissance.", marks: "3 marks",
+      model: "<b>(1 mark)</b> Many peasants left their manors and went to live in towns. <b>(1 mark)</b> In towns, people had more freedom. <b>(1 mark)</b> They also had more time for art and learning." },
+    { u: 1, q: "Describe TWO differences between Medieval art and Renaissance art (you may write about themes or styles).", marks: "2 marks",
+      model: "Any TWO contrasts, e.g.: <b>(1 mark each, max 2)</b> Medieval art: theme was religion only; not realistic; two-dimensional; lacking in detail; wrong proportions; lifeless. Renaissance art: diverse themes (worldly affairs, humans AND religion); realistic; three-dimensional; used techniques like perspective, shadowing and lighting; right proportion." },
+
+    // ---- Unit 2 ----
+    { u: 2, q: "What was an indulgence? Why did its massive selling anger German theologians like Martin Luther?", marks: "3 marks",
+      model: "<b>(1 mark)</b> An indulgence was a piece of paper people could buy — they were told it would reduce the punishment for their sins ('tickets to heaven'). <b>(1 mark)</b> People were promised their sins would be forgiven if they purchased one. <b>(1 mark)</b> Luther believed salvation comes by faith in God alone and only God can forgive sins — so selling forgiveness was corrupt and angered German theologians." },
+    { u: 2, q: "Name TWO ideas from Martin Luther's 95 Theses.", marks: "2 marks",
+      model: "Any TWO of: <b>(1 mark each, max 2)</b> (1) Salvation comes by faith in God alone, not by buying a piece of paper. (2) You cannot buy salvation or a ticket to heaven. (3) The Pope has no real power to forgive sins; only God can. (4) The true treasure of the Church is the Gospel, not its money or buildings. (5) Every Christian who is truly sorry can be forgiven without a letter from the Pope." },
+    { u: 2, q: "Describe TWO ways the Roman Catholic Church responded during the Counter-Reformation.", marks: "2 marks",
+      model: "Any TWO of: <b>(1 mark each, max 2)</b> The Counter-Reformation was started to restore the Church's prestige: the sale of indulgences was banned; money could not buy forgiveness or salvation (people must show devotion to God — attend church, pray, do charity); rulers who still followed the Roman Catholic Church were given more autonomy in religious affairs." },
+
+    // ---- Unit 3 ----
+    { u: 3, q: "What changed from the Medieval 'Age of Faith' to the 'Age of Reason'?", marks: "2 marks",
+      model: "<b>(1 mark)</b> In the Age of Faith (Medieval Times), Europeans relied on the Roman Catholic Church to explain events of the world. <b>(1 mark)</b> In the Age of Reason (17th-18th centuries), Europeans stressed rational thinking — scientists used scientific methods to discover natural laws, and thinkers applied reason to politics and society." },
+    { u: 3, q: "Name TWO causes of the Scientific Revolution (1 mark each) and explain how ONE of them helped the development of science (1 mark).", marks: "3 marks",
+      model: "<b>(2 marks, 1 each)</b> Any TWO of: the Renaissance + printing press; the Voyages of Discovery; support from kings. <b>(1 mark)</b> Explanation of ONE, e.g.: the printing press increased the sale and exchange of books, so more people became educated; OR Voyages of Discovery opened new sea routes and discovered unknown lands, widening horizons and motivating scholars to find new knowledge; OR kings funded scientific research because it weakened the Church and gave them more power." },
+    { u: 3, q: "Describe the TWO main impacts of the Enlightenment on Europe.", marks: "3 marks",
+      model: "<b>(1 mark)</b> Awakening: Europeans began to see the unfairness and inequality of their political systems — the beginning of their pursuit of liberty. <b>(1 mark)</b> Revolutions: Enlightenment ideas contributed to the outbreak of the American Revolution and the French Revolution. <b>(1 mark)</b> It was a milestone in the political progress of modern Europe." },
+
+    // ---- Unit 4 ----
+    { u: 4, q: "What was the difference between the domestic system and the factory system?", marks: "2 marks",
+      model: "<b>(1 mark)</b> Domestic system: Europeans made goods at home with hand tools. <b>(1 mark)</b> Factory system: workers operated machines in factories (the textile industry was the first to be mechanized)." },
+    { u: 4, q: "Explain how the Enclosure Movement helped the Industrial Revolution start in Britain.", marks: "3 marks",
+      model: "<b>(1 mark)</b> Many British farmers/small landlords lost their farmlands in the Enclosure Movement (forced to sell their land). <b>(1 mark)</b> They moved to cities to find jobs. <b>(1 mark)</b> This created a labour surplus — a large supply of low-cost labour for factories." },
+    { u: 4, q: "Describe TWO labour problems faced by the working class, and ONE solution workers found to deal with them.", marks: "4 marks",
+      model: "<b>(1 mark each, max 2)</b> Any TWO problems: very low pay (women and children had to work in dangerous factories and mines to help families survive); extremely long working days (often 14-15 hours); dangerous factories and mines with frequent accidents; crowded, dirty slums with terrible sanitary conditions, so diseases spread quickly. <b>(2 marks)</b> Solution: workers formed trade unions to improve working conditions and get higher wages, and demanded the right to vote; in the 1830s the British government passed laws that improved working conditions and made child labour illegal." }
+  ];
+
+  const LONG = [
+    // ---- Unit 1 ----
+    { u: 1, title: "L1 · Causes of the Renaissance (paired explanation)", marks: "4 marks",
+      q: "Explain how the decline of feudal society AND the rise of universities each contributed to the Renaissance. (2 marks each)",
+      sources: [],
+      model: "<b>Decline of feudal society (2 marks):</b> peasants left their manors and went to live in towns (1); in towns they gained more freedom and more time for art and learning (1). <b>Rise of universities (2 marks):</b> universities were built in towns and kept books about ancient Greco-Roman civilization (1); students studied subjects beyond biblical teachings and read classical books, reviving interest in Greco-Roman art, literature and science (1)." },
+    { u: 1, title: "L2 · Two-source question: spreading new ideas", marks: "6 marks",
+      q: "How did Source A and Source B each help to spread new ideas in Europe? Explain your answer with reference to both sources. (3 marks each)",
+      sources: [
+        { label: "Source A · Description of a military campaign in the 11th and 13th centuries",
+          text: "During the 11th and 13th centuries, wars against the Arabs broke out. The Christian Church wanted to gain back Jerusalem (a Holy Land) through this military campaign. This also allowed Europeans to bring back advanced knowledge from the Arab scholars to Europe. For example, the Arabic numeral system, which was a more straightforward system compared to the Roman one, was used." },
+        { label: "Source B · Description of wealthy merchants' contributions to the Renaissance",
+          text: "In Italy, Lorenzo de' Medici, from a rich banking family, purchased many ancient Greek and Latin classics and employed workers to copy them. These copies spread in Europe and promoted academic study. Lorenzo was also a writer: his poems praised worldly life and love, showing that he was influenced by humanism." }
+      ],
+      model: "<b>Source A (3 marks):</b> the military campaign (the Crusades) allowed Europeans to bring back advanced knowledge from Arab scholars (1); for example, the Arabic numeral system, which was more straightforward than the Roman system (1); Europeans studied these books, reviving their interest in new knowledge (1). <b>Source B (3 marks):</b> Lorenzo de' Medici purchased ancient Greek and Latin classics and employed workers to copy them (1); the copies spread in Europe and promoted academic study (1); his humanism-influenced poems praising worldly life spread interest in new ideas (1)." },
+
+    // ---- Unit 2 ----
+    { u: 2, title: "L3 · Why the sale of indulgences angered Luther", marks: "5 marks",
+      q: "Martin Luther was angry about the Church's sale of indulgences. Explain why this practice angered him, and what his 95 Theses said about salvation. (5 marks)",
+      sources: [],
+      model: "<b>(2 marks)</b> The Church sold indulgences — 'tickets to heaven' — promising people that their sins would be forgiven if they purchased them (a piece of paper that reduced punishment for sins). <b>(1 mark)</b> Luther believed salvation comes by faith in God alone — you cannot buy salvation with a piece of paper. <b>(1 mark)</b> The Pope has no real power to forgive sins; only God can. <b>(1 mark)</b> The true treasure of the Church is the Gospel, not its money or buildings — so the sale was corrupt." },
+    { u: 2, title: "L4 · Two-source question: Luther vs. the indulgence sellers", marks: "6 marks",
+      q: "With reference to Sources A and B, explain why Martin Luther criticized the Church's sale of indulgences. (3 marks each)",
+      sources: [
+        { label: "Source A · Simplified points from Martin Luther's 95 Theses (1517)",
+          text: "(1) Salvation comes by faith in God alone, not by buying a piece of paper. (2) The Pope has no real power to forgive sins; only God can do that. (3) The true treasure of the Church is the Gospel of Jesus, not its money or buildings. (4) Every Christian who is truly sorry has the right to forgiveness without needing a letter from the Pope." },
+        { label: "Source B · Description of how indulgences were sold",
+          text: "The Catholic Church began selling 'tickets to heaven' to its followers. People were promised that their sins would be forgiven if they purchased an indulgence — a piece of paper that would reduce the punishment for their sins. The Church needed money, for example to build beautiful churches like St. Peter's Basilica." }
+      ],
+      model: "<b>Source B (3 marks):</b> the Church sold indulgences, promising people their sins would be forgiven if they purchased them (1) — like selling tickets to heaven, even though the Bible does not mention buying forgiveness (1); this showed the Church's corruption, raising money for buildings instead of teaching true faith (1). <b>Source A (3 marks):</b> Luther argued that salvation comes by faith in God alone, not by buying a paper (1); only God — not the Pope — can forgive sins, so the Pope had no power to sell forgiveness (1); the Church's true treasure is the Gospel, not money or buildings (1)." },
+
+    // ---- Unit 3 ----
+    { u: 3, title: "L5 · From Renaissance & Reformation to the Age of Reason", marks: "5 marks",
+      q: "Explain how the Renaissance and the Reformation prepared the way for the Age of Reason. (5 marks)",
+      sources: [],
+      model: "<b>(2 marks)</b> The Renaissance revived ancient Greco-Roman learning, emphasized humanism and challenged tradition — Europeans began using reason and questioning Church teachings. <b>(2 marks)</b> The Reformation further weakened Church authority, so Europeans used logic to explore life rather than relying on the Church. <b>(1 mark)</b> As a result, in the 17th-18th centuries Europeans stressed rational thinking — leading to the Scientific Revolution and the Enlightenment." },
+    { u: 3, title: "L6 · Two-source question: Louis XIV vs. Rousseau", marks: "6 marks",
+      q: "With reference to Sources A and B, compare the views of Louis XIV and Rousseau on political power. (3 marks each)",
+      sources: [
+        { label: "Source A · Description of absolutism",
+          text: "In the 16th-17th centuries, there were lots of problems in Europe. Many Europeans wanted order, and believed that if their king was strong, there would be more peace in the country. King Louis XIV had total power. He said that the right to rule was given to him by God, and that no power was shared with the people." },
+        { label: "Source B · Description of the Enlightenment thinker Rousseau",
+          text: "For Rousseau, liberty is at the root of being human. All human beings enjoy natural rights, and they should remain free and equal in the state. Each person has the right to take part in politics. This creates a state which decides issues in favour of the common good." }
+      ],
+      model: "<b>Louis XIV (3 marks):</b> the right to rule was given to him by God — divine right of kings (1); he held total power and did not share power with the people (1); people must obey, which is absolutism (1). <b>Rousseau (3 marks):</b> all people are born with natural rights such as liberty and equality (1); each person has the right to take part in politics (1); government should decide issues for the common good, not serve the king alone (1)." },
+
+    // ---- Unit 4 ----
+    { u: 4, title: "L7 · Why Britain? Pre-conditions of the Industrial Revolution", marks: "6 marks",
+      q: "Britain was a favourable place for the Industrial Revolution to begin. Explain THREE pre-conditions that gave Britain this advantage. (2 marks each: 1 for naming, 1 for explaining)",
+      sources: [],
+      model: "Any THREE of the following: <b>(1 mark naming + 1 mark explaining each)</b> (A) Large supply of resources & overseas markets — Britain was rich in natural resources such as coal and iron, and had many colonies providing cheap raw materials (e.g. cotton from America) and overseas markets to sell goods. (B) Labour force & rise in population — the Enclosure Movement forced farmers off their land and population growth increased; people moved to cities, creating a surplus of low-cost labour for factories. (C) Government support for scientific innovation — Britain set up the patent system to protect inventors' rights, and the government sponsored the Royal Society to carry out scientific research." },
+    { u: 4, title: "L8 · Two-source question: factory owner vs. factory worker, 1843", marks: "6 marks",
+      q: "With reference to Sources A and B, compare the experiences of a factory owner and a factory worker during the Industrial Revolution. (3 marks each)",
+      sources: [
+        { label: "Source A · Description of a factory owner (capitalist class)",
+          text: "He owned the 'means of production' — everything needed to make goods. He used the factory system to produce goods on a large scale, and created joint-stock companies (many people buying shares) to raise money to expand his business. Factory owners could influence government decisions and grew very wealthy." },
+        { label: "Source B · Description of a factory worker (working class)",
+          text: "He worked 14-15 hours a day with dangerous machines for very low pay. Women and children also worked in dangerous factories and mines so that families could survive. He lived in a crowded, dirty slum, where terrible sanitary conditions meant diseases spread quickly. Workers formed trade unions to demand better conditions and the right to vote." }
+      ],
+      model: "<b>Factory owner (3 marks):</b> owned the means of production — factories and mines (1); used the factory system to produce goods on a large scale and joint-stock companies to raise money to expand (1); grew very wealthy and could influence government decisions (1). <b>Factory worker (3 marks):</b> worked 14-15 hour days with dangerous machines for very low wages (1); lived in crowded, dirty slums where terrible sanitary conditions let diseases spread (1); formed trade unions to demand better conditions and the right to vote (1)." },
+    { u: 4, title: "L9 · Evaluation question: which factor mattered most?", marks: "4 marks",
+      q: "Historian X says the Enclosure Movement was the most important factor behind the Industrial Revolution in Britain. Historian Y says Britain's overseas colonies and resources were more important. Discuss both viewpoints and give your own opinion. (4 marks: 1 for each side explained, 2 for a justified opinion)",
+      sources: [
+        { label: "Source A · Viewpoint of Historian X",
+          text: "Without the Enclosure Movement there would have been no cheap labour. Small farmers lost their land, moved to the cities and worked in factories. This labour surplus was the key that made industrialization possible." },
+        { label: "Source B · Viewpoint of Historian Y",
+          text: "Without colonies, British factories would have had no cotton and no customers. The colonies provided cheap raw materials and overseas markets to sell goods. This was the key that made industrialization possible." }
+      ],
+      model: "<b>Historian X's side (1 mark):</b> the Enclosure Movement forced farmers off their land; they moved to cities, creating a surplus of low-cost labour that factories needed. <b>Historian Y's side (1 mark):</b> colonies supplied cheap raw materials (e.g. cotton from America) and overseas markets to sell goods, so factories could produce and sell on a large scale. <b>Opinion (2 marks):</b> any reasonable choice WITH justification, e.g. 'I think X is more important because without labour surplus, factories could not have operated even with raw materials' OR 'Y is more important because without raw materials and markets, there would be nothing for the labour to produce.' There is no single right answer — but you must use BOTH sources." }
+  ];
+
+  // ============ STATE ============
+  let currentTab = "mc";
+  let currentUnit = "all";
+  let mcDeck = [...MC];
+  let mcIdx = 0;
+  let mcScore = 0;
+  let mcAnswered = 0;
+  const fitbState = FITB.map(() => ({ checked: false, correct: false }));
+
+  const unitColors = { 1: "u1", 2: "u2", 3: "u3", 4: "u4" };
+  const unitNames = { 1: "1. Renaissance", 2: "2. Reformation", 3: "3. Age of Reason", 4: "4. Industrial Rev." };
+
+  function unitOf(q) { return String(q.u); }
+
+  // ============ TABS & FILTERS ============
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      currentTab = btn.dataset.tab;
+      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+      document.getElementById("panel-" + currentTab).classList.add("active");
+    });
+  });
+
+  document.querySelectorAll(".filter-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      currentUnit = btn.dataset.unit;
+      applyUnitFilter();
+    });
+  });
+
+  function matchesUnit(u) { return currentUnit === "all" || String(u) === currentUnit; }
+
+  function applyUnitFilter() {
+    // MC: rebuild deck
+    mcDeck = MC.filter(q => matchesUnit(q.u));
+    resetMC();
+    // Fitb / short / long: hide non-matching cards
+    document.querySelectorAll("#fitb-list .fitb-card").forEach(el => {
+      el.style.display = matchesUnit(el.dataset.unit) ? "block" : "none";
+    });
+    document.querySelectorAll("#short-list .card, #long-list .card").forEach(el => {
+      el.style.display = matchesUnit(el.dataset.unit) ? "block" : "none";
+    });
+    updateFitbStats();
+  }
+
+  function updateStats() {
+    document.getElementById("stat-mc").textContent = `MC Score: ${mcScore} / ${mcAnswered}`;
+    updateFitbStats();
+  }
+
+  function updateFitbStats() {
+    const visible = FITB.map((f, i) => ({ f, i })).filter(x => matchesUnit(x.f.u));
+    const done = visible.filter(x => fitbState[x.i].checked).length;
+    const ok = visible.filter(x => fitbState[x.i].correct).length;
+    document.getElementById("stat-fitb").textContent = `Fill-in Score: ${ok} / ${done} checked (of ${visible.length})`;
+  }
+
+  // ============ MC QUIZ ============
+  function resetMC() {
+    mcIdx = 0; mcScore = 0; mcAnswered = 0;
+    updateStats();
+    renderMC();
+  }
+
+  function renderMC() {
+    const q = mcDeck[mcIdx];
+    const badge = document.getElementById("q-badge");
+    badge.className = "unit-badge " + unitColors[q.u];
+    badge.textContent = unitNames[q.u];
+    document.getElementById("q-progress").textContent = `Question ${mcIdx + 1} / ${mcDeck.length}`;
+    document.getElementById("q-text").textContent = q.q;
+    const optsEl = document.getElementById("q-options");
+    optsEl.innerHTML = "";
+    const fb = document.getElementById("q-feedback");
+    fb.className = "feedback";
+    fb.textContent = "";
+    document.getElementById("q-next").style.display = "none";
+
+    q.opts.forEach((opt, i) => {
+      const b = document.createElement("button");
+      b.className = "option-btn";
+      b.textContent = opt;
+      b.addEventListener("click", () => handleAnswer(i, b));
+      optsEl.appendChild(b);
+    });
+  }
+
+  function handleAnswer(choice, btn) {
+    const q = mcDeck[mcIdx];
+    const allBtns = document.querySelectorAll("#q-options .option-btn");
+    allBtns.forEach(b => b.disabled = true);
+    mcAnswered++;
+    const fb = document.getElementById("q-feedback");
+    if (choice === q.ans) {
+      btn.classList.add("correct");
+      mcScore++;
+      fb.className = "feedback show ok";
+      fb.textContent = "✓ Correct! " + q.exp;
+    } else {
+      btn.classList.add("wrong");
+      allBtns[q.ans].classList.add("correct");
+      fb.className = "feedback show no";
+      fb.textContent = "✗ Not quite. " + q.exp;
+    }
+    updateStats();
+    const nextBtn = document.getElementById("q-next");
+    nextBtn.style.display = "inline-block";
+    nextBtn.textContent = (mcIdx < mcDeck.length - 1) ? "Next Question →" : "See Final Score";
+  }
+
+  document.getElementById("q-next").addEventListener("click", () => {
+    if (mcIdx < mcDeck.length - 1) {
+      mcIdx++;
+      renderMC();
+    } else {
+      const pct = mcDeck.length ? Math.round(mcScore / mcDeck.length * 100) : 0;
+      document.getElementById("q-text").textContent = `Quiz Complete! You scored ${mcScore} out of ${mcDeck.length} (${pct}%).`;
+      document.getElementById("q-options").innerHTML = "";
+      document.getElementById("q-feedback").className = "feedback";
+      document.getElementById("q-next").style.display = "none";
+    }
+  });
+  document.getElementById("q-reset").addEventListener("click", resetMC);
+
+  // ============ FILL IN THE BLANKS ============
+  function normalize(s) {
+    return s.toLowerCase().trim().replace(/\s+/g, " ").replace(/[.,!?;:'"()]/g, "");
+  }
+
+  function renderFitb() {
+    const list = document.getElementById("fitb-list");
+    list.innerHTML = FITB.map((f, i) => `
+      <div class="card fitb-card" data-unit="${f.u}" id="fitb-card-${i}">
+        <span class="unit-badge ${unitColors[f.u]}">${unitNames[f.u]}</span>
+        <div class="fitb-item">
+          <div class="fitb-q"><strong>${i + 1}.</strong> ${f.q}</div>
+          <div class="fitb-row">
+            <input class="fitb-input" id="fitb-input-${i}" type="text" placeholder="Type your answer…" autocomplete="off" />
+            <button class="btn btn-primary btn-sm" onclick="checkFitb(${i})">Check</button>
+            <span class="fitb-fb" id="fitb-fb-${i}"></span>
+          </div>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  function checkFitb(i) {
+    const input = document.getElementById("fitb-input-" + i);
+    const fb = document.getElementById("fitb-fb-" + i);
+    const val = normalize(input.value);
+    if (!val) { fb.textContent = "Type an answer first!"; fb.className = "fitb-fb no"; return; }
+    const f = FITB[i];
+    const ok = f.ans.some(a => normalize(a) === val);
+    fitbState[i].checked = true;
+    fitbState[i].correct = ok;
+    input.disabled = true;
+    if (ok) {
+      fb.textContent = "✓ Correct! (" + f.zh + ")";
+      fb.className = "fitb-fb ok";
+      input.style.borderColor = "var(--success)";
+    } else {
+      fb.textContent = "✗ Answer: " + f.ans[0] + " (" + f.zh + ")";
+      fb.className = "fitb-fb no";
+      input.style.borderColor = "var(--danger)";
+    }
+    updateFitbStats();
+  }
+
+  // ============ SHORT & LONG QUESTIONS ============
+  function renderShort() {
+    const list = document.getElementById("short-list");
+    list.innerHTML = SHORT.map((s, i) => `
+      <div class="card" data-unit="${s.u}">
+        <span class="unit-badge ${unitColors[s.u]}">${unitNames[s.u]}</span>
+        <span class="marks-badge">${s.marks}</span>
+        <h2>Q${i + 1} · Short Question</h2>
+        <p><strong>${s.q}</strong></p>
+        <textarea placeholder="Write your answer here, then check the model answer…"></textarea>
+        <button class="btn btn-primary btn-sm" onclick="this.nextElementSibling.classList.toggle('show')">Show / Hide Model Answer (做完先睇)</button>
+        <div class="model-answer"><strong>Model Answer:</strong><br>${s.model}</div>
+      </div>
+    `).join("");
+  }
+
+  function renderLong() {
+    const list = document.getElementById("long-list");
+    list.innerHTML = LONG.map((l, i) => `
+      <div class="card" data-unit="${l.u}">
+        <span class="unit-badge ${unitColors[l.u]}">${unitNames[l.u]}</span>
+        <span class="marks-badge">${l.marks}</span>
+        <h2>${l.title}</h2>
+        ${l.sources.map(s => `
+          <div class="source-box">
+            <span class="src-label">${s.label}</span>
+            ${s.text}
+          </div>
+        `).join("")}
+        <p><strong>Question:</strong> ${l.q}</p>
+        <textarea placeholder="Plan your answer first: identify key words → read sources → use DBQ starters ('According to Source X…' / 'From my own knowledge…')…"></textarea>
+        <button class="btn btn-primary btn-sm" onclick="this.nextElementSibling.classList.toggle('show')">Show / Hide Model Answer (做完先睇)</button>
+        <div class="model-answer"><strong>Model Answer with mark split:</strong><br>${l.model}</div>
+      </div>
+    `).join("");
+  }
+
+  function wireExpandCollapse(prefix) {
+    document.getElementById(prefix + "-expand").addEventListener("click", () => {
+      document.querySelectorAll(`#${prefix}-list .model-answer`).forEach(el => el.classList.add("show"));
+    });
+    document.getElementById(prefix + "-collapse").addEventListener("click", () => {
+      document.querySelectorAll(`#${prefix}-list .model-answer`).forEach(el => el.classList.remove("show"));
+    });
+  }
+
+  // ============ INIT ============
+  renderFitb();
+  renderShort();
+  renderLong();
+  wireExpandCollapse("short");
+  wireExpandCollapse("long");
+  updateStats();
+  resetMC();
+</script>
+</body>
+</html>
