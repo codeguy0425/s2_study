@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>中二公民、經濟與社會科 — 單元 2.2《香港特區的管治》工作紙</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #d1d5db;
+      --primary: #1d4ed8;
+      --primary-light: #eff6ff;
+      --success: #15803d;
+      --success-bg: #f0fdf4;
+      --danger: #b91c1c;
+      --danger-bg: #fef2f2;
+      --accent: #92400e;
+      --accent-bg: #fffbeb;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 20px 16px 64px;
+      font-family: "PingFang HK", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+    }
+
+    .container { max-width: 900px; margin: 0 auto; }
+
+    .toolbar {
+      position: sticky;
+      top: 10px;
+      z-index: 20;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+    }
+
+    .nav-links { display: flex; flex-wrap: wrap; gap: 6px; font-size: 0.85rem; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .toolbar-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    button {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      font-family: inherit;
+    }
+    button.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    button.primary:hover { background: #1e40af; }
+
+    .paper {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 32px 36px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    }
+
+    @media (max-width: 640px) { .paper { padding: 20px 16px; } }
+
+    .header { text-align: center; margin-bottom: 24px; border-bottom: 2px solid #1e3a8a; padding-bottom: 14px; }
+    .header h1 { font-size: 1.4rem; margin: 0 0 4px; color: #1e3a8a; }
+    .header .subtitle { color: var(--muted); font-size: 0.96rem; }
+
+    .unit-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #1e3a8a;
+      margin: 26px 0 10px;
+      padding: 8px 14px;
+      background: var(--primary-light);
+      border-left: 5px solid var(--primary);
+      border-radius: 0 8px 8px 0;
+    }
+
+    .focus-note {
+      font-size: 0.94rem;
+      color: #374151;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      padding: 8px 12px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 700px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .q-block {
+      margin-bottom: 16px;
+      padding: 14px 16px;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      background: #fff;
+    }
+    .q-block.correct { border-color: #86efac; background: var(--success-bg); }
+    .q-block.wrong { border-color: #fca5a5; background: var(--danger-bg); }
+
+    .quote-box {
+      background: #f9fafb;
+      border-left: 3px solid #64748b;
+      padding: 8px 12px;
+      border-radius: 0 8px 8px 0;
+      margin-bottom: 10px;
+      font-size: 0.95rem;
+    }
+
+    .choice-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin: 8px 0;
+      font-weight: 600;
+    }
+
+    textarea {
+      width: 100%;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      min-height: 66px;
+      resize: vertical;
+      margin-top: 6px;
+    }
+
+    .source-box {
+      border: 1.5px solid #4b5563;
+      background: #fafafa;
+      padding: 14px 18px;
+      border-radius: 8px;
+      font-size: 0.94rem;
+      margin-bottom: 16px;
+    }
+
+    .q-actions { margin-top: 10px; display: flex; justify-content: flex-end; }
+    .toggle-btn {
+      font-size: 0.84rem;
+      padding: 5px 12px;
+      border-radius: 6px;
+      background: #f8fafc;
+      color: var(--primary);
+      border-color: #bfdbfe;
+    }
+    .toggle-btn:hover { background: var(--primary-light); }
+
+    .feedback {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      background: var(--accent-bg);
+      border: 1px solid #fcd34d;
+      color: var(--accent);
+    }
+    .feedback.visible { display: block; }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .toolbar, .q-actions { display: none; }
+      .paper { border: none; box-shadow: none; padding: 0; }
+      .q-block { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="toolbar">
+      <div class="nav-links">
+        <a href="#ws1">工作紙 1：行政與立法關係</a>
+        <a href="#ws2">工作紙 2：香港司法權的界限</a>
+        <a href="#ws3">工作紙 3：《香港國安法》維護的原則</a>
+      </div>
+      <div class="toolbar-actions">
+        <button class="primary" onclick="showAll()">全部顯示答案</button>
+        <button onclick="hideAll()">全部隱藏答案</button>
+        <button onclick="resetForm()">重設作答</button>
+        <button onclick="window.print()">列印／儲存 PDF</button>
+      </div>
+    </div>
+
+    <div class="paper">
+      <div class="header">
+        <h1>單元 2.2《香港特區的管治》工作紙（延伸學習篇）</h1>
+        <div class="subtitle">互動溫習版（每題可獨立核對／顯示參考答案）</div>
+      </div>
+
+      <!-- WS 1 -->
+      <div class="unit-title" id="ws1">二、香港特區的憲制秩序和政制特色 — 1. 行政與立法關係</div>
+      <div class="focus-note">
+        <strong>學習重點：</strong>認識香港特區行政與立法機構的關係。<br />
+        看看下列立法會議員的言論如何反映行政和立法關係，選出正確答案並加以解釋。（每格 3 分，共 12 分）
+      </div>
+
+      <div class="grid-2">
+        <div class="q-block" data-choice="ws1_a" data-answer="制衡">
+          <div class="quote-box"><strong>a.</strong> 「請局長親自解釋一下接連有前線公務員騙取津貼的問題。」</div>
+          <div class="choice-row">
+            <span>這是互相：</span>
+            <label><input type="radio" name="ws1_a" value="配合" /> 配合</label>
+            <label><input type="radio" name="ws1_a" value="制衡" /> 制衡</label>
+          </div>
+          <textarea placeholder="因為……"></textarea>
+          <div class="q-actions"><button type="button" class="toggle-btn" onclick="toggleChoice('ws1_a', this)">核對答案</button></div>
+          <div class="feedback" id="fb-ws1_a"><strong>參考答案（制衡）：</strong>立法會議員就政府施政及公務員問題向官員提出質詢，要求局長親自解釋，體現立法機關對行政機關的監督和制衡。</div>
+        </div>
+
+        <div class="q-block" data-choice="ws1_b" data-answer="制衡">
+          <div class="quote-box"><strong>b.</strong> 「鑒於行政長官的貪污行為，我動議啟動對行政長官的彈劾程序。」</div>
+          <div class="choice-row">
+            <span>這是互相：</span>
+            <label><input type="radio" name="ws1_b" value="配合" /> 配合</label>
+            <label><input type="radio" name="ws1_b" value="制衡" /> 制衡</label>
+          </div>
+          <textarea placeholder="因為……"></textarea>
+          <div class="q-actions"><button type="button" class="toggle-btn" onclick="toggleChoice('ws1_b', this)">核對答案</button></div>
+          <div class="feedback" id="fb-ws1_b"><strong>參考答案（制衡）：</strong>立法會有權對行政長官的嚴重違法或瀆職行為提出彈劾案並報請中央人民政府決定，體現立法機關對行政長官的制衡。</div>
+        </div>
+
+        <div class="q-block" data-choice="ws1_c" data-answer="配合">
+          <div class="quote-box"><strong>c.</strong> 「我有幸成為今屆行政會議成員，日後必定協助政府收集市民對政策的意見。」</div>
+          <div class="choice-row">
+            <span>這是互相：</span>
+            <label><input type="radio" name="ws1_c" value="配合" /> 配合</label>
+            <label><input type="radio" name="ws1_c" value="制衡" /> 制衡</label>
+          </div>
+          <textarea placeholder="因為……"></textarea>
+          <div class="q-actions"><button type="button" class="toggle-btn" onclick="toggleChoice('ws1_c', this)">核對答案</button></div>
+          <div class="feedback" id="fb-ws1_c"><strong>參考答案（配合）：</strong>兼任行政會議成員的立法會議員協助行政長官決策及收集市民意見，加強行政與立法的溝通與配合。</div>
+        </div>
+
+        <div class="q-block" data-choice="ws1_d" data-answer="配合">
+          <div class="quote-box"><strong>d.</strong> 「鑒於疫情緊急，立法會決定按政府建議，優先處理檢疫措施的議案。」</div>
+          <div class="choice-row">
+            <span>這是互相：</span>
+            <label><input type="radio" name="ws1_d" value="配合" /> 配合</label>
+            <label><input type="radio" name="ws1_d" value="制衡" /> 制衡</label>
+          </div>
+          <textarea placeholder="因為……"></textarea>
+          <div class="q-actions"><button type="button" class="toggle-btn" onclick="toggleChoice('ws1_d', this)">核對答案</button></div>
+          <div class="feedback" id="fb-ws1_d"><strong>參考答案（配合）：</strong>立法會按政府建議優先處理緊急檢疫議案，加快立法程序，配合行政機關應對疫情。</div>
+        </div>
+      </div>
+
+      <!-- WS 2 -->
+      <div class="unit-title" id="ws2">一、中央與香港特別行政區的關係 — 1. 香港司法權的界限</div>
+      <div class="focus-note">
+        <strong>學習重點：</strong>認識香港特區在獨立司法權上的限制。<br />
+        以下人士有關香港法院司法權的言論是否正確？選出正確答案並加以說明。（每格 3 分，共 12 分）
+      </div>
+
+      <div class="grid-2">
+        <div class="q-block" data-choice="ws2_a" data-answer="錯誤">
+          <div class="quote-box"><strong>a.</strong> 「香港已回歸祖國，應該根據內地法律審理案件吧！」</div>
+          <div class="choice-row">
+            <span>她的說法：</span>
+            <label><input type="radio" name="ws2_a" value="正確" /> 正確</label>
+            <label><input type="radio" name="ws2_a" value="錯誤" /> 錯誤</label>
+          </div>
+          <textarea placeholder="因為……"></textarea>
+          <div class="q-actions"><button type="button" class="toggle-btn" onclick="toggleChoice('ws2_a', this)">核對答案</button></div>
+          <div class="feedback" id="fb-ws2_a"><strong>參考答案（錯誤）：</strong>根據《基本法》，香港特區實行「一國兩制」，保留原有的普通法制度，香港法院應依照香港特區實行的法律審理案件，而非內地法律（除列入《基本法》附件三的全國性法律外）。</div>
+        </div>
+
+        <div class="q-block" data-choice="ws2_b" data-answer="正確">
+          <div class="quote-box"><strong>b.</strong> 「你雖然不是香港居民，但是你在香港犯案，所以需要在香港的法院受審。」</div>
+          <div class="choice-row">
+            <span>他的說法：</span>
+            <label><input type="radio" name="ws2_b" value="正確" /> 正確</label>
+            <label><input type="radio" name="ws2_b" value="錯誤" /> 錯誤</label>
+          </div>
+          <textarea placeholder="因為……"></textarea>
+          <div class="q-actions"><button type="button" class="toggle-btn" onclick="toggleChoice('ws2_b', this)">核對答案</button></div>
+          <div class="feedback" id="fb-ws2_b"><strong>參考答案（正確）：</strong>香港法院對香港特別行政區境內發生的刑事案件享有獨立的審判權，不論涉案人士是否香港居民，在香港犯案均須受香港法律制裁及在香港法院受審。</div>
+        </div>
+
+        <div class="q-block" data-choice="ws2_c" data-answer="錯誤">
+          <div class="quote-box"><strong>c.</strong> 「香港的法院竟然判我敗訴？好！我要向最高人民法院提出上訴！」</div>
+          <div class="choice-row">
+            <span>他的說法：</span>
+            <label><input type="radio" name="ws2_c" value="正確" /> 正確</label>
+            <label><input type="radio" name="ws2_c" value="錯誤" /> 錯誤</label>
+          </div>
+          <textarea placeholder="因為……"></textarea>
+          <div class="q-actions"><button type="button" class="toggle-btn" onclick="toggleChoice('ws2_c', this)">核對答案</button></div>
+          <div class="feedback" id="fb-ws2_c"><strong>參考答案（錯誤）：</strong>根據《基本法》，香港特區享有獨立的司法權和終審權，終審權屬於香港特區終審法院，訴訟當事人不能向內地的最高人民法院提出上訴。</div>
+        </div>
+
+        <div class="q-block" data-choice="ws2_d" data-answer="正確">
+          <div class="quote-box"><strong>d.</strong> 「貴公司向本國提出的訴訟涉及外交事務，香港法院無權管轄。」</div>
+          <div class="choice-row">
+            <span>她的說法：</span>
+            <label><input type="radio" name="ws2_d" value="正確" /> 正確</label>
+            <label><input type="radio" name="ws2_d" value="錯誤" /> 錯誤</label>
+          </div>
+          <textarea placeholder="因為……"></textarea>
+          <div class="q-actions"><button type="button" class="toggle-btn" onclick="toggleChoice('ws2_d', this)">核對答案</button></div>
+          <div class="feedback" id="fb-ws2_d"><strong>參考答案（正確）：</strong>根據《基本法》第 19 條，香港特區法院對國防、外交等國家行為無管轄權。</div>
+        </div>
+      </div>
+
+      <!-- WS 3 -->
+      <div class="unit-title" id="ws3">三、香港特區維護國家安全的責任 — 《香港國安法》維護的原則</div>
+      <div class="focus-note"><strong>學習重點：</strong>認識《香港國安法》訂明堅持的重要原則。閱讀以下資料，然後回答問題。</div>
+
+      <div class="source-box">
+        終審法院首席法官在 2024 年的法律年度開啟典禮中表示，法院雖然重視維護國家安全的責任，但各案件是否定罪要基於證據，檢控定罪的門檻也跟其他刑事案件一樣，「沒有降低門檻」，故此不會盲目地將所有被告定罪，或是任意對其判處最高刑罰。<br /><br />
+        另一方面，有學者指《香港國安法》的制定，恰好達致了國家安全和自由之間的價值平衡，保持「一國兩制」的作用和活力。
+        <div style="text-align: right; color: var(--muted); font-size: 0.88rem; margin-top: 6px;">整理自 2024 年 1 月 22 日《香港 01》的報道</div>
+      </div>
+
+      <div class="q-block" data-choice="ws3_a" data-answer="法治">
+        <div class="q-stem">(a) 根據資料，香港法院審訊危害國家安全案件時，會維護哪一項原則？（2 分）並加以說明。（4 分）</div>
+        <div class="choice-row">
+          <label><input type="radio" name="ws3_a" value="自由" /> ○ 自由</label>
+          <label><input type="radio" name="ws3_a" value="民主" /> ○ 民主</label>
+          <label><input type="radio" name="ws3_a" value="法治" /> ○ 法治</label>
+        </div>
+        <textarea placeholder="說明："></textarea>
+        <div class="q-actions"><button type="button" class="toggle-btn" onclick="toggleChoice('ws3_a', this)">核對答案</button></div>
+        <div class="feedback" id="fb-ws3_a"><strong>參考答案（法治）：</strong>根據資料，法院審訊危害國家安全案件時，各案件是否定罪要基於證據，檢控定罪門檻與其他刑事案件一樣「沒有降低門檻」，不會盲目將被告定罪或任意判處最高刑罰，體現無罪推定及依法公正審判的法治原則。</div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-stem">(b) 承上題，《香港國安法》堅持上述原則，對香港社會帶來甚麼正面影響？（4 分）</div>
+        <textarea placeholder="寫下你的答案……"></textarea>
+        <div class="q-actions"><button type="button" class="toggle-btn" onclick="toggleSimple(this)">顯示參考答案</button></div>
+        <div class="feedback"><strong>參考答案：</strong>堅持法治原則能依法保障香港居民的合法權利和自由，達致維護國家安全與保障自由之間的價值平衡，同時增強市民及國際社會對香港司法獨立與法治的信心，保持「一國兩制」的作用和活力，促進香港社會長期繁榮穩定。</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function toggleChoice(name, btn) {
+      const block = btn.closest('.q-block');
+      const fb = document.getElementById(`fb-${name}`);
+      if (fb.classList.contains('visible')) {
+        block.classList.remove('correct', 'wrong');
+        fb.classList.remove('visible');
+        btn.textContent = '核對答案';
+        return;
+      }
+      const correct = block.dataset.answer;
+      const selected = block.querySelector(`input[name="${name}"]:checked`);
+      block.classList.remove('correct', 'wrong');
+      if (selected) {
+        block.classList.add(selected.value === correct ? 'correct' : 'wrong');
+      }
+      fb.classList.add('visible');
+      btn.textContent = '隱藏答案';
+    }
+
+    function toggleSimple(btn) {
+      const block = btn.closest('.q-block');
+      const fb = block.querySelector('.feedback');
+      const isVisible = fb.classList.toggle('visible');
+      btn.textContent = isVisible ? '隱藏參考答案' : '顯示參考答案';
+    }
+
+    function showAll() {
+      document.querySelectorAll('.q-block').forEach((block) => {
+        const fb = block.querySelector('.feedback');
+        const btn = block.querySelector('.toggle-btn');
+        if (fb && !fb.classList.contains('visible')) btn.click();
+      });
+    }
+
+    function hideAll() {
+      document.querySelectorAll('.q-block').forEach((block) => {
+        const fb = block.querySelector('.feedback');
+        const btn = block.querySelector('.toggle-btn');
+        if (fb && fb.classList.contains('visible')) btn.click();
+      });
+    }
+
+    function resetForm() {
+      document.querySelectorAll('input[type="radio"]').forEach((el) => (el.checked = false));
+      document.querySelectorAll('textarea').forEach((el) => (el.value = ''));
+      hideAll();
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>中二公民、經濟與社會科 — 測驗一</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #d1d5db;
+      --primary: #1d4ed8;
+      --primary-light: #eff6ff;
+      --success: #15803d;
+      --success-bg: #f0fdf4;
+      --danger: #b91c1c;
+      --danger-bg: #fef2f2;
+      --accent: #b45309;
+      --accent-bg: #fffbeb;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px 16px 64px;
+      font-family: "PingFang HK", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .toolbar {
+      position: sticky;
+      top: 12px;
+      z-index: 20;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .score-pill {
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--primary-light);
+      color: var(--primary);
+      border: 1px solid #bfdbfe;
+    }
+
+    button {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+
+    button:hover {
+      background: #f9fafb;
+    }
+
+    button.primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    button.primary:hover {
+      background: #1e40af;
+    }
+
+    .paper {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 36px 40px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    }
+
+    @media (max-width: 640px) {
+      .paper {
+        padding: 22px 18px;
+      }
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .header h1 {
+      font-size: 1.35rem;
+      margin: 0 0 4px;
+      letter-spacing: 0.08em;
+    }
+
+    .header .subtitle {
+      font-size: 1.05rem;
+      margin: 2px 0;
+      color: #374151;
+    }
+
+    .header .exam-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-top: 8px;
+      letter-spacing: 0.15em;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px 28px;
+      padding: 16px 0;
+      border-bottom: 2px solid #374151;
+      margin-bottom: 20px;
+      font-size: 0.98rem;
+    }
+
+    @media (max-width: 600px) {
+      .meta-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .meta-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .meta-input {
+      flex: 1;
+      border: none;
+      border-bottom: 1px solid #9ca3af;
+      padding: 2px 6px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      background: transparent;
+    }
+
+    .instructions {
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 14px 20px;
+      margin-bottom: 28px;
+    }
+
+    .instructions h2 {
+      font-size: 1rem;
+      text-align: center;
+      margin: 0 0 8px;
+      letter-spacing: 0.2em;
+    }
+
+    .instructions ol {
+      margin: 0;
+      padding-left: 22px;
+      font-size: 0.95rem;
+    }
+
+    .section-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin: 30px 0 14px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #e5e7eb;
+    }
+
+    .question {
+      margin-bottom: 22px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      border: 1px solid #e5e7eb;
+      background: #fff;
+    }
+
+    .question.correct {
+      border-color: #86efac;
+      background: var(--success-bg);
+    }
+
+    .question.wrong {
+      border-color: #fca5a5;
+      background: var(--danger-bg);
+    }
+
+    .q-stem {
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .sub-items {
+      margin: 8px 0 12px 18px;
+      list-style: none;
+      padding: 0;
+    }
+
+    .options {
+      display: grid;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .option-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.12s;
+    }
+
+    .option-label:hover {
+      background: #f3f4f6;
+    }
+
+    .option-label input[type="radio"] {
+      margin-top: 5px;
+      accent-color: var(--primary);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 22px;
+      font-size: 0.96rem;
+    }
+
+    th, td {
+      border: 1px solid #9ca3af;
+      padding: 10px 12px;
+      vertical-align: top;
+      text-align: left;
+    }
+
+    th {
+      background: #f3f4f6;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .blank-input {
+      width: 110px;
+      border: none;
+      border-bottom: 2px solid var(--primary);
+      background: #eff6ff;
+      padding: 2px 6px;
+      font-size: 0.96rem;
+      font-family: inherit;
+      text-align: center;
+      border-radius: 4px 4px 0 0;
+    }
+
+    .blank-input.correct {
+      border-bottom-color: var(--success);
+      background: #dcfce7;
+      color: var(--success);
+      font-weight: 700;
+    }
+
+    .blank-input.wrong {
+      border-bottom-color: var(--danger);
+      background: #fee2e2;
+      color: var(--danger);
+    }
+
+    .source-box {
+      border: 1.5px solid #4b5563;
+      background: #fafafa;
+      padding: 16px 20px;
+      border-radius: 8px;
+      margin: 12px 0 18px;
+    }
+
+    .source-box p {
+      margin: 0 0 10px;
+      text-indent: 2em;
+    }
+
+    .source-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .answer-group {
+      margin: 12px 0 18px;
+      padding: 14px 16px;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      background: #fcfcfd;
+    }
+
+    .answer-group label {
+      display: block;
+      font-weight: 600;
+      margin: 8px 0 4px;
+      font-size: 0.94rem;
+    }
+
+    .short-input, textarea {
+      width: 100%;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      background: #fff;
+    }
+
+    textarea {
+      min-height: 70px;
+      resize: vertical;
+    }
+
+    .feedback {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      background: var(--accent-bg);
+      border: 1px solid #fcd34d;
+      color: #78350f;
+    }
+
+    .feedback.visible {
+      display: block;
+    }
+
+    .feedback.ok {
+      background: var(--success-bg);
+      border-color: #86efac;
+      color: var(--success);
+    }
+
+    .feedback.bad {
+      background: var(--danger-bg);
+      border-color: #fca5a5;
+      color: var(--danger);
+    }
+
+    .end-mark {
+      text-align: center;
+      margin: 32px 0 10px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      color: var(--muted);
+    }
+
+    .q-actions {
+      margin-top: 10px;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .toggle-btn {
+      font-size: 0.85rem;
+      padding: 5px 12px;
+      border-radius: 6px;
+      background: #f8fafc;
+      color: var(--primary);
+      border-color: #bfdbfe;
+    }
+
+    .toggle-btn:hover {
+      background: var(--primary-light);
+    }
+
+    .bonus-box {
+      margin-top: 28px;
+      border-top: 2px dashed #cbd5e1;
+      padding-top: 20px;
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        padding: 0;
+      }
+      .toolbar, .q-actions {
+        display: none;
+      }
+      .paper {
+        border: none;
+        box-shadow: none;
+        padding: 0;
+      }
+      .question, .answer-group {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="toolbar">
+      <div class="score-pill" id="scoreDisplay">自動評分（選擇題 + 填表題）：尚未核對（滿分 18 分）</div>
+      <div class="toolbar-actions">
+        <button class="primary" onclick="checkAll()">全部核對／顯示答案</button>
+        <button onclick="hideAll()">全部隱藏答案</button>
+        <button onclick="resetForm()">重設作答</button>
+        <button onclick="window.print()">列印／儲存 PDF</button>
+      </div>
+    </div>
+
+    <div class="paper">
+      <div class="header">
+        <h1>中華基督教會基元中學</h1>
+        <div class="subtitle">二零二六至二零二七年度</div>
+        <div class="subtitle">公民、經濟與社會科</div>
+        <div class="exam-title">測驗一</div>
+      </div>
+
+      <div class="meta-grid">
+        <div class="meta-row"><span>級別：</span><span>中二</span></div>
+        <div class="meta-row"><span>姓名：</span><input class="meta-input" type="text" placeholder="請輸入姓名" /></div>
+        <div class="meta-row"><span>日期：</span><span>9/11/2026</span></div>
+        <div class="meta-row"><span>班別：</span><input class="meta-input" type="text" placeholder="例如：2C" /></div>
+        <div class="meta-row"><span>時間：</span><span>4:15p.m.-4:40p.m.</span></div>
+        <div class="meta-row"><span>班號：</span><input class="meta-input" type="text" placeholder="例如：27" /></div>
+      </div>
+
+      <div class="instructions">
+        <h2>注意事項</h2>
+        <ol>
+          <li>本試卷共 4 頁，另答題紙共 3 頁。</li>
+          <li>除挑戰題外，所有題目必須作答。</li>
+          <li>所有答案須寫在答題紙上。</li>
+          <li>滿分為 30 分。</li>
+        </ol>
+      </div>
+
+      <!-- Section I -->
+      <div class="section-title">一、選擇題（6 分）</div>
+
+      <div class="question" data-mc="q1" data-answer="A">
+        <div class="q-stem">1. 偉明最近常跟朋友借錢，聲稱入不敷支。以下哪項不良行為較大機會導致偉明出現以上情況？</div>
+        <div class="options">
+          <label class="option-label"><input type="radio" name="q1" value="A" /> A. 賭博</label>
+          <label class="option-label"><input type="radio" name="q1" value="B" /> B. 沉迷色情資訊</label>
+          <label class="option-label"><input type="radio" name="q1" value="C" /> C. 性騷擾</label>
+          <label class="option-label"><input type="radio" name="q1" value="D" /> D. 欺凌他人</label>
+        </div>
+        <div class="q-actions">
+          <button type="button" class="toggle-btn" onclick="toggleMC('q1', this)">核對答案</button>
+        </div>
+        <div class="feedback" id="fb-q1"></div>
+      </div>
+
+      <div class="question" data-mc="q2" data-answer="B">
+        <div class="q-stem">2. 「敏兒突然化妝及配戴名牌飾物上學，並經常使用交友應用程式」以上情況反映敏兒可能參與以下哪類不良行為？</div>
+        <div class="options">
+          <label class="option-label"><input type="radio" name="q2" value="A" /> A. 裸聊</label>
+          <label class="option-label"><input type="radio" name="q2" value="B" /> B. 援交</label>
+          <label class="option-label"><input type="radio" name="q2" value="C" /> C. 網絡成癮</label>
+          <label class="option-label"><input type="radio" name="q2" value="D" /> D. 吸煙</label>
+        </div>
+        <div class="q-actions">
+          <button type="button" class="toggle-btn" onclick="toggleMC('q2', this)">核對答案</button>
+        </div>
+        <div class="feedback" id="fb-q2"></div>
+      </div>
+
+      <div class="question" data-mc="q3" data-answer="B">
+        <div class="q-stem">3. 下列哪些法律文件構成了香港特區的憲制基礎？</div>
+        <ul class="sub-items">
+          <li>（1）《憲法》</li>
+          <li>（2）《香港國安法》</li>
+          <li>（3）《國籍法》</li>
+          <li>（4）《基本法》</li>
+        </ul>
+        <div class="options">
+          <label class="option-label"><input type="radio" name="q3" value="A" /> A. 只有（1）和（2）</label>
+          <label class="option-label"><input type="radio" name="q3" value="B" /> B. 只有（1）和（4）</label>
+          <label class="option-label"><input type="radio" name="q3" value="C" /> C. 只有（2）和（4）</label>
+          <label class="option-label"><input type="radio" name="q3" value="D" /> D. 只有（1）、（3）和（4）</label>
+        </div>
+        <div class="q-actions">
+          <button type="button" class="toggle-btn" onclick="toggleMC('q3', this)">核對答案</button>
+        </div>
+        <div class="feedback" id="fb-q3"></div>
+      </div>
+
+      <div class="question" data-mc="q4" data-answer="C">
+        <div class="q-stem">4. 香港特區於制定法律後，須向哪個機關備案？</div>
+        <div class="options">
+          <label class="option-label"><input type="radio" name="q4" value="A" /> A. 國務院</label>
+          <label class="option-label"><input type="radio" name="q4" value="B" /> B. 最高人民檢察院</label>
+          <label class="option-label"><input type="radio" name="q4" value="C" /> C. 全國人大常委會</label>
+          <label class="option-label"><input type="radio" name="q4" value="D" /> D. 國家監察委員會</label>
+        </div>
+        <div class="q-actions">
+          <button type="button" class="toggle-btn" onclick="toggleMC('q4', this)">核對答案</button>
+        </div>
+        <div class="feedback" id="fb-q4"></div>
+      </div>
+
+      <div class="question" data-mc="q5" data-answer="B">
+        <div class="q-stem">5. 以下哪些是中央直接於香港特區行使的權力？</div>
+        <ul class="sub-items">
+          <li>（1）組建政權機關</li>
+          <li>（2）負責外交和防務</li>
+          <li>（3）選舉行政長官</li>
+          <li>（4）設立香港特區及其制度</li>
+        </ul>
+        <div class="options">
+          <label class="option-label"><input type="radio" name="q5" value="A" /> A. 只有（1）、（2）和（3）</label>
+          <label class="option-label"><input type="radio" name="q5" value="B" /> B. 只有（1）、（2）和（4）</label>
+          <label class="option-label"><input type="radio" name="q5" value="C" /> C. 只有（1）、（3）和（4）</label>
+          <label class="option-label"><input type="radio" name="q5" value="D" /> D. 只有（2）、（3）和（4）</label>
+        </div>
+        <div class="q-actions">
+          <button type="button" class="toggle-btn" onclick="toggleMC('q5', this)">核對答案</button>
+        </div>
+        <div class="feedback" id="fb-q5"></div>
+      </div>
+
+      <div class="question" data-mc="q6" data-answer="D">
+        <div class="q-stem">6. 中央派遣哪個軍隊進駐香港，負責香港的防務？</div>
+        <div class="options">
+          <label class="option-label"><input type="radio" name="q6" value="A" /> A. 中國紅軍</label>
+          <label class="option-label"><input type="radio" name="q6" value="B" /> B. 中國新四軍</label>
+          <label class="option-label"><input type="radio" name="q6" value="C" /> C. 中國人民武裝警察部隊</label>
+          <label class="option-label"><input type="radio" name="q6" value="D" /> D. 中國人民解放軍</label>
+        </div>
+        <div class="q-actions">
+          <button type="button" class="toggle-btn" onclick="toggleMC('q6', this)">核對答案</button>
+        </div>
+        <div class="feedback" id="fb-q6"></div>
+      </div>
+
+      <!-- Section II -->
+      <div class="section-title">二、填表題（12 分，每項 2 分）</div>
+
+      <p><strong>1. 全人健康的概念</strong></p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 24%;">四個層面</th>
+            <th>定義</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="text-align: center;">生理健康</td>
+            <td>身體機能運作良好。</td>
+          </tr>
+          <tr>
+            <td style="text-align: center;">心智健康</td>
+            <td>
+              有能力 <input class="blank-input" id="t1a" data-answer="記憶" placeholder="(a)" />、推理、分析及作出合理的
+              <input class="blank-input" id="t1b" data-answer="決定" placeholder="(b)" />。
+            </td>
+          </tr>
+          <tr>
+            <td style="text-align: center;">情緒健康</td>
+            <td>能管理情緒，及應付壓力和擔憂。</td>
+          </tr>
+          <tr>
+            <td style="text-align: center;">社交健康</td>
+            <td>能與人 <input class="blank-input" id="t1c" data-answer="溝通" placeholder="(c)" />，建立及維繫良好的人際關係。</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="q-actions">
+        <button type="button" class="toggle-btn" onclick="toggleTable('table1', this)">核對本表答案</button>
+      </div>
+      <div class="feedback" id="fb-table1"></div>
+
+      <p><strong>2. 培養正向心理</strong></p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 24%;">項目</th>
+            <th>內容</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="text-align: center;">定義</td>
+            <td>將自己的思想導向「 <input class="blank-input" id="t2a" data-answer="正面" placeholder="(a)" /> 」的方向。</td>
+          </tr>
+          <tr>
+            <td style="text-align: center;">特性</td>
+            <td>
+              <ul style="margin: 0; padding-left: 20px;">
+                <li>選擇從光明的一面去觀察事物；</li>
+                <li>喜歡自己及其他人，對周圍的人及事抱持 <input class="blank-input" id="t2b" data-answer="熱誠" placeholder="(b)" /> 及興趣；</li>
+                <li>少 <input class="blank-input" id="t2c" data-answer="憂慮" placeholder="(c)" />，多享受；</li>
+                <li>刻意選擇開心而非不如意；</li>
+                <li>讓腦子充滿着好的一面。</li>
+              </ul>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="q-actions">
+        <button type="button" class="toggle-btn" onclick="toggleTable('table2', this)">核對本表答案</button>
+      </div>
+      <div class="feedback" id="fb-table2"></div>
+
+      <!-- Section III -->
+      <div class="section-title">三、資料題（12 分）</div>
+      <p>細閱以下資料，然後回答問題。</p>
+      <p><strong>資料：取材自 2025 年 4 月 24 日的報章新聞</strong></p>
+
+      <div class="source-box">
+        <p>平等機會委員會在 2025 年 4 月 24 日，代表一名中六女學生入稟區域法院，起訴一名男同學，指對方違反《性別歧視條例》，要求男生提供書面道歉和支付 12 萬元賠償。</p>
+        <p>入稟狀透露，女生和男生就讀中二期間，男生曾向女生表達愛意，並要求發生性行為，但遭女生拒絕。其後，男生不斷向女生發放猥褻訊息，令女生感到冒犯。中三至中四期間，男生的騷擾行為變本加厲，包括拉扯女生胸圍帶、扯女生的頭髮等，而女生多次明確地拒絕對方的性騷擾作為。</p>
+        <p>後來，女生家長致電學校正式提出投訴後，男生遭副校長警告。然而，男生遭警告後反斥責事主，並試圖孤立她。每當男生接近女生或發送訊息，都會令她感到緊張，甚至體重一度跌至 40 公斤以下，並出現抑鬱症的症狀，以及對男性失去信任，無法與其他男同學正常相處。</p>
+      </div>
+
+      <p><strong>(a) 根據資料，指出及說明涉案男生所施行的兩種性騷擾行為。（6 分）</strong></p>
+      <div class="answer-group">
+        <label>行為一（1 分）：</label>
+        <input class="short-input" type="text" placeholder="寫出性騷擾行為類別" />
+        <label>根據資料說明（2 分）：</label>
+        <textarea placeholder="引用資料內容說明……"></textarea>
+
+        <label>行為二（1 分）：</label>
+        <input class="short-input" type="text" placeholder="寫出性騷擾行為類別" />
+        <label>根據資料說明（2 分）：</label>
+        <textarea placeholder="引用資料內容說明……"></textarea>
+
+        <div class="q-actions">
+          <button type="button" class="toggle-btn" onclick="toggleText('fb-q3a', this)">顯示參考答案</button>
+        </div>
+        <div class="feedback" id="fb-q3a">
+          <strong>參考答案（來自改正紙及評分標準）：</strong><br />
+          • <strong>行為一（1 分）：</strong>言語騷擾<br />
+          • <strong>根據資料（2 分）：</strong>男生曾向女生表達愛意、要求發生性行為，並不斷向女生發放猥褻訊息，令女生感到冒犯。<br />
+          • <strong>行為二（1 分）：</strong>身體接觸<br />
+          • <strong>根據資料（2 分）：</strong>男生拉扯女生的胸圍帶、扯女生的頭髮。
+        </div>
+      </div>
+
+      <p><strong>(b) 性騷擾行為如何在心理及社交兩方面影響受害者？參考資料，解釋你的答案。（6 分）</strong></p>
+      <div class="answer-group">
+        <label>心理方面 — 根據資料（1 分）：</label>
+        <textarea placeholder="根據資料，男生的性騷擾行為令到女生……"></textarea>
+        <label>心理方面 — 影響說明（2 分）：</label>
+        <textarea placeholder="這反映性騷擾行為會對受害者造成……"></textarea>
+
+        <label>社交方面 — 根據資料（1 分）：</label>
+        <textarea placeholder="根據資料，男生的性騷擾行為令女生……"></textarea>
+        <label>社交方面 — 影響說明（2 分）：</label>
+        <textarea placeholder="這反映性騷擾行為會令受害者……"></textarea>
+
+        <div class="q-actions">
+          <button type="button" class="toggle-btn" onclick="toggleText('fb-q3b', this)">顯示參考答案</button>
+        </div>
+        <div class="feedback" id="fb-q3b">
+          <strong>參考答案（來自改正紙及評分標準）：</strong><br />
+          • <strong>心理方面（1 + 2 分）：</strong>根據資料，男生的性騷擾行為令女生感到冒犯，每當男生接近或發送訊息都會感到緊張，甚至體重跌至 40 公斤以下及出現抑鬱症症狀。這反映性騷擾行為會對受害者造成<strong>精神損傷、生理傷害</strong>。<br />
+          • <strong>社交方面（1 + 2 分）：</strong>根據資料，男生的性騷擾行為令女生對男性失去信任，無法與其他男同學正常相處（男生亦試圖孤立她）。這反映性騷擾行為會令受害者<strong>損害人際關係</strong>。
+        </div>
+      </div>
+
+      <!-- Section IV -->
+      <div class="section-title">四、挑戰題（3 分）</div>
+      <p>青少年可以透過甚麼方法實踐健康的生活方式？試舉出其中一項，並加以說明。（3 分）</p>
+      <div class="answer-group">
+        <label>方法（1 分）：</label>
+        <input class="short-input" type="text" placeholder="例如：均衡飲食／適量運動／充足睡眠……" />
+        <label>說明（2 分）：</label>
+        <textarea placeholder="說明該方法如何促進健康……"></textarea>
+
+        <div class="q-actions">
+          <button type="button" class="toggle-btn" onclick="toggleText('fb-q4', this)">顯示參考答案</button>
+        </div>
+        <div class="feedback" id="fb-q4">
+          <strong>參考答案（滿分示範）：</strong><br />
+          • <strong>方法（1 分）：</strong>均衡飲食<br />
+          • <strong>說明（2 分）：</strong>飲食均衡有助補充身體營養，令身體機能運作良好，對生理健康有益。
+        </div>
+      </div>
+
+      <div class="end-mark">- 全卷完 -</div>
+
+      <!-- Bonus / Extra Note from Page 9 -->
+      <div class="bonus-box">
+        <div class="section-title" style="margin-top: 0;">附加溫習題（手寫筆記，4 分）</div>
+        <p><strong>甚麼是不良行為？當中有甚麼例子？試舉出三項。（4 分）</strong></p>
+        <div class="answer-group">
+          <textarea placeholder="寫下定義及例子……"></textarea>
+          <div class="q-actions">
+          <button type="button" class="toggle-btn" onclick="toggleText('fb-bonus', this)">顯示參考答案</button>
+        </div>
+        <div class="feedback" id="fb-bonus">
+            <strong>參考答案：</strong><br />
+            不良行為是指<strong>作出與家庭、學校或社會規範或紀律相違背的行為</strong>。青少年不良行為種類繁多，包括<strong>欺凌、性騷擾、吸毒</strong>。其中一些屬於<strong>成癮行為</strong>，例如<strong>吸煙、賭博、上網</strong>。
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tableConfigs = {
+      table1: ['t1a', 't1b', 't1c'],
+      table2: ['t2a', 't2b', 't2c'],
+    };
+
+    function updateScoreDisplay() {
+      let score = 0;
+      let checkedAny = false;
+
+      document.querySelectorAll('.question[data-mc]').forEach((qEl) => {
+        if (qEl.classList.contains('correct') || qEl.classList.contains('wrong')) {
+          checkedAny = true;
+          if (qEl.classList.contains('correct')) score += 1;
+        }
+      });
+
+      Object.values(tableConfigs).flat().forEach((id) => {
+        const input = document.getElementById(id);
+        if (input.classList.contains('correct') || input.classList.contains('wrong')) {
+          checkedAny = true;
+          if (input.classList.contains('correct')) score += 2;
+        }
+      });
+
+      document.getElementById('scoreDisplay').textContent = checkedAny
+        ? `自動評分（選擇題 + 填表題）：${score} / 18 分（長題目請對照參考答案）`
+        : '自動評分（選擇題 + 填表題）：尚未核對（滿分 18 分）';
+    }
+
+    function showMC(name, btn) {
+      const qEl = document.querySelector(`.question[data-mc="${name}"]`);
+      const correct = qEl.dataset.answer;
+      const selected = qEl.querySelector(`input[name="${name}"]:checked`);
+      const fb = document.getElementById(`fb-${name}`);
+
+      qEl.classList.remove('correct', 'wrong');
+      fb.classList.remove('ok', 'bad', 'visible');
+
+      if (selected && selected.value === correct) {
+        qEl.classList.add('correct');
+        fb.classList.add('ok', 'visible');
+        fb.textContent = `✓ 正確！答案是 ${correct}。`;
+      } else {
+        qEl.classList.add('wrong');
+        fb.classList.add('bad', 'visible');
+        fb.textContent = selected
+          ? `✗ 不正確（你的選擇：${selected.value}）。正確答案是 ${correct}。`
+          : `尚未作答。正確答案是 ${correct}。`;
+      }
+      if (btn) btn.textContent = '隱藏答案';
+    }
+
+    function hideMC(name, btn) {
+      const qEl = document.querySelector(`.question[data-mc="${name}"]`);
+      const fb = document.getElementById(`fb-${name}`);
+      qEl.classList.remove('correct', 'wrong');
+      fb.classList.remove('ok', 'bad', 'visible');
+      if (btn) btn.textContent = '核對答案';
+    }
+
+    function toggleMC(name, btn) {
+      const fb = document.getElementById(`fb-${name}`);
+      if (fb.classList.contains('visible')) {
+        hideMC(name, btn);
+      } else {
+        showMC(name, btn);
+      }
+      updateScoreDisplay();
+    }
+
+    function showTable(tableKey, btn) {
+      const ids = tableConfigs[tableKey];
+      const wrongList = [];
+      ids.forEach((id) => {
+        const input = document.getElementById(id);
+        const ans = input.dataset.answer;
+        const val = input.value.trim();
+        input.classList.remove('correct', 'wrong');
+        if (val === ans) {
+          input.classList.add('correct');
+        } else {
+          input.classList.add('wrong');
+          wrongList.push(`(${id.slice(-1)}) ${ans}`);
+        }
+      });
+      const fb = document.getElementById(`fb-${tableKey}`);
+      fb.classList.remove('ok', 'bad', 'visible');
+      fb.classList.add('visible');
+      if (wrongList.length === 0) {
+        fb.classList.add('ok');
+        fb.textContent = '✓ 本表全部正確！';
+      } else {
+        fb.classList.add('bad');
+        fb.textContent = `參考答案：${wrongList.join('、')}`;
+      }
+      if (btn) btn.textContent = '隱藏本表答案';
+    }
+
+    function hideTable(tableKey, btn) {
+      tableConfigs[tableKey].forEach((id) => {
+        document.getElementById(id).classList.remove('correct', 'wrong');
+      });
+      const fb = document.getElementById(`fb-${tableKey}`);
+      fb.classList.remove('ok', 'bad', 'visible');
+      if (btn) btn.textContent = '核對本表答案';
+    }
+
+    function toggleTable(tableKey, btn) {
+      const fb = document.getElementById(`fb-${tableKey}`);
+      if (fb.classList.contains('visible')) {
+        hideTable(tableKey, btn);
+      } else {
+        showTable(tableKey, btn);
+      }
+      updateScoreDisplay();
+    }
+
+    function toggleText(fbId, btn) {
+      const fb = document.getElementById(fbId);
+      const isVisible = fb.classList.toggle('visible');
+      if (btn) btn.textContent = isVisible ? '隱藏參考答案' : '顯示參考答案';
+    }
+
+    function checkAll() {
+      document.querySelectorAll('.question[data-mc]').forEach((qEl) => {
+        const name = qEl.dataset.mc;
+        const btn = qEl.querySelector('.toggle-btn');
+        showMC(name, btn);
+      });
+
+      Object.keys(tableConfigs).forEach((key) => {
+        const fb = document.getElementById(`fb-${key}`);
+        const btn = fb.previousElementSibling.querySelector('.toggle-btn');
+        showTable(key, btn);
+      });
+
+      ['fb-q3a', 'fb-q3b', 'fb-q4', 'fb-bonus'].forEach((id) => {
+        const fb = document.getElementById(id);
+        fb.classList.add('visible');
+        const btn = fb.previousElementSibling.querySelector('.toggle-btn');
+        if (btn) btn.textContent = '隱藏參考答案';
+      });
+
+      updateScoreDisplay();
+    }
+
+    function hideAll() {
+      document.querySelectorAll('.question[data-mc]').forEach((qEl) => {
+        const name = qEl.dataset.mc;
+        const btn = qEl.querySelector('.toggle-btn');
+        hideMC(name, btn);
+      });
+
+      Object.keys(tableConfigs).forEach((key) => {
+        const fb = document.getElementById(`fb-${key}`);
+        const btn = fb.previousElementSibling.querySelector('.toggle-btn');
+        hideTable(key, btn);
+      });
+
+      ['fb-q3a', 'fb-q3b', 'fb-q4', 'fb-bonus'].forEach((id) => {
+        const fb = document.getElementById(id);
+        fb.classList.remove('visible');
+        const btn = fb.previousElementSibling.querySelector('.toggle-btn');
+        if (btn) btn.textContent = '顯示參考答案';
+      });
+
+      updateScoreDisplay();
+    }
+
+    function resetForm() {
+      document.querySelectorAll('input[type="radio"]').forEach((r) => (r.checked = false));
+      document.querySelectorAll('input[type="text"], textarea').forEach((el) => {
+        el.value = '';
+        el.classList.remove('correct', 'wrong');
+      });
+      hideAll();
+    }
+  </script>
+</body>
+</html>

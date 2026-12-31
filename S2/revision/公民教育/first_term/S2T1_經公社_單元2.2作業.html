@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>中二公民、經濟與社會科 — 單元 2.2《香港特區的管治》作業</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #d1d5db;
+      --primary: #1d4ed8;
+      --primary-light: #eff6ff;
+      --success: #15803d;
+      --success-bg: #f0fdf4;
+      --danger: #b91c1c;
+      --danger-bg: #fef2f2;
+      --accent: #92400e;
+      --accent-bg: #fffbeb;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 20px 16px 64px;
+      font-family: "PingFang HK", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+    }
+
+    .container { max-width: 900px; margin: 0 auto; }
+
+    .toolbar {
+      position: sticky;
+      top: 10px;
+      z-index: 20;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+    }
+
+    .nav-links { display: flex; flex-wrap: wrap; gap: 6px; font-size: 0.85rem; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .toolbar-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    button {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      font-family: inherit;
+    }
+    button.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    button.primary:hover { background: #1e40af; }
+
+    .paper {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 32px 36px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    }
+
+    @media (max-width: 640px) { .paper { padding: 20px 16px; } }
+
+    .header { text-align: center; margin-bottom: 24px; border-bottom: 2px solid #1e3a8a; padding-bottom: 14px; }
+    .header h1 { font-size: 1.4rem; margin: 0 0 4px; color: #1e3a8a; }
+    .header .subtitle { color: var(--muted); font-size: 0.96rem; }
+
+    .unit-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #1e3a8a;
+      margin: 28px 0 12px;
+      padding: 8px 14px;
+      background: var(--primary-light);
+      border-left: 5px solid var(--primary);
+      border-radius: 0 8px 8px 0;
+    }
+
+    .part-badge {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 6px;
+      background: #e2e8f0;
+      color: #0f172a;
+      margin: 14px 0 8px;
+    }
+    .part-badge.adv { background: #fef3c7; color: #92400e; }
+
+    .q-block {
+      margin-bottom: 18px;
+      padding: 14px 16px;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      background: #fff;
+    }
+
+    .q-block.correct { border-color: #86efac; background: var(--success-bg); }
+    .q-block.wrong { border-color: #fca5a5; background: var(--danger-bg); }
+
+    .q-stem { font-weight: 600; margin-bottom: 8px; }
+
+    .options { display: grid; gap: 5px; margin-top: 6px; }
+    .option-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 5px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .option-label:hover { background: #f3f4f6; }
+    .option-label input[type="radio"] { margin-top: 5px; accent-color: var(--primary); }
+
+    .blank-input {
+      min-width: 100px;
+      width: auto;
+      border: none;
+      border-bottom: 2px solid var(--primary);
+      background: #eff6ff;
+      padding: 2px 8px;
+      font-size: 0.94rem;
+      font-family: inherit;
+      text-align: center;
+      border-radius: 4px 4px 0 0;
+    }
+    .blank-input.wide { min-width: 170px; }
+    .blank-input.correct { border-bottom-color: var(--success); background: #dcfce7; color: var(--success); font-weight: 700; }
+    .blank-input.wrong { border-bottom-color: var(--danger); background: #fee2e2; color: var(--danger); }
+
+    textarea, .short-input {
+      width: 100%;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      margin-top: 6px;
+    }
+    textarea { min-height: 68px; resize: vertical; }
+
+    table { width: 100%; border-collapse: collapse; margin: 10px 0 14px; font-size: 0.94rem; }
+    th, td { border: 1px solid #9ca3af; padding: 9px 11px; vertical-align: top; }
+    th { background: #f1f5f9; font-weight: 700; text-align: center; }
+
+    .source-box {
+      border: 1.5px dashed #4b5563;
+      background: #fafafa;
+      padding: 14px 18px;
+      border-radius: 8px;
+      margin: 10px 0 16px;
+      font-size: 0.95rem;
+    }
+
+    .q-actions { margin-top: 10px; display: flex; justify-content: flex-end; }
+    .toggle-btn {
+      font-size: 0.84rem;
+      padding: 5px 12px;
+      border-radius: 6px;
+      background: #f8fafc;
+      color: var(--primary);
+      border-color: #bfdbfe;
+    }
+    .toggle-btn:hover { background: var(--primary-light); }
+
+    .feedback {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      background: var(--accent-bg);
+      border: 1px solid #fcd34d;
+      color: var(--accent);
+    }
+    .feedback.visible { display: block; }
+    .feedback.ok { background: var(--success-bg); border-color: #86efac; color: var(--success); }
+    .feedback.bad { background: var(--danger-bg); border-color: #fca5a5; color: var(--danger); }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .toolbar, .q-actions { display: none; }
+      .paper { border: none; box-shadow: none; padding: 0; }
+      .q-block { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="toolbar">
+      <div class="nav-links">
+        <a href="#sec1">一、中央與特區關係</a>
+        <a href="#sec2">二、憲制與政制</a>
+        <a href="#sec3">三、維護國家安全</a>
+        <a href="#sec4">單元複習</a>
+      </div>
+      <div class="toolbar-actions">
+        <button class="primary" onclick="showAll()">全部顯示答案</button>
+        <button onclick="hideAll()">全部隱藏答案</button>
+        <button onclick="resetForm()">重設作答</button>
+        <button onclick="window.print()">列印／儲存 PDF</button>
+      </div>
+    </div>
+
+    <div class="paper">
+      <div class="header">
+        <h1>單元 2.2《香港特區的管治》作業</h1>
+        <div class="subtitle">互動溫習版（每題可獨立核對／顯示參考答案）</div>
+      </div>
+
+      <!-- SECTION 1 -->
+      <div class="unit-title" id="sec1">一、中央與香港特別行政區的關係</div>
+      <div class="part-badge">基礎篇</div>
+
+      <!-- Sec 1 MC -->
+      <div class="q-block" data-mc="s1_q1" data-answer="C">
+        <div class="q-stem">【選擇】1. 下列哪項是對香港特區的憲制基礎的正確描述？</div>
+        <div class="options">
+          <label class="option-label"><input type="radio" name="s1_q1" value="A" /> A. 《基本法》是香港特區的根本法。</label>
+          <label class="option-label"><input type="radio" name="s1_q1" value="B" /> B. 《基本法》的法律地位等同於《憲法》。</label>
+          <label class="option-label"><input type="radio" name="s1_q1" value="C" /> C. 《憲法》是《基本法》的立法依據。</label>
+          <label class="option-label"><input type="radio" name="s1_q1" value="D" /> D. 中華人民共和國國務院根據《憲法》制定《基本法》。</label>
+        </div>
+        <div class="q-actions"><button type="button" class="toggle-btn" onclick="toggleMC('s1_q1', this)">核對答案</button></div>
+        <div class="feedback" id="fb-s1_q1"></div>
+      </div>
+
+      <div class="q-block" data-mc="s1_q2" data-answer="A">
+        <div class="q-stem">【選擇】2. 下列哪項是對「一國兩制」下「一國」和「兩制」的關係的正確描述？</div>
+        <div class="options">
+          <label class="option-label"><input type="radio" name="s1_q2" value="A" /> A. 「一國」是實行「兩制」的前提。</label>
+          <label class="option-label"><input type="radio" name="s1_q2" value="B" /> B. 「一國」與「兩制」互相對立。</label>
+          <label class="option-label"><input type="radio" name="s1_q2" value="C" /> C. 「兩制」是「一國兩制」的根本基礎。</label>
+          <label class="option-label"><input type="radio" name="s1_q2" value="D" /> D. 「兩制」凌駕「一國」之上。</label>
+        </div>
+        <div class="q-actions"><button type="button" class="toggle-btn" onclick="toggleMC('s1_q2', this)">核對答案</button></div>
+        <div class="feedback" id="fb-s1_q2"></div>
+      </div>
+
+      <div class="q-block" data-mc="s1_q3" data-answer="A">
+        <div class="q-stem">【選擇】3. 行政長官每年都要向中央述職。這說明了甚麼？</div>
+        <div class="options">
+          <label class="option-label"><input type="radio" name="s1_q3" value="A" /> A. 中央對香港特區的行政事務具有監督權。</label>
+          <label class="option-label"><input type="radio" name="s1_q3" value="B" /> B. 香港特區外交事務由中央政府全權負責。</label>
+          <label class="option-label"><input type="radio" name="s1_q3" value="C" /> C. 香港特區行政長官由中央政府官員擔任。</label>
+          <label class="option-label"><input type="radio" name="s1_q3" value="D" /> D. 香港特區的立法權受到中央政府的限制。</label>
+        </div>
+        <div class="q-actions"><button type="button" class="toggle-btn" onclick="toggleMC('s1_q3', this)">核對答案</button></div>
+        <div class="feedback" id="fb-s1_q3"></div>
+      </div>
+
+      <div class="q-block" data-mc="s1_q4" data-answer="D">
+        <div class="q-stem">【選擇】4. 當全國人大常委會認為香港特區立法會通過的一項法律違反《基本法》，它會如何處理？</div>
+        <div class="options">
+          <label class="option-label"><input type="radio" name="s1_q4" value="A" /> A. 修改該項法律</label>
+          <label class="option-label"><input type="radio" name="s1_q4" value="B" /> B. 解散立法會</label>
+          <label class="option-label"><input type="radio" name="s1_q4" value="C" /> C. 罷免行政長官</label>
+          <label class="option-label"><input type="radio" name="s1_q4" value="D" /> D. 把該項法律發回</label>
+        </div>
+        <div class="q-actions"><button type="button" class="toggle-btn" onclick="toggleMC('s1_q4', this)">核對答案</button></div>
+        <div class="feedback" id="fb-s1_q4"></div>
+      </div>
+
+      <!-- Sec 1 Fill -->
+      <div class="q-block">
+        <div class="q-stem">【填充】試把正確答案填寫在橫線上。</div>
+        <ol>
+          <li>《基本法》作為香港特區的憲制性 <input class="blank-input" data-ans="文件" />，擁有比 <input class="blank-input" data-ans="本地法律" /> 更高的法律地位。</li>
+          <li>《基本法》保障香港回歸後實行「一國兩制」、「<input class="blank-input" data-ans="港人治港" />」、高度自治。</li>
+          <li>全國人大常委會、<input class="blank-input" data-ans="國務院" /> 和香港特區有提出修改《基本法》的 <input class="blank-input" data-ans="提案" /> 權。</li>
+          <li>香港特區可以派員以中國政府 <input class="blank-input" data-ans="代表團" /> 成員的身份，參與外交談判。</li>
+        </ol>
+        <div class="q-actions"><button type="button" class="toggle-btn" onclick="toggleBlanks(this)">核對答案</button></div>
+        <div class="feedback">參考答案：1. 文件、本地法律；2. 港人治港；3. 國務院、提案；4. 代表團。</div>
+      </div>
+
+      <!-- Sec 1 Correction -->
+      <div class="q-block">
+        <div class="q-stem">【改正】正確的填「✓」；不正確的，填寫正確答案。</div>
+        <table>
+          <thead><tr><th style="width: 65%;">描述</th><th>判斷／改正</th></tr></thead>
+          <tbody>
+            <tr><td>1. 《憲法》和《基本法》共同構成了中央政府的憲制基礎。</td><td><input class="short-input" placeholder="✓ 或寫出改正" /></td></tr>
+            <tr><td>2. 《憲法》是「母法」；《基本法》是「子法」。</td><td><input class="short-input" placeholder="✓ 或寫出改正" /></td></tr>
+            <tr><td>3. 香港法院審理案件時，可自行解釋香港特區外交範圍內的條款。</td><td><input class="short-input" placeholder="✓ 或寫出改正" /></td></tr>
+            <tr><td>4. 中央可以把適用於香港特區的全國性法律列入《基本法》附件二，予以實行。</td><td><input class="short-input" placeholder="✓ 或寫出改正" /></td></tr>
+            <tr><td>5. 香港特區可保留原有的法律和大陸法制度。</td><td><input class="short-input" placeholder="✓ 或寫出改正" /></td></tr>
+          </tbody>
+        </table>
+        <div class="q-actions"><button type="button" class="toggle-btn" onclick="toggleSimple(this)">顯示參考答案</button></div>
+        <div class="feedback">
+          <strong>參考答案：</strong><br />
+          1. ✗（「中央政府」→ <strong>香港特區</strong>）<br />
+          2. ✓<br />
+          3. ✗（「可自行解釋」→ <strong>無權自行解釋</strong>，須提請全國人大常委會解釋）<br />
+          4. ✗（「附件二」→ <strong>附件三</strong>）<br />
+          5. ✗（「大陸法制度」→ <strong>普通法制度</strong>）
+        </div>
+      </div>
+
+      <!-- Sec 1 Table -->
+      <div class="q-block">
+        <div class="q-stem">【填表】中央直接行使的權力 vs 中央授予香港的權力</div>
+        <table>
+          <thead><tr><th style="width: 16%;">方面</th><th style="width: 42%;">中央直接行使的權力</th><th style="width: 42%;">中央授予香港的權力</th></tr></thead>
+          <tbody>
+            <tr>
+              <td style="text-align:center;">政治方面</td>
+              <td>可以任命行政長官和 <input class="blank-input" data-ans="司長" />、局長等主要政府官員。</td>
+              <td>依照《<input class="blank-input" data-ans="基本法" />》的有關規定自行處理香港特區的行政事務。</td>
+            </tr>
+            <tr>
+              <td style="text-align:center;">立法方面</td>
+              <td>香港特區制定的法律須向中央 <input class="blank-input" data-ans="備案" />。</td>
+              <td>可制定、修改和 <input class="blank-input" data-ans="廢除" /> 本地法律，但不得抵觸《<input class="blank-input" data-ans="基本法" />》。</td>
+            </tr>
+            <tr>
+              <td style="text-align:center;">司法方面</td>
+              <td>對《基本法》享有修改和 <input class="blank-input" data-ans="解釋" /> 權。</td>
+              <td>享有獨立的司法權和 <input class="blank-input" data-ans="終審" /> 權。</td>
+            </tr>
+            <tr>
+              <td style="text-align:center;">外交方面</td>
+              <td>中國外交部在香港特區設立「<input class="blank-input wide" data-ans="外交部駐港特派員公署" />」，負責與香港有關的外交事務。</td>
+              <td>可自行處理部分對外事務，例如以「<input class="blank-input" data-ans="中國香港" />」的名義，參與不以國家為單位的國際會議。</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="q-actions"><button type="button" class="toggle-btn" onclick="toggleBlanks(this)">核對答案</button></div>
+        <div class="feedback">參考答案：政治（司長／基本法）；立法（備案／廢除、基本法）；司法（解釋／終審）；外交（外交部駐港特派員公署／中國香港）。</div>
+      </div>
+
+      <!-- Sec 1 Guess -->
+      <div class="q-block">
+        <div class="q-stem">【猜一猜】以下的自我介紹分別出自甚麼人或機構？</div>
+        <table>
+          <thead><tr><th style="width: 65%;">自我介紹</th><th>人或機構</th></tr></thead>
+          <tbody>
+            <tr><td>1. 我成立的香港特別行政區籌備委員會負責籌組第一屆香港特區政府。我是哪一個機構？</td><td><input class="blank-input wide" data-ans="全國人民代表大會" /></td></tr>
+            <tr><td>2. 我擁有《基本法》的解釋權。我是哪一個機構？</td><td><input class="blank-input wide" data-ans="全國人民代表大會常務委員會" /></td></tr>
+            <tr><td>3. 中央派我來香港駐守，負責保衛這個城市。我是哪一個機構？</td><td><input class="blank-input wide" data-ans="中國人民解放軍駐香港部隊" /></td></tr>
+            <tr><td>4. 我負責提名政府主要官員和任免其他公職人員。我是誰？</td><td><input class="blank-input wide" data-ans="香港特區行政長官" /></td></tr>
+          </tbody>
+        </table>
+        <div class="q-actions"><button type="button" class="toggle-btn" onclick="toggleBlanks(this)">核對答案</button></div>
+        <div class="feedback">參考答案：1. 全國人民代表大會；2. 全國人民代表大會常務委員會；3. 中國人民解放軍駐香港部隊；4. 香港特區行政長官。</div>
+      </div>
+
+      <!-- Sec 1 Advanced -->
+      <div class="part-badge adv">進階篇：中央政府與香港特區政府的權力</div>
+      <div class="source-box">
+        <strong>整理自 2024 年 12 月 14 日的政府新聞公報（行政長官李家超在北京向國家主席述職後回答傳媒問題）：</strong><br />
+        「我向習主席述職時，匯報了香港整體經濟金融和特區政府的財政狀況，當然我有提及香港面臨財赤，亦要經過三至五年間，我們會將財赤處理好，力爭收支平衡。在這方面，我匯報了我們會從開源節流以及發展經濟方面推動整體，無論是香港經濟和政府的財政收入。」
+      </div>
+
+      <div class="q-block" data-mc="s1_adv1" data-answer="B">
+        <div class="q-stem">1. 根據資料，中央對香港特區行使了哪項權力？</div>
+        <div class="options">
+          <label class="option-label"><input type="radio" name="s1_adv1" value="A" /> A. 要求香港特區呈交財政預算案備案。</label>
+          <label class="option-label"><input type="radio" name="s1_adv1" value="B" /> B. 監督香港特區施政。</label>
+          <label class="option-label"><input type="radio" name="s1_adv1" value="C" /> C. 修改《基本法》。</label>
+          <label class="option-label"><input type="radio" name="s1_adv1" value="D" /> D. 組建香港特區政權機關。</label>
+        </div>
+        <div class="q-actions"><button type="button" class="toggle-btn" onclick="toggleMC('s1_adv1', this)">核對答案</button></div>
+        <div class="feedback" id="fb-s1_adv1"></div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-stem">2. 承上題，中央行使上述權力，如何體現「一國兩制」？</div>
+        <textarea placeholder="寫下你的答案……"></textarea>
+        <div class="q-actions"><button type="button" class="toggle-btn" onclick="toggleSimple(this)">顯示參考答案</button></div>
+        <div class="feedback"><strong>參考答案：</strong>中央監督香港特區施政，說明中央擁有香港的全面管治權。這體現了中央在「一國」的原則下，授權香港特區依法實行高度自治。</div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-stem">3. 根據資料，香港特區如何利用中央授予的權力來應對財赤？</div>
+        <textarea placeholder="寫下你的答案……"></textarea>
+        <div class="q-actions"><button type="button" class="toggle-btn" onclick="toggleSimple(this)">顯示參考答案</button></div>
+        <div class="feedback"><strong>參考答案：</strong>在中央的授權下，香港特區享有行政管理權，可依照《基本法》的有關規定自行處理香港特區的行政事務。因此特區政府面對財赤，可以自行制定公共財政和發展經濟的政策（如開源節流、發展經濟），爭取收支平衡，解決財赤問題。</div>
+      </div>
+
+      <!-- SECTION 2 -->
+      <div class="unit-title" id="sec2">二、香港特區的憲制秩序和政制特色</div>
+      <div class="part-badge">基礎篇</div>
+
+      <div class="q-block" data-mc="s2_q1" data-answer="A">
+        <div class="q-stem">【選擇】1. 以下哪項<strong>不是</strong>對香港與中央關係的正確描述？</div>
+        <div class="options">
+          <label class="option-label"><input type="radio" name="s2_q1" value="A" /> A. 香港的治權屬於香港政府。</label>
+          <label class="option-label"><input type="radio" name="s2_q1" value="B" /> B. 香港的主權屬於中國。</label>
+          <label class="option-label"><input type="radio" name="s2_q1" value="C" /> C. 香港特區是中央人民政府轄下的地方行政區域。</label>
+          <label class="option-label"><input type="radio" name="s2_q1" value="D" /> D. 香港自古以來就是中國的領土。</label>
+        </div>
+        <div class="q-actions"><button type="button" class="toggle-btn" onclick="toggleMC('s2_q1', this)">核對答案</button></div>
+        <div class="feedback" id="fb-s2_q1"></div>
+      </div>
+
+      <div class="q-block" data-mc="s2_q2" data-answer="C">
+        <div class="q-stem">【選擇】2. 行政長官的「雙首長」地位是指甚麼？</div>
+        <div class="options">
+          <label class="option-label"><input type="radio" name="s2_q2" value="A" /> A. 既是中央政府的首長，也是香港特區的首長。</label>
+          <label class="option-label"><input type="radio" name="s2_q2" value="B" /> B. 既是全國人大的首長，也是全國政協的首長。</label>
+          <label class="option-label"><input type="radio" name="s2_q2" value="C" /> C. 既是香港特區的首長，也是特區政府的首長。</label>
+          <label class="option-label"><input type="radio" name="s2_q2" value="D" /> D. 既是特區政府的首長，也是司法部門的首長。</label>
+        </div>
+        <div class="q-actions"><button type="button" class="toggle-btn" onclick="toggleMC('s2_q2', this)">核對答案</button></div>
+        <div class="feedback" id="fb-s2_q2"></div>
+      </div>
+
+      <div class="q-block" data-mc="s2_q3" data-answer="D">
+        <div class="q-stem">【選擇】3. 現時行政長官是由下列哪個羣體選舉產生的？</div>
+        <div class="options">
+          <label class="option-label"><input type="radio" name="s2_q3" value="A" /> A. 立法會</label>
+          <label class="option-label"><input type="radio" name="s2_q3" value="B" /> B. 全國人大</label>
+          <label class="option-label"><input type="radio" name="s2_q3" value="C" /> C. 全體香港市民</label>
+          <label class="option-label"><input type="radio" name="s2_q3" value="D" /> D. 選舉委員會</label>
+        </div>
+        <div class="q-actions"><button type="button" class="toggle-btn" onclick="toggleMC('s2_q3', this)">核對答案</button></div>
+        <div class="feedback" id="fb-s2_q3"></div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-stem">【填充】試把正確答案填寫在橫線上。</div>
+        <ol>
+          <li>中央與香港特區屬中央與 <input class="blank-input" data-ans="地方" /> 的關係、授權與被授權的關係，中央擁有對香港特區的 <input class="blank-input" data-ans="全面管治權" />。</li>
+          <li>香港特區的行政機關，以行政長官為首，下設 <input class="blank-input" data-ans="政務司" /> 司長、財政司司長、律政司司長及其副司長，以及多個 <input class="blank-input" data-ans="局" />、處、署等。</li>
+          <li>行政長官會定期向立法會發表 <input class="blank-input" data-ans="施政報告" /> 或工作報告，以及答覆立法會對政府工作的 <input class="blank-input" data-ans="質詢" />，以接受立法機關的監察。</li>
+          <li>為了貫徹落實「一國兩制」方針，確保以 <input class="blank-input" data-ans="愛國者" /> 為主體的「港人治港」，全國人大常委會修改《基本法》附件一和 <input class="blank-input" data-ans="附件二" />，以完善選舉制度。</li>
+          <li>香港回歸後，逐步增加行政長官 <input class="blank-input" data-ans="選舉委員會" /> 人數、立法會 <input class="blank-input" data-ans="議席" /> 等，以擴大選舉的民意基礎。</li>
+        </ol>
+        <div class="q-actions"><button type="button" class="toggle-btn" onclick="toggleBlanks(this)">核對答案</button></div>
+        <div class="feedback">參考答案：1. 地方、全面管治權；2. 政務司、局；3. 施政報告、質詢；4. 愛國者、附件二；5. 選舉委員會、議席。</div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-stem">【改正】正確的填「✓」；不正確的，寫出正確答案。</div>
+        <table>
+          <thead><tr><th style="width: 65%;">描述</th><th>判斷／改正</th></tr></thead>
+          <tbody>
+            <tr><td>1. 「行政主導」是指行政機關在整個政治體制運作中處於主導地位，當中又以中央政府為核心。</td><td><input class="short-input" placeholder="✓ 或寫出改正" /></td></tr>
+            <tr><td>2. 行政機關可將議案優先列入議程，以加快立法程序。</td><td><input class="short-input" placeholder="✓ 或寫出改正" /></td></tr>
+            <tr><td>3. 「雙普選」即行政長官由一個有廣泛代表性的提名委員會按民主程序提名後普選產生；立法會全部議員由普選產生。</td><td><input class="short-input" placeholder="✓ 或寫出改正" /></td></tr>
+          </tbody>
+        </table>
+        <div class="q-actions"><button type="button" class="toggle-btn" onclick="toggleSimple(this)">顯示參考答案</button></div>
+        <div class="feedback">
+          <strong>參考答案：</strong><br />
+          1. ✗（「中央政府」→ <strong>行政長官</strong>）<br />
+          2. ✓<br />
+          3. ✓（《基本法》第45條及第68條規定最終達至的目標）
+        </div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-stem">【填表】行政長官 vs 立法會議員</div>
+        <table>
+          <thead><tr><th style="width: 16%;">項目</th><th style="width: 42%;">行政長官</th><th style="width: 42%;">立法會議員</th></tr></thead>
+          <tbody>
+            <tr>
+              <td style="text-align:center;">任期</td>
+              <td>任期 <input class="blank-input" data-ans="5" /> 年，可連任一次。</td>
+              <td>任期 <input class="blank-input" data-ans="4" /> 年，無連任限制。</td>
+            </tr>
+            <tr>
+              <td style="text-align:center;">資格</td>
+              <td>• 年滿 40 周歲<br />• 在香港通常居住連續滿 20 年<br />• 無 <input class="blank-input" data-ans="外國" /> 居留權<br />• 中國公民、香港永久性居民</td>
+              <td>• 香港 <input class="blank-input wide" data-ans="永久性居民" /><br />• 年滿 21 歲<br />• 非中國籍或有外國居留權的議員所佔比例不得超過立法會全體議員的 <input class="blank-input" data-ans="20" /> %</td>
+            </tr>
+            <tr>
+              <td style="text-align:center;">資格審查</td>
+              <td colspan="2">
+                • 須簽署聲明，擁護《基本法》並效忠 <input class="blank-input wide" data-ans="中華人民共和國香港特別行政區" />。<br />
+                • 須由 <input class="blank-input wide" data-ans="候選人資格審查" /> 委員會確認候選人的資格。
+              </td>
+            </tr>
+            <tr>
+              <td style="text-align:center;">產生辦法</td>
+              <td>由 <input class="blank-input" data-ans="選舉委員會" /> 選出，經中央人民政府任命。</td>
+              <td>由選舉委員會、<input class="blank-input" data-ans="功能界別" /> 選舉及分區直接選舉產生。</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="q-actions"><button type="button" class="toggle-btn" onclick="toggleBlanks(this)">核對答案</button></div>
+        <div class="feedback">參考答案：任期（5 / 4）；資格（外國 / 永久性居民、20）；資格審查（中華人民共和國香港特別行政區 / 候選人資格審查）；產生辦法（選舉委員會 / 功能界別）。</div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-stem">【配對】請把代表職權的英文字母（A–E）配對至各機關。</div>
+        <p style="font-size:0.9rem; color:var(--muted);">A. 對行政長官的嚴重違法或瀆職行為提出彈劾案，報請中央人民政府決定。｜ B. 辦理《基本法》規定的中央人民政府授權的對外事務。｜ C. 聆訊裁判法院及部分審裁處的上訴案件。｜ D. 赦免或減輕刑事罪犯的刑罰。｜ E. 處理對高等法院判決提出的上訴。</p>
+        <table>
+          <tbody>
+            <tr><td>行政長官：<input class="blank-input" data-ans="D" /></td><td>行政機關：<input class="blank-input" data-ans="B" /></td><td>立法機關：<input class="blank-input" data-ans="A" /></td></tr>
+            <tr><td>終審法院：<input class="blank-input" data-ans="E" /></td><td>高等法院：<input class="blank-input" data-ans="C" /></td><td></td></tr>
+          </tbody>
+        </table>
+        <div class="q-actions"><button type="button" class="toggle-btn" onclick="toggleBlanks(this)">核對答案</button></div>
+        <div class="feedback">參考答案：行政長官 D、行政機關 B、立法機關 A、終審法院 E、高等法院 C。</div>
+      </div>
+
+      <div class="part-badge adv">進階篇：撥款審議</div>
+      <div class="source-box">
+        <strong>整理自《星島日報》2025 年 1 月 23 日的文章：</strong><br />
+        立法會昨天舉行會議，審議基本工程儲備基金的撥款。其中，就 2025 至 26 年度八大院校工程，政府建議撥款合計逾 4.66 億元。不過，由於面對財赤，有議員關注選擇工程撥款的準則，亦有議員詢問大學是否有能力自行承擔工程費用。政府官員則表示八大院校作為政府資助的大學，政府有責任提供資源，加上大學亦有動用資源，因此八大院校的工程是雙方合作完成的。
+      </div>
+
+      <div class="q-block" data-mc="s2_adv1" data-answer="B">
+        <div class="q-stem">1. 根據資料，以下哪項是立法會行使的職權？</div>
+        <div class="options">
+          <label class="option-label"><input type="radio" name="s2_adv1" value="A" /> A. 接受並處理市民的申訴。</label>
+          <label class="option-label"><input type="radio" name="s2_adv1" value="B" /> B. 審核政府提出的財政預算。</label>
+          <label class="option-label"><input type="radio" name="s2_adv1" value="C" /> C. 同意終審法院法官的任免。</label>
+        </div>
+        <div class="q-actions"><button type="button" class="toggle-btn" onclick="toggleMC('s2_adv1', this)">核對答案</button></div>
+        <div class="feedback" id="fb-s2_adv1"></div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-stem">2. 根據資料，試指出並說明行政與立法關係的兩個特點。</div>
+        <textarea placeholder="寫下你的答案……"></textarea>
+        <div class="q-actions"><button type="button" class="toggle-btn" onclick="toggleSimple(this)">顯示參考答案</button></div>
+        <div class="feedback"><strong>參考答案：</strong>首先，行政機關受立法機關<strong>制衡</strong>：立法會審議政府工程的撥款，議員更質詢政府撥款的準則。其次，行政機關會<strong>配合</strong>立法機關：政府官員回應議員質詢，行政機關與立法機關積極溝通，共同制定政策。</div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-stem">3. 承上題，試分析上述行政與立法關係對於施政的一個重要性。</div>
+        <textarea placeholder="寫下你的答案……"></textarea>
+        <div class="q-actions"><button type="button" class="toggle-btn" onclick="toggleSimple(this)">顯示參考答案</button></div>
+        <div class="feedback"><strong>參考答案：</strong>透過與立法機關互相配合，以及受立法機關制衡，行政機關可以了解政策的不足之處，從而優化政策，確保公帑運用得當。</div>
+      </div>
+
+      <!-- SECTION 3 -->
+      <div class="unit-title" id="sec3">三、香港特區維護國家安全的責任</div>
+      <div class="part-badge">基礎篇</div>
+
+      <div class="q-block" data-mc="s3_q1" data-answer="B">
+        <div class="q-stem">【選擇】1. 下列哪些屬於總體國家安全觀的五大要素？（1）以社會安全為宗旨（2）以政治安全為根本（3）以經濟安全為基礎（4）以促進國土安全為依託</div>
+        <div class="options">
+          <label class="option-label"><input type="radio" name="s3_q1" value="A" /> A. 只有（1）和（2）</label>
+          <label class="option-label"><input type="radio" name="s3_q1" value="B" /> B. 只有（2）和（3）</label>
+          <label class="option-label"><input type="radio" name="s3_q1" value="C" /> C. 只有（1）、（3）和（4）</label>
+          <label class="option-label"><input type="radio" name="s3_q1" value="D" /> D. （1）、（2）、（3）和（4）</label>
+        </div>
+        <div class="q-actions"><button type="button" class="toggle-btn" onclick="toggleMC('s3_q1', this)">核對答案</button></div>
+        <div class="feedback" id="fb-s3_q1"></div>
+      </div>
+
+      <div class="q-block" data-mc="s3_q2" data-answer="B">
+        <div class="q-stem">【選擇】2. 中央政府為了保護環境，大力推行綠色發展。這保障了哪個領域的國家安全？</div>
+        <div class="options">
+          <label class="option-label"><input type="radio" name="s3_q2" value="A" /> A. 糧食安全</label>
+          <label class="option-label"><input type="radio" name="s3_q2" value="B" /> B. 生態安全</label>
+          <label class="option-label"><input type="radio" name="s3_q2" value="C" /> C. 生物安全</label>
+          <label class="option-label"><input type="radio" name="s3_q2" value="D" /> D. 核安全</label>
+        </div>
+        <div class="q-actions"><button type="button" class="toggle-btn" onclick="toggleMC('s3_q2', this)">核對答案</button></div>
+        <div class="feedback" id="fb-s3_q2"></div>
+      </div>
+
+      <div class="q-block" data-mc="s3_q3" data-answer="D">
+        <div class="q-stem">【選擇】3. 下列哪些是維護國家安全的重要性？（1）及時應對突發危機（2）推動國家持續發展（3）促進中外交流（4）讓人民安居樂業</div>
+        <div class="options">
+          <label class="option-label"><input type="radio" name="s3_q3" value="A" /> A. 只有（1）和（4）</label>
+          <label class="option-label"><input type="radio" name="s3_q3" value="B" /> B. 只有（2）和（3）</label>
+          <label class="option-label"><input type="radio" name="s3_q3" value="C" /> C. 只有（1）、（2）和（4）</label>
+          <label class="option-label"><input type="radio" name="s3_q3" value="D" /> D. （1）、（2）、（3）和（4）</label>
+        </div>
+        <div class="q-actions"><button type="button" class="toggle-btn" onclick="toggleMC('s3_q3', this)">核對答案</button></div>
+        <div class="feedback" id="fb-s3_q3"></div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-stem">【填充】試把正確答案填寫在橫線上。</div>
+        <ol>
+          <li>國家安全屬中央 <input class="blank-input" data-ans="事權" />。中央政府對維護國家安全有 <input class="blank-input" data-ans="根本責任" />。</li>
+          <li>《香港國安法》是中央以「<input class="blank-input" data-ans="決定" /> ＋ <input class="blank-input" data-ans="立法" />」的方式制定，然後列入《基本法》附件三，由香港特區政府公布實施。</li>
+          <li>國安委的工作內容 <input class="blank-input" data-ans="保密" />，所作決定不受 <input class="blank-input" data-ans="司法覆核" />，唯須接受中央的問責。</li>
+          <li>《香港國安法》訂明堅持 <input class="blank-input" data-ans="法治" /> 原則、尊重和保障 <input class="blank-input" data-ans="人權" />，以及依《基本法》規定保護香港居民的權利和自由。</li>
+        </ol>
+        <div class="q-actions"><button type="button" class="toggle-btn" onclick="toggleBlanks(this)">核對答案</button></div>
+        <div class="feedback">參考答案：1. 事權、根本責任；2. 決定、立法；3. 保密、司法覆核；4. 法治、人權。</div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-stem">【排序】《香港國安法》的立法經過（輸入 A–F 先後次序）</div>
+        <p style="font-size:0.9rem; color:var(--muted);">A. 列入《基本法》附件三 ｜ B. 全國人大常委會通過 ｜ C. 全國人大授權全國人大常委會制定 ｜ D. 香港出現嚴重暴力事件，對國家安全構成威脅 ｜ E. 香港特區公布實施 ｜ F. 國家主席習近平簽署</p>
+        <p>次序：<input class="blank-input" style="min-width:45px;" data-ans="D" /> → <input class="blank-input" style="min-width:45px;" data-ans="C" /> → <input class="blank-input" style="min-width:45px;" data-ans="B" /> → <input class="blank-input" style="min-width:45px;" data-ans="F" /> → <input class="blank-input" style="min-width:45px;" data-ans="A" /> → <input class="blank-input" style="min-width:45px;" data-ans="E" /></p>
+        <div class="q-actions"><button type="button" class="toggle-btn" onclick="toggleBlanks(this)">核對答案</button></div>
+        <div class="feedback">參考答案：D → C → B → F → A → E。</div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-stem">【配對】《香港國安法》四類罪行配對</div>
+        <p style="font-size:0.9rem; color:var(--muted);">A. 參與以非法手段推翻政府的行動。｜ B. 竊取國家秘密。｜ C. 策劃以武力破壞國家統一的行動。｜ D. 為脅迫香港政府實現其政治主張，而製造炸彈。</p>
+        <table>
+          <tbody>
+            <tr>
+              <td>分裂國家罪：<input class="blank-input" data-ans="C" /></td>
+              <td>顛覆國家政權罪：<input class="blank-input" data-ans="A" /></td>
+              <td>恐怖活動罪：<input class="blank-input" data-ans="D" /></td>
+              <td>勾結外國或境外勢力危害國家安全罪：<input class="blank-input" data-ans="B" /></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="q-actions"><button type="button" class="toggle-btn" onclick="toggleBlanks(this)">核對答案</button></div>
+        <div class="feedback">參考答案：分裂國家罪 C、顛覆國家政權罪 A、恐怖活動罪 D、勾結外國或境外勢力危害國家安全罪 B。</div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-stem">【問答】1. 推動經濟安全如何有助維護國家安全？</div>
+        <textarea placeholder="寫下你的答案……"></textarea>
+        <div class="q-actions"><button type="button" class="toggle-btn" onclick="toggleSimple(this)">顯示參考答案</button></div>
+        <div class="feedback"><strong>參考答案：</strong>經濟安全是國家安全的基礎。推動經濟安全可確保國家經濟平穩發展，保障人民生活福祉及國家財政穩健，從而增強國家抵禦內外風險的能力，維護國家安全。</div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-stem">【問答】2. 為甚麼中央要制定《香港國安法》？</div>
+        <textarea placeholder="寫下你的答案……"></textarea>
+        <div class="q-actions"><button type="button" class="toggle-btn" onclick="toggleSimple(this)">顯示參考答案</button></div>
+        <div class="feedback"><strong>參考答案：</strong>由於香港曾出現嚴重暴力事件及危害國家安全的行為，而香港當時尚未完成《基本法》第 23 條立法，出現維護國家安全的法律漏洞。因此中央制定《香港國安法》，以防範、制止和懲治危害國家安全的行為和活動，維護國家主權、安全與發展利益，確保香港長期繁榮穩定。</div>
+      </div>
+
+      <div class="part-badge adv">進階篇：維護國家安全的責任</div>
+      <div class="source-box">
+        <strong>整理自大公文匯網 2024 年 11 月 18 日的新聞報道：</strong><br />
+        國安委秘書處聯同保安局和民政及青年事務局開展「國家安全教育地區導師培訓計劃」，邀請 18 區區議員、地區三會及關愛隊成員參加培訓，指導他們推廣國安訊息。民政及青年事務局局長表示，地區導師可以深入不同社羣，向市民傳遞國安訊息，加強市民維護國安的意識，推動全民自覺維護國家安全，如在日常生活中防範和制止不利於國家安全的活動。
+      </div>
+
+      <div class="q-block" data-mc="s3_adv1" data-answer="B">
+        <div class="q-stem">1. 以下哪項是資料中國安委履行的職責？</div>
+        <div class="options">
+          <label class="option-label"><input type="radio" name="s3_adv1" value="A" /> A. 分析研判形勢</label>
+          <label class="option-label"><input type="radio" name="s3_adv1" value="B" /> B. 協調國安相關工作</label>
+          <label class="option-label"><input type="radio" name="s3_adv1" value="C" /> C. 推進法律制度的建設</label>
+        </div>
+        <div class="q-actions"><button type="button" class="toggle-btn" onclick="toggleMC('s3_adv1', this)">核對答案</button></div>
+        <div class="feedback" id="fb-s3_adv1"></div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-stem">2. 根據資料，試從兩方面說明香港特區如何維護國家安全。</div>
+        <textarea placeholder="寫下你的答案……"></textarea>
+        <div class="q-actions"><button type="button" class="toggle-btn" onclick="toggleSimple(this)">顯示參考答案</button></div>
+        <div class="feedback"><strong>參考答案：</strong>首先，香港特區透過「國家安全教育地區導師培訓計劃」培訓區議員、地區三會及關愛隊成員，推廣國家安全訊息。其次，展開國家安全教育，向市民傳遞國安訊息，提高香港特區居民的國家安全意識。</div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-stem">3. 參考資料，解釋市民可以如何協助維護國家安全。</div>
+        <textarea placeholder="寫下你的答案……"></textarea>
+        <div class="q-actions"><button type="button" class="toggle-btn" onclick="toggleSimple(this)">顯示參考答案</button></div>
+        <div class="feedback"><strong>參考答案：</strong>市民可以自覺維護國家安全，在日常生活中防範和制止不利於國家安全的活動。</div>
+      </div>
+
+      <!-- SECTION 4: UNIT REVIEW -->
+      <div class="unit-title" id="sec4">單元複習</div>
+      <div class="q-block">
+        <div class="q-stem">【配對】A. 全國人民代表大會 ｜ B. 全國人民代表大會常務委員會 ｜ C. 駐港特派員公署 ｜ D. 行政長官 ｜ E. 立法會 ｜ F. 終審法院</div>
+        <table>
+          <thead><tr><th style="width: 22%;">英文代號</th><th>職責</th></tr></thead>
+          <tbody>
+            <tr><td><input class="blank-input" data-ans="D" /></td><td>負責任命及免除法官</td></tr>
+            <tr><td><input class="blank-input" data-ans="B" /></td><td>通過《國家安全法》。</td></tr>
+            <tr><td><input class="blank-input" data-ans="F" /></td><td>根據《基本法》行使終審權。</td></tr>
+            <tr><td><input class="blank-input" data-ans="E" /></td><td>批准稅收和公共開支。</td></tr>
+            <tr><td><input class="blank-input" data-ans="C" /></td><td>負責與香港有關的外交事務。</td></tr>
+            <tr><td><input class="blank-input" data-ans="B" /></td><td>擁有《基本法》的解釋權。</td></tr>
+          </tbody>
+        </table>
+        <div class="q-actions"><button type="button" class="toggle-btn" onclick="toggleBlanks(this)">核對答案</button></div>
+        <div class="feedback">參考答案：D、B、F、E、C、B。</div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-stem">【填表】國家安全的含意</div>
+        <table>
+          <tbody>
+            <tr>
+              <td style="width: 20%; text-align:center;"><strong>定義</strong></td>
+              <td>國家安全是指國家政權、<input class="blank-input" data-ans="主權" />、統一和領土完整、人民福祉、經濟社會可持續發展和國家其他重大利益相對處於沒有 <input class="blank-input" data-ans="危險" /> 和不受內外 <input class="blank-input" data-ans="威脅" /> 的狀態，以及保障 <input class="blank-input" data-ans="持續" /> 安全狀態的能力。</td>
+            </tr>
+            <tr>
+              <td style="text-align:center;"><strong>維持國家安全的要求</strong></td>
+              <td>
+                • 維護國家政權、<input class="blank-input" data-ans="主權" />、統一和領土完整、人民福祉、經濟社會可持續發展；<br />
+                • 維持國家不受 <input class="blank-input" data-ans="外部" /> 威脅和侵害，無 <input class="blank-input" data-ans="內在" /> 動亂與失序的狀態；<br />
+                • 國家安全的 <input class="blank-input" data-ans="現實風險" /> 因素常在，必須時刻保持警惕；<br />
+                • 國家須不斷加強維護國家安全的能力，以防範和化解 <input class="blank-input" data-ans="潛在風險" />。
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="q-actions"><button type="button" class="toggle-btn" onclick="toggleBlanks(this)">核對答案</button></div>
+        <div class="feedback">參考答案：定義（主權、危險、威脅、持續）；要求（主權、外部、內在、現實風險、潛在風險）。</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function toggleMC(name, btn) {
+      const qEl = document.querySelector(`.q-block[data-mc="${name}"]`);
+      const fb = document.getElementById(`fb-${name}`);
+      if (fb.classList.contains('visible')) {
+        qEl.classList.remove('correct', 'wrong');
+        fb.classList.remove('ok', 'bad', 'visible');
+        btn.textContent = '核對答案';
+        return;
+      }
+      const correct = qEl.dataset.answer;
+      const selected = qEl.querySelector(`input[name="${name}"]:checked`);
+      qEl.classList.remove('correct', 'wrong');
+      fb.classList.remove('ok', 'bad');
+      if (selected && selected.value === correct) {
+        qEl.classList.add('correct');
+        fb.classList.add('ok', 'visible');
+        fb.textContent = `✓ 正確！答案是 ${correct}。`;
+      } else {
+        qEl.classList.add('wrong');
+        fb.classList.add('bad', 'visible');
+        fb.textContent = selected
+          ? `✗ 不正確（你的選擇：${selected.value}）。正確答案是 ${correct}。`
+          : `尚未作答。正確答案是 ${correct}。`;
+      }
+      btn.textContent = '隱藏答案';
+    }
+
+    function toggleBlanks(btn) {
+      const block = btn.closest('.q-block');
+      const fb = block.querySelector('.feedback');
+      const inputs = block.querySelectorAll('.blank-input');
+      if (fb.classList.contains('visible')) {
+        inputs.forEach((inp) => inp.classList.remove('correct', 'wrong'));
+        fb.classList.remove('visible');
+        btn.textContent = '核對答案';
+        return;
+      }
+      inputs.forEach((inp) => {
+        inp.classList.remove('correct', 'wrong');
+        const val = inp.value.trim();
+        if (val === inp.dataset.ans) {
+          inp.classList.add('correct');
+        } else {
+          inp.classList.add('wrong');
+        }
+      });
+      fb.classList.add('visible');
+      btn.textContent = '隱藏答案';
+    }
+
+    function toggleSimple(btn) {
+      const block = btn.closest('.q-block');
+      const fb = block.querySelector('.feedback');
+      const isVisible = fb.classList.toggle('visible');
+      btn.textContent = isVisible ? '隱藏參考答案' : '顯示參考答案';
+    }
+
+    function showAll() {
+      document.querySelectorAll('.q-block[data-mc]').forEach((qEl) => {
+        const fb = document.getElementById(`fb-${qEl.dataset.mc}`);
+        if (!fb.classList.contains('visible')) toggleMC(qEl.dataset.mc, qEl.querySelector('.toggle-btn'));
+      });
+      document.querySelectorAll('.q-block:not([data-mc])').forEach((block) => {
+        const fb = block.querySelector('.feedback');
+        const btn = block.querySelector('.toggle-btn');
+        if (fb && !fb.classList.contains('visible')) btn.click();
+      });
+    }
+
+    function hideAll() {
+      document.querySelectorAll('.q-block[data-mc]').forEach((qEl) => {
+        const fb = document.getElementById(`fb-${qEl.dataset.mc}`);
+        if (fb.classList.contains('visible')) toggleMC(qEl.dataset.mc, qEl.querySelector('.toggle-btn'));
+      });
+      document.querySelectorAll('.q-block:not([data-mc])').forEach((block) => {
+        const fb = block.querySelector('.feedback');
+        const btn = block.querySelector('.toggle-btn');
+        if (fb && fb.classList.contains('visible')) btn.click();
+      });
+    }
+
+    function resetForm() {
+      document.querySelectorAll('input[type="radio"]').forEach((r) => (r.checked = false));
+      document.querySelectorAll('input:not([type="radio"]), textarea').forEach((el) => {
+        el.value = '';
+        el.classList.remove('correct', 'wrong');
+      });
+      hideAll();
+    }
+  </script>
+</body>
+</html>

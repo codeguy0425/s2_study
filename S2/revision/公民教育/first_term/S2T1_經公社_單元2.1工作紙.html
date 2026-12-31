@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>中二公民、經濟與社會科 — 單元 2.1《跨越成長挑戰》工作紙</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #d1d5db;
+      --primary: #1d4ed8;
+      --primary-light: #eff6ff;
+      --success: #15803d;
+      --success-bg: #f0fdf4;
+      --danger: #b91c1c;
+      --danger-bg: #fef2f2;
+      --accent: #92400e;
+      --accent-bg: #fffbeb;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 20px 16px 64px;
+      font-family: "PingFang HK", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+    }
+
+    .container { max-width: 900px; margin: 0 auto; }
+
+    .toolbar {
+      position: sticky;
+      top: 10px;
+      z-index: 20;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+    }
+
+    .nav-links { display: flex; flex-wrap: wrap; gap: 6px; font-size: 0.85rem; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .toolbar-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    button {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      font-family: inherit;
+    }
+    button.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    button.primary:hover { background: #1e40af; }
+
+    .paper {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 32px 36px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    }
+
+    @media (max-width: 640px) { .paper { padding: 20px 16px; } }
+
+    .header { text-align: center; margin-bottom: 24px; border-bottom: 2px solid #1e3a8a; padding-bottom: 14px; }
+    .header h1 { font-size: 1.4rem; margin: 0 0 4px; color: #1e3a8a; }
+    .header .subtitle { color: var(--muted); font-size: 0.96rem; }
+
+    .unit-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #1e3a8a;
+      margin: 26px 0 10px;
+      padding: 8px 14px;
+      background: var(--primary-light);
+      border-left: 5px solid var(--primary);
+      border-radius: 0 8px 8px 0;
+    }
+
+    .focus-note {
+      font-size: 0.94rem;
+      color: #374151;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      padding: 8px 12px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 700px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .q-block {
+      margin-bottom: 16px;
+      padding: 14px 16px;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      background: #fff;
+    }
+    .q-block.correct { border-color: #86efac; background: var(--success-bg); }
+    .q-block.wrong { border-color: #fca5a5; background: var(--danger-bg); }
+
+    .quote-box {
+      background: #f9fafb;
+      border-left: 3px solid #64748b;
+      padding: 8px 12px;
+      border-radius: 0 8px 8px 0;
+      margin-bottom: 10px;
+      font-size: 0.95rem;
+    }
+
+    .choice-row {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      margin: 8px 0;
+      font-weight: 600;
+    }
+
+    .options { display: grid; gap: 6px; margin-top: 8px; }
+    .option-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 5px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .option-label:hover { background: #f3f4f6; }
+
+    textarea {
+      width: 100%;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      min-height: 66px;
+      resize: vertical;
+      margin-top: 6px;
+    }
+
+    .source-box {
+      border: 1.5px solid #4b5563;
+      background: #fafafa;
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 0.93rem;
+    }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 0.92rem; }
+    th, td { border: 1px solid #9ca3af; padding: 6px 10px; text-align: center; }
+    th { background: #f1f5f9; }
+
+    .q-actions { margin-top: 10px; display: flex; justify-content: flex-end; }
+    .toggle-btn {
+      font-size: 0.84rem;
+      padding: 5px 12px;
+      border-radius: 6px;
+      background: #f8fafc;
+      color: var(--primary);
+      border-color: #bfdbfe;
+    }
+    .toggle-btn:hover { background: var(--primary-light); }
+
+    .feedback {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      background: var(--accent-bg);
+      border: 1px solid #fcd34d;
+      color: var(--accent);
+    }
+    .feedback.visible { display: block; }
+    .feedback.ok { background: var(--success-bg); border-color: #86efac; color: var(--success); }
+    .feedback.bad { background: var(--danger-bg); border-color: #fca5a5; color: var(--danger); }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .toolbar, .q-actions { display: none; }
+      .paper { border: none; box-shadow: none; padding: 0; }
+      .q-block { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="toolbar">
+      <div class="nav-links">
+        <a href="#ws1">工作紙 1：正向心理的特徵</a>
+        <a href="#ws2">工作紙 2：電子煙很「潮」？</a>
+      </div>
+      <div class="toolbar-actions">
+        <button class="primary" onclick="showAll()">全部顯示答案</button>
+        <button onclick="hideAll()">全部隱藏答案</button>
+        <button onclick="resetForm()">重設作答</button>
+        <button onclick="window.print()">列印／儲存 PDF</button>
+      </div>
+    </div>
+
+    <div class="paper">
+      <div class="header">
+        <h1>單元 2.1《跨越成長挑戰》工作紙（延伸學習篇）</h1>
+        <div class="subtitle">互動溫習版（每題可獨立核對／顯示參考答案）</div>
+      </div>
+
+      <!-- WS 1 -->
+      <div class="unit-title" id="ws1">一、建立豐盛人生 — 2. 正向心理的特徵</div>
+      <div class="focus-note">
+        <strong>學習重點：</strong>識別正向思想和正向性格的特徵。<br />
+        試判斷下列人物的言論是否展現出正向的思想或性格。是的，選 ✓，否的選 ✗，並解釋你的答案。（每格 3 分，共 12 分）
+      </div>
+
+      <div class="grid-2">
+        <div class="q-block" data-tf="ws1_1" data-answer="✓">
+          <div class="quote-box"><strong>雅兒：</strong>「雖然每次排舞都令我筋疲力竭，但只要可以在舞台表演舞蹈，就不覺得辛苦。」</div>
+          <div class="choice-row">
+            <span>判斷：</span>
+            <label><input type="radio" name="ws1_1" value="✓" /> ✓ 正向</label>
+            <label><input type="radio" name="ws1_1" value="✗" /> ✗ 非正向</label>
+          </div>
+          <textarea placeholder="解釋："></textarea>
+          <div class="q-actions"><button type="button" class="toggle-btn" onclick="toggleTF('ws1_1', this)">核對答案</button></div>
+          <div class="feedback" id="fb-ws1_1"><strong>參考答案（✓）：</strong>雅兒對舞蹈表演抱持熱誠及興趣，享受過程而非只顧辛苦，展現了正向思想和熱情。</div>
+        </div>
+
+        <div class="q-block" data-tf="ws1_2" data-answer="✗">
+          <div class="quote-box"><strong>志成：</strong>「我對下星期的測驗和考試的憂慮，令我無法好好享受與家人旅行的時光。」</div>
+          <div class="choice-row">
+            <span>判斷：</span>
+            <label><input type="radio" name="ws1_2" value="✓" /> ✓ 正向</label>
+            <label><input type="radio" name="ws1_2" value="✗" /> ✗ 非正向</label>
+          </div>
+          <textarea placeholder="解釋："></textarea>
+          <div class="q-actions"><button type="button" class="toggle-btn" onclick="toggleTF('ws1_2', this)">核對答案</button></div>
+          <div class="feedback" id="fb-ws1_2"><strong>參考答案（✗）：</strong>志成過度憂慮下星期的測驗和考試，未能做到正向思想中的「少憂慮，多享受」，影響了與家人旅行的心情。</div>
+        </div>
+
+        <div class="q-block" data-tf="ws1_3" data-answer="✓">
+          <div class="quote-box"><strong>耀宗：</strong>「今次因天雨關係，無法到主題公園是有點可惜，不過留在家中閱讀小說也不錯。」</div>
+          <div class="choice-row">
+            <span>判斷：</span>
+            <label><input type="radio" name="ws1_3" value="✓" /> ✓ 正向</label>
+            <label><input type="radio" name="ws1_3" value="✗" /> ✗ 非正向</label>
+          </div>
+          <textarea placeholder="解釋："></textarea>
+          <div class="q-actions"><button type="button" class="toggle-btn" onclick="toggleTF('ws1_3', this)">核對答案</button></div>
+          <div class="feedback" id="fb-ws1_3"><strong>參考答案（✓）：</strong>耀宗雖然因天雨無法去主題公園，但仍能從光明的一面觀察事物，刻意選擇開心而非不如意，展現了正向思想。</div>
+        </div>
+
+        <div class="q-block" data-tf="ws1_4" data-answer="✗">
+          <div class="quote-box"><strong>詩欣：</strong>「家中許多問題令我感到困擾，但我也要保持笑容，以免被別人看穿。」</div>
+          <div class="choice-row">
+            <span>判斷：</span>
+            <label><input type="radio" name="ws1_4" value="✓" /> ✓ 正向</label>
+            <label><input type="radio" name="ws1_4" value="✗" /> ✗ 非正向</label>
+          </div>
+          <textarea placeholder="解釋："></textarea>
+          <div class="q-actions"><button type="button" class="toggle-btn" onclick="toggleTF('ws1_4', this)">核對答案</button></div>
+          <div class="feedback" id="fb-ws1_4"><strong>參考答案（✗）：</strong>詩欣只是強顏歡笑、壓抑自己的負面情緒，並沒有真正把思想導向正面或向可信任的人傾訴求助，並非真正的正向心理。</div>
+        </div>
+      </div>
+
+      <!-- WS 2 -->
+      <div class="unit-title" id="ws2">二、青少年與不良行為 — 2. 電子煙很「潮」？</div>
+      <div class="focus-note"><strong>學習重點：</strong>認識青少年吸煙的原因。細閱以下資料，然後回答問題。</div>
+
+      <div class="grid-2">
+        <div class="source-box">
+          <strong>資料 A：整理自香港吸煙與健康委員會網站</strong><br />
+          近年煙草商銳意推廣另類吸煙產品（包括電子煙和加熱煙），將之定位為時尚潮流的產品，配以嶄新外型、添加千奇百怪的口味，加上頻繁的宣傳推廣，誘惑追隨潮流和易接受新事物的青少年嘗試吸煙。
+        </div>
+        <div class="source-box">
+          <strong>資料 B：青少年接觸過有關吸電子煙「好處」的資訊來源</strong>（青協青年違法防治中心 2022 年）
+          <table>
+            <thead><tr><th>來源</th><th>百分比</th></tr></thead>
+            <tbody>
+              <tr><td>社交媒體</td><td>42.9%</td></tr>
+              <tr><td>校園</td><td>37.5%</td></tr>
+              <tr><td>朋友</td><td>30.8%</td></tr>
+              <tr><td>視訊媒體</td><td>28.7%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="q-block" data-multi="ws2_c" data-answer="A,C">
+        <div class="q-stem">(c) 根據資料 A，煙草商以甚麼策略吸引青少年使用電子煙？（可選多項，2 分）</div>
+        <div class="options">
+          <label class="option-label"><input type="checkbox" name="ws2_c" value="A" /> A. 設計新潮的包裝</label>
+          <label class="option-label"><input type="checkbox" name="ws2_c" value="B" /> B. 以低價促銷</label>
+          <label class="option-label"><input type="checkbox" name="ws2_c" value="C" /> C. 提供更多口味選擇</label>
+          <label class="option-label"><input type="checkbox" name="ws2_c" value="D" /> D. 邀請演藝明星做代言人</label>
+        </div>
+        <div class="q-actions"><button type="button" class="toggle-btn" onclick="toggleMulti('ws2_c', this)">核對答案</button></div>
+        <div class="feedback" id="fb-ws2_c"></div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-stem">(d) 根據資料 B，試指出吸引青少年吸電子煙的兩個主要因素，並加以說明。（每題 3 分）</div>
+        <label><strong>因素一：</strong></label>
+        <textarea placeholder="寫出因素一及根據資料 B 說明……"></textarea>
+        <label style="display:block; margin-top:8px;"><strong>因素二：</strong></label>
+        <textarea placeholder="寫出因素二及根據資料 B 說明……"></textarea>
+        <div class="q-actions"><button type="button" class="toggle-btn" onclick="toggleSimple(this)">顯示參考答案</button></div>
+        <div class="feedback">
+          <strong>參考答案：</strong><br />
+          • <strong>因素一：傳媒／網絡資訊影響。</strong>根據資料 B，分別有 42.9% 及 28.7% 的受訪青少年從社交媒體及視訊媒體接觸過吸電子煙「好處」的資訊，容易受網上宣傳誤導而嘗試吸食。<br />
+          • <strong>因素二：朋輩／校園影響。</strong>根據資料 B，分別有 37.5% 及 30.8% 的受訪青少年從校園及朋友接觸過有關資訊，青少年容易受朋輩影響或出於好奇而嘗試吸電子煙。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function toggleTF(name, btn) {
+      const block = btn.closest('.q-block');
+      const fb = document.getElementById(`fb-${name}`);
+      if (fb.classList.contains('visible')) {
+        block.classList.remove('correct', 'wrong');
+        fb.classList.remove('visible');
+        btn.textContent = '核對答案';
+        return;
+      }
+      const correct = block.dataset.answer;
+      const selected = block.querySelector(`input[name="${name}"]:checked`);
+      block.classList.remove('correct', 'wrong');
+      if (selected) {
+        block.classList.add(selected.value === correct ? 'correct' : 'wrong');
+      }
+      fb.classList.add('visible');
+      btn.textContent = '隱藏答案';
+    }
+
+    function toggleMulti(name, btn) {
+      const block = btn.closest('.q-block');
+      const fb = document.getElementById(`fb-${name}`);
+      if (fb.classList.contains('visible')) {
+        block.classList.remove('correct', 'wrong');
+        fb.classList.remove('ok', 'bad', 'visible');
+        btn.textContent = '核對答案';
+        return;
+      }
+      const expected = block.dataset.answer;
+      const chosen = Array.from(block.querySelectorAll(`input[name="${name}"]:checked`))
+        .map((el) => el.value)
+        .sort()
+        .join(',');
+      block.classList.remove('correct', 'wrong');
+      fb.classList.remove('ok', 'bad');
+      if (chosen === expected) {
+        block.classList.add('correct');
+        fb.classList.add('ok', 'visible');
+        fb.textContent = '✓ 正確！答案是 A 和 C（嶄新外型、添加千奇百怪的口味）。';
+      } else {
+        block.classList.add('wrong');
+        fb.classList.add('bad', 'visible');
+        fb.textContent = '✗ 正確答案是 A（設計新潮的包裝）和 C（提供更多口味選擇）。';
+      }
+      btn.textContent = '隱藏答案';
+    }
+
+    function toggleSimple(btn) {
+      const block = btn.closest('.q-block');
+      const fb = block.querySelector('.feedback');
+      const isVisible = fb.classList.toggle('visible');
+      btn.textContent = isVisible ? '隱藏參考答案' : '顯示參考答案';
+    }
+
+    function showAll() {
+      document.querySelectorAll('.q-block').forEach((block) => {
+        const fb = block.querySelector('.feedback');
+        const btn = block.querySelector('.toggle-btn');
+        if (fb && !fb.classList.contains('visible')) btn.click();
+      });
+    }
+
+    function hideAll() {
+      document.querySelectorAll('.q-block').forEach((block) => {
+        const fb = block.querySelector('.feedback');
+        const btn = block.querySelector('.toggle-btn');
+        if (fb && fb.classList.contains('visible')) btn.click();
+      });
+    }
+
+    function resetForm() {
+      document.querySelectorAll('input[type="radio"], input[type="checkbox"]').forEach((el) => (el.checked = false));
+      document.querySelectorAll('textarea').forEach((el) => (el.value = ''));
+      hideAll();
+    }
+  </script>
+</body>
+</html>

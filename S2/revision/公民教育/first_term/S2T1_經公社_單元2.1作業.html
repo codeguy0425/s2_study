@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>中二公民、經濟與社會科 — 單元 2.1《跨越成長挑戰》作業</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #d1d5db;
+      --primary: #1d4ed8;
+      --primary-light: #eff6ff;
+      --success: #15803d;
+      --success-bg: #f0fdf4;
+      --danger: #b91c1c;
+      --danger-bg: #fef2f2;
+      --accent: #92400e;
+      --accent-bg: #fffbeb;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 20px 16px 64px;
+      font-family: "PingFang HK", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+    }
+
+    .container { max-width: 900px; margin: 0 auto; }
+
+    .toolbar {
+      position: sticky;
+      top: 10px;
+      z-index: 20;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+    }
+
+    .nav-links { display: flex; flex-wrap: wrap; gap: 6px; font-size: 0.85rem; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .toolbar-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    button {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      font-family: inherit;
+    }
+    button.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    button.primary:hover { background: #1e40af; }
+
+    .paper {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 32px 36px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    }
+
+    @media (max-width: 640px) { .paper { padding: 20px 16px; } }
+
+    .header { text-align: center; margin-bottom: 24px; border-bottom: 2px solid #1e3a8a; padding-bottom: 14px; }
+    .header h1 { font-size: 1.4rem; margin: 0 0 4px; color: #1e3a8a; }
+    .header .subtitle { color: var(--muted); font-size: 0.96rem; }
+
+    .unit-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #1e3a8a;
+      margin: 28px 0 12px;
+      padding: 8px 14px;
+      background: var(--primary-light);
+      border-left: 5px solid var(--primary);
+      border-radius: 0 8px 8px 0;
+    }
+
+    .part-badge {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 6px;
+      background: #e2e8f0;
+      color: #0f172a;
+      margin: 14px 0 8px;
+    }
+    .part-badge.adv { background: #fef3c7; color: #92400e; }
+
+    .q-block {
+      margin-bottom: 18px;
+      padding: 14px 16px;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      background: #fff;
+    }
+
+    .q-block.correct { border-color: #86efac; background: var(--success-bg); }
+    .q-block.wrong { border-color: #fca5a5; background: var(--danger-bg); }
+
+    .q-stem { font-weight: 600; margin-bottom: 8px; }
+
+    .options { display: grid; gap: 5px; margin-top: 6px; }
+    .option-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 5px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .option-label:hover { background: #f3f4f6; }
+    .option-label input[type="radio"] { margin-top: 5px; accent-color: var(--primary); }
+
+    .blank-input {
+      min-width: 90px;
+      width: auto;
+      border: none;
+      border-bottom: 2px solid var(--primary);
+      background: #eff6ff;
+      padding: 2px 8px;
+      font-size: 0.94rem;
+      font-family: inherit;
+      text-align: center;
+      border-radius: 4px 4px 0 0;
+    }
+    .blank-input.correct { border-bottom-color: var(--success); background: #dcfce7; color: var(--success); font-weight: 700; }
+    .blank-input.wrong { border-bottom-color: var(--danger); background: #fee2e2; color: var(--danger); }
+
+    textarea, .short-input {
+      width: 100%;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      margin-top: 6px;
+    }
+    textarea { min-height: 68px; resize: vertical; }
+
+    table { width: 100%; border-collapse: collapse; margin: 10px 0 14px; font-size: 0.94rem; }
+    th, td { border: 1px solid #9ca3af; padding: 9px 11px; vertical-align: top; }
+    th { background: #f1f5f9; font-weight: 700; text-align: center; }
+
+    .source-box {
+      border: 1.5px dashed #4b5563;
+      background: #fafafa;
+      padding: 14px 18px;
+      border-radius: 8px;
+      margin: 10px 0 16px;
+      font-size: 0.95rem;
+    }
+
+    .q-actions { margin-top: 10px; display: flex; justify-content: flex-end; }
+    .toggle-btn {
+      font-size: 0.84rem;
+      padding: 5px 12px;
+      border-radius: 6px;
+      background: #f8fafc;
+      color: var(--primary);
+      border-color: #bfdbfe;
+    }
+    .toggle-btn:hover { background: var(--primary-light); }
+
+    .feedback {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      background: var(--accent-bg);
+      border: 1px solid #fcd34d;
+      color: var(--accent);
+    }
+    .feedback.visible { display: block; }
+    .feedback.ok { background: var(--success-bg); border-color: #86efac; color: var(--success); }
+    .feedback.bad { background: var(--danger-bg); border-color: #fca5a5; color: var(--danger); }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .toolbar, .q-actions { display: none; }
+      .paper { border: none; box-shadow: none; padding: 0; }
+      .q-block { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="toolbar">
+      <div class="nav-links">
+        <a href="#sec1">一、建立豐盛人生</a>
+        <a href="#sec2">二、青少年與不良行為</a>
+        <a href="#sec3">單元複習</a>
+      </div>
+      <div class="toolbar-actions">
+        <button class="primary" onclick="showAll()">全部顯示答案</button>
+        <button onclick="hideAll()">全部隱藏答案</button>
+        <button onclick="resetForm()">重設作答</button>
+        <button onclick="window.print()">列印／儲存 PDF</button>
+      </div>
+    </div>
+
+    <div class="paper">
+      <div class="header">
+        <h1>單元 2.1《跨越成長挑戰》作業</h1>
+        <div class="subtitle">互動溫習版（每題可獨立核對／顯示參考答案）</div>
+      </div>
+
+      <!-- SECTION 1 -->
+      <div class="unit-title" id="sec1">一、建立豐盛人生</div>
+      <div class="part-badge">基礎篇</div>
+
+      <div class="q-block" data-mc="s1_q1" data-answer="C">
+        <div class="q-stem">【選擇】1. 下列哪項是均衡飲食的重點？</div>
+        <div class="options">
+          <label class="option-label"><input type="radio" name="s1_q1" value="A" /> A. 定時吃三餐</label>
+          <label class="option-label"><input type="radio" name="s1_q1" value="B" /> B. 吃新鮮的食材</label>
+          <label class="option-label"><input type="radio" name="s1_q1" value="C" /> C. 吃不同種類且適當分量的食物</label>
+          <label class="option-label"><input type="radio" name="s1_q1" value="D" /> D. 避免飲酒精類的飲料</label>
+        </div>
+        <div class="q-actions"><button type="button" class="toggle-btn" onclick="toggleMC('s1_q1', this)">核對答案</button></div>
+        <div class="feedback" id="fb-s1_q1"></div>
+      </div>
+
+      <div class="q-block" data-mc="s1_q2" data-answer="C">
+        <div class="q-stem">【選擇】2. 下列哪些行為有助保持健康的體魄？（1）每天吃適當分量的蔬果和肉類（2）打噴嚏時用手帕掩蓋口鼻（3）每天跑步 90 分鐘（4）每天睡 8 小時</div>
+        <div class="options">
+          <label class="option-label"><input type="radio" name="s1_q2" value="A" /> A. 只有（1）和（2）</label>
+          <label class="option-label"><input type="radio" name="s1_q2" value="B" /> B. 只有（3）和（4）</label>
+          <label class="option-label"><input type="radio" name="s1_q2" value="C" /> C. 只有（1）、（3）和（4）</label>
+          <label class="option-label"><input type="radio" name="s1_q2" value="D" /> D. （1）、（2）、（3）和（4）</label>
+        </div>
+        <div class="q-actions"><button type="button" class="toggle-btn" onclick="toggleMC('s1_q2', this)">核對答案</button></div>
+        <div class="feedback" id="fb-s1_q2"></div>
+      </div>
+
+      <div class="q-block" data-mc="s1_q3" data-answer="B">
+        <div class="q-stem">【選擇】3. 下列哪項<strong>不屬於</strong>「正向思想」？</div>
+        <div class="options">
+          <label class="option-label"><input type="radio" name="s1_q3" value="A" /> A. 小美喜歡接受挑戰</label>
+          <label class="option-label"><input type="radio" name="s1_q3" value="B" /> B. 小明會客觀分析事情的對與錯</label>
+          <label class="option-label"><input type="radio" name="s1_q3" value="C" /> C. 小傑相信任何困難都有解決的方法</label>
+          <label class="option-label"><input type="radio" name="s1_q3" value="D" /> D. 小蘭認為失敗是一個學習的機會</label>
+        </div>
+        <div class="q-actions"><button type="button" class="toggle-btn" onclick="toggleMC('s1_q3', this)">核對答案</button></div>
+        <div class="feedback" id="fb-s1_q3"></div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-stem">【填充】試把正確答案填寫在橫線上。</div>
+        <ol>
+          <li>健康定義是「不僅是沒有疾病或者身體不虛弱，而是指身體上、<input class="blank-input" data-ans="心理" /> 上和 <input class="blank-input" data-ans="社會" /> 適應上的完好狀態」。</li>
+          <li>青少年應進食新鮮、<input class="blank-input" data-ans="營養" /> 價值高的食物，避免高脂肪、高 <input class="blank-input" data-ans="鹽" />、高糖分的食物。</li>
+          <li>青少年應每天早晚刷牙、每天洗澡、如廁後洗手，以保持個人 <input class="blank-input" data-ans="衞生" />。</li>
+          <li>與家人、朋友多溝通，有助青少年釋放 <input class="blank-input" data-ans="壓力" />，使心情舒暢。</li>
+          <li>「正向 <input class="blank-input" data-ans="性格" />」即是培養樂觀、熱情等性格，凡事秉持正面的信念。</li>
+          <li>青少年擁有正向心理，有助他們抵抗 <input class="blank-input" data-ans="逆境" />，跨越成長的挑戰。</li>
+        </ol>
+        <div class="q-actions"><button type="button" class="toggle-btn" onclick="toggleBlanks(this)">核對答案</button></div>
+        <div class="feedback">參考答案：1. 心理（或精神）、社會；2. 營養、鹽（或鈉）；3. 衞生；4. 壓力（或情緒）；5. 性格；6. 逆境（或誘惑）。</div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-stem">【配對】實現有意義生活的方法</div>
+        <p style="font-size:0.9rem; color:var(--muted);">A. 小明通過參加科學營，發現自己對物理的興趣，決定未來要考上大學修讀物理。｜ B. 小芳知道自己善於溝通和協調，因此主動擔任班會成員，並組織了多次活動。｜ C. 偉明利用課餘時間參加義工，例如幫助清潔公園、探訪老人院等。｜ D. 畢業後，小麗與中學同學保持聯繫，定期聚會、旅行。</p>
+        <table>
+          <tbody>
+            <tr>
+              <td>勇於探索自我：<input class="blank-input" data-ans="A" /></td>
+              <td>發揮個人潛能：<input class="blank-input" data-ans="B" /></td>
+              <td>維繫人際關係：<input class="blank-input" data-ans="D" /></td>
+              <td>做有意義的事：<input class="blank-input" data-ans="C" /></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="q-actions"><button type="button" class="toggle-btn" onclick="toggleBlanks(this)">核對答案</button></div>
+        <div class="feedback">參考答案：勇於探索自我 A、發揮個人潛能 B、維繫人際關係 D、做有意義的事 C。</div>
+      </div>
+
+      <div class="part-badge adv">進階篇：青少年的體能活動</div>
+      <div class="source-box">
+        <strong>資料 A：6 至 17 歲受訪者的一周運動時數（2023 年，香港小童群益會）</strong><br />
+        • 3.5 小時以下：401 人（50.1%）<br />
+        • 3.5 至 7 小時以下：181 人（22.6%）<br />
+        • 7 小時或以上：219 人（27.3%）<br /><br />
+        <strong>資料 B（整理自香港營養學會）：</strong><br />
+        根據醫學研究，恆常運動是最有效的減壓方法。因為做運動時，身體會釋放胺多酚。這是一種天然的止痛劑，可以令人感到興奮。尤其如果我們在運動時獲得成功感後，可延續這份開心的情緒。加上，當集中精神做運動時，有助於我們忘記煩惱。
+      </div>
+
+      <div class="q-block" data-mc="s1_adv1" data-answer="D">
+        <div class="q-stem">1. 根據資料 A，以下哪一項有關兒童和青少年運動習慣的描述是正確的？</div>
+        <div class="options">
+          <label class="option-label"><input type="radio" name="s1_adv1" value="A" /> A. 接近三成的兒童和青少年花太多時間進行運動</label>
+          <label class="option-label"><input type="radio" name="s1_adv1" value="B" /> B. 接近四成的兒童和青少年花太多時間進行運動</label>
+          <label class="option-label"><input type="radio" name="s1_adv1" value="C" /> C. 接近四成的兒童和青少年有充足的運動量</label>
+          <label class="option-label"><input type="radio" name="s1_adv1" value="D" /> D. 不足三成的兒童和青少年有充足的運動量</label>
+        </div>
+        <div class="q-actions"><button type="button" class="toggle-btn" onclick="toggleMC('s1_adv1', this)">核對答案</button></div>
+        <div class="feedback" id="fb-s1_adv1"></div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-stem">2. 根據資料 B 及就你所知，指出及說明青少年恆常運動可以促進「全人健康」的兩個原因。</div>
+        <textarea placeholder="寫下你的答案……"></textarea>
+        <div class="q-actions"><button type="button" class="toggle-btn" onclick="toggleSimple(this)">顯示參考答案</button></div>
+        <div class="feedback"><strong>參考答案：</strong><br />• <strong>促進情緒健康：</strong>根據資料 B，恆常運動時身體會釋放胺多酚，令人感到興奮、獲得成功感並忘記煩惱，有助於應付日常生活的壓力與煩惱，保持情緒健康。<br />• <strong>促進生理健康：</strong>就我所知，恆常運動有助促進血液循環、強健體魄，維持身體機能運作良好，避免長時間坐着看電視或玩電子遊戲。</div>
+      </div>
+
+      <!-- SECTION 2 -->
+      <div class="unit-title" id="sec2">二、青少年與不良行為</div>
+      <div class="part-badge">基礎篇</div>
+
+      <div class="q-block" data-mc="s2_q1" data-answer="C">
+        <div class="q-stem">【選擇】1. 成癮行為通常包含以下哪三種元素？</div>
+        <div class="options">
+          <label class="option-label"><input type="radio" name="s2_q1" value="A" /> A. 生理渴求、心理渴求、耐受性</label>
+          <label class="option-label"><input type="radio" name="s2_q1" value="B" /> B. 生理渴求、神經失調、耐受性</label>
+          <label class="option-label"><input type="radio" name="s2_q1" value="C" /> C. 生理渴求、脫癮症狀、耐受性</label>
+          <label class="option-label"><input type="radio" name="s2_q1" value="D" /> D. 脫癮症狀、心理渴求、神經失調</label>
+        </div>
+        <div class="q-actions"><button type="button" class="toggle-btn" onclick="toggleMC('s2_q1', this)">核對答案</button></div>
+        <div class="feedback" id="fb-s2_q1"></div>
+      </div>
+
+      <div class="q-block" data-mc="s2_q2" data-answer="B">
+        <div class="q-stem">【選擇】2. 以下哪項<strong>不是</strong>欺凌行為的元素？</div>
+        <div class="options">
+          <label class="option-label"><input type="radio" name="s2_q2" value="A" /> A. 惡意</label>
+          <label class="option-label"><input type="radio" name="s2_q2" value="B" /> B. 特定地點</label>
+          <label class="option-label"><input type="radio" name="s2_q2" value="C" /> C. 重複發生</label>
+          <label class="option-label"><input type="radio" name="s2_q2" value="D" /> D. 權力不平衡的狀態</label>
+        </div>
+        <div class="q-actions"><button type="button" class="toggle-btn" onclick="toggleMC('s2_q2', this)">核對答案</button></div>
+        <div class="feedback" id="fb-s2_q2"></div>
+      </div>
+
+      <div class="q-block" data-mc="s2_q3" data-answer="D">
+        <div class="q-stem">【選擇】3. 以下哪些是性騷擾的形式？（1）身體接觸（2）言語騷擾（3）非言語的行為（4）以性作賄賂或要脅</div>
+        <div class="options">
+          <label class="option-label"><input type="radio" name="s2_q3" value="A" /> A. 只有（1）和（2）</label>
+          <label class="option-label"><input type="radio" name="s2_q3" value="B" /> B. 只有（2）和（4）</label>
+          <label class="option-label"><input type="radio" name="s2_q3" value="C" /> C. 只有（3）和（4）</label>
+          <label class="option-label"><input type="radio" name="s2_q3" value="D" /> D. （1）、（2）、（3）和（4）</label>
+        </div>
+        <div class="q-actions"><button type="button" class="toggle-btn" onclick="toggleMC('s2_q3', this)">核對答案</button></div>
+        <div class="feedback" id="fb-s2_q3"></div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-stem">【填充】試把正確答案填寫在橫線上。</div>
+        <ol>
+          <li>不良行為是指作出與家庭、學校或社會 <input class="blank-input" data-ans="規範" /> 或 <input class="blank-input" data-ans="紀律" /> 相對立的行為，包括欺凌、性騷擾、吸毒等。</li>
+          <li>欺凌是指一個人或 <input class="blank-input" data-ans="多" /> 人，恃勢不斷 <input class="blank-input" data-ans="刻意" /> 傷害或欺壓別人的行為。</li>
+          <li>性騷擾是指任何人向別人作出一些不受歡迎而帶有 <input class="blank-input" data-ans="性意味" /> 的冒犯行為，令對方感到不安、被侮辱、受威嚇或不被 <input class="blank-input" data-ans="尊重" />。</li>
+          <li>毒品可以影響使用者的 <input class="blank-input" data-ans="感官" /> 感覺、認知和判斷能力、意識、情緒和行為等，同時會使人產生生理及心理上的依賴，導致 <input class="blank-input" data-ans="成癮" />。</li>
+        </ol>
+        <div class="q-actions"><button type="button" class="toggle-btn" onclick="toggleBlanks(this)">核對答案</button></div>
+        <div class="feedback">參考答案：1. 規範、紀律；2. 多、刻意；3. 性意味、尊重；4. 感官、成癮。</div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-stem">【改正】正確的填「✓」；不正確的，寫出正確答案。</div>
+        <table>
+          <thead><tr><th style="width: 65%;">描述</th><th>判斷／改正</th></tr></thead>
+          <tbody>
+            <tr><td>1. 煙草含有的尼古丁會刺激中樞神經，令人上癮。</td><td><input class="short-input" placeholder="✓ 或寫出改正" /></td></tr>
+            <tr><td>2. 賭博是指以金錢下注，進行賭輸贏的遊戲，並希望從中贏得名譽。</td><td><input class="short-input" placeholder="✓ 或寫出改正" /></td></tr>
+            <tr><td>3. 網絡成癮是指個人無法克制上網的衝動，以致過度使用手機。</td><td><input class="short-input" placeholder="✓ 或寫出改正" /></td></tr>
+            <tr><td>4. 很多色情資訊歪曲性觀念，側重性慾的滿足，忽略愛、承諾與責任。</td><td><input class="short-input" placeholder="✓ 或寫出改正" /></td></tr>
+            <tr><td>5. 援交是指青少年以約會、性服務來換取金錢或精神回報。</td><td><input class="short-input" placeholder="✓ 或寫出改正" /></td></tr>
+            <tr><td>6. 裸聊是一種真實的性愛方式，指雙方透過裸體進行視像通話等方式來尋求刺激。</td><td><input class="short-input" placeholder="✓ 或寫出改正" /></td></tr>
+          </tbody>
+        </table>
+        <div class="q-actions"><button type="button" class="toggle-btn" onclick="toggleSimple(this)">顯示參考答案</button></div>
+        <div class="feedback">
+          <strong>參考答案：</strong><br />
+          1. ✓<br />
+          2. ✗（「贏得名譽」→ <strong>贏取金錢</strong>）<br />
+          3. ✓（過度使用互聯網／手機）<br />
+          4. ✓<br />
+          5. ✓<br />
+          6. ✗（「真實的性愛方式」→ <strong>虛擬的性愛方式</strong>）
+        </div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-stem">【猜一猜】以下人物在進行哪些不良行為？（A. 欺凌 B. 性騷擾 C. 吸毒 D. 吸煙 E. 賭博 F. 網絡成癮 G. 沉迷色情資訊 H. 援交 I. 裸聊）</div>
+        <table>
+          <tbody>
+            <tr><td>1. 有次在社交媒體看到聲稱可以減輕壓力的藥丸，試過一次後便想不斷服用那些藥丸。</td><td><input class="blank-input" data-ans="C" /></td></tr>
+            <tr><td>2. 線上遊戲緊張刺激，我每日都要花四至五小時玩。</td><td><input class="blank-input" data-ans="F" /></td></tr>
+            <tr><td>3. 如果我不和朋友一同欺負他，我就會像他一樣被朋友欺負。</td><td><input class="blank-input" data-ans="A" /></td></tr>
+            <tr><td>4. 為了吸引那女生注意，我每日都要拍拍她的背部。</td><td><input class="blank-input" data-ans="B" /></td></tr>
+            <tr><td>5. 與陌生異性逛街，便可以賺取金錢，真輕鬆。</td><td><input class="blank-input" data-ans="H" /></td></tr>
+            <tr><td>6. 我對異性的身體感到好奇，時常在網上搜尋異性的裸露相片。</td><td><input class="blank-input" data-ans="G" /></td></tr>
+            <tr><td>7. 我用一支電子裝置，吸入不同水果的氣味。</td><td><input class="blank-input" data-ans="D" /></td></tr>
+            <tr><td>8. 反正在網上的人都不認識我，與別人赤裸地進行視像通話並不會有問題。</td><td><input class="blank-input" data-ans="I" /></td></tr>
+            <tr><td>9. 父母曾幫我購買六合彩，那次後我每個月都會花零用錢讓家人幫我買六合彩。</td><td><input class="blank-input" data-ans="E" /></td></tr>
+          </tbody>
+        </table>
+        <div class="q-actions"><button type="button" class="toggle-btn" onclick="toggleBlanks(this)">核對答案</button></div>
+        <div class="feedback">參考答案：1. C、2. F、3. A、4. B、5. H、6. G、7. D、8. I、9. E。</div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-stem">【填表】不良行為的影響</div>
+        <table>
+          <thead><tr><th style="width: 18%;">不良行為</th><th>影響</th></tr></thead>
+          <tbody>
+            <tr>
+              <td style="text-align:center;">吸煙</td>
+              <td>• 引致多種呼吸系統及 <input class="blank-input" data-ans="心血管" /> 疾病，例如支氣管炎、心臟病等。<br />• 皮膚變得暗啞和粗糙，容易出現 <input class="blank-input" data-ans="皺紋" />；指甲和牙齒變 <input class="blank-input" data-ans="黃" />。</td>
+            </tr>
+            <tr>
+              <td style="text-align:center;">賭博</td>
+              <td>• 若賭博成癮，在輸錢後亦不斷下注賭博，會造成嚴重 <input class="blank-input" data-ans="負債" />。<br />• 如果青少年以偷竊等方式取得金錢來賭博，會犯下 <input class="blank-input" data-ans="刑事" /> 罪行。</td>
+            </tr>
+            <tr>
+              <td style="text-align:center;">網絡成癮</td>
+              <td>• 導致體能活動減少，造成 <input class="blank-input" data-ans="肥胖" /> 問題，增加患上慢性病的風險。<br />• 當對網絡產生依賴，如無法上網便會產生煩躁不安等 <input class="blank-input" data-ans="脫癮" /> 症狀。</td>
+            </tr>
+            <tr>
+              <td style="text-align:center;">沉迷色情資訊</td>
+              <td>• 色情資訊提供的資訊往往 <input class="blank-input" data-ans="誇張" />、失實，青少年容易受到誤導，建構錯誤的 <input class="blank-input" data-ans="性觀念" />。</td>
+            </tr>
+            <tr>
+              <td style="text-align:center;">援交</td>
+              <td>• 參與援交會增加感染 <input class="blank-input" data-ans="性病" /> 的風險，若意外 <input class="blank-input" data-ans="懷孕" /> 而要墮胎，更會嚴重損害身體健康。<br />• 扭曲兩性關係的觀念，以為約會關係只建基於 <input class="blank-input" data-ans="性" /> 或金錢之上。</td>
+            </tr>
+            <tr>
+              <td style="text-align:center;">裸聊</td>
+              <td>• 在裸聊時被拍下裸照或短片，可能遭到騙徒的要脅和 <input class="blank-input" data-ans="勒索" />。<br />• 青少年擔心裸露照片被 <input class="blank-input" data-ans="公開" />，可能產生焦慮等情緒。</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="q-actions"><button type="button" class="toggle-btn" onclick="toggleBlanks(this)">核對答案</button></div>
+        <div class="feedback">參考答案：吸煙（心血管、皺紋、黃）；賭博（負債、刑事）；網絡成癮（肥胖、脫癮）；沉迷色情資訊（誇張、性觀念）；援交（性病、懷孕、性）；裸聊（勒索、公開）。</div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-stem">【圖片及問答】電腦屏幕上出現「👎」、「#* & %!」、嘲笑及憤怒表情符號，一名男童抱膝哭泣。</div>
+        <p><strong>1. 圖中人物正受到哪種形式的欺凌？試根據圖片，描述這種欺凌的特點。</strong></p>
+        <textarea placeholder="寫下你的答案……"></textarea>
+        <p><strong>2. 欺凌對於圖中人物會造成哪些影響？</strong></p>
+        <textarea placeholder="寫下你的答案……"></textarea>
+        <p><strong>3. 【問答】青少年掌握拒絕技巧對預防不良行為有甚麼幫助？</strong></p>
+        <textarea placeholder="寫下你的答案……"></textarea>
+        <div class="q-actions"><button type="button" class="toggle-btn" onclick="toggleSimple(this)">顯示參考答案</button></div>
+        <div class="feedback">
+          <strong>參考答案：</strong><br />
+          1. <strong>網絡欺凌</strong>。欺凌者透過互聯網／電子裝置（如電腦）發出辱罵字句（#* & %!）、負評（👎）及嘲笑、憤怒的表情符號攻擊受害者，具有匿名、傳播快及不受時間地點限制的特點。<br />
+          2. 令受害者感到孤立無援、傷心難過、產生焦慮及負面情緒，甚至損害社交發展及精神健康。<br />
+          3. 青少年染上不良行為多出於好奇心或受朋輩、傳媒影響。掌握「NOT」拒絕技巧（No 不要、Off 立即離開、Tell 告訴可信任的人）有助青少年勇敢表明立場、堅持原則並遠離高風險環境，從而有效預防不良行為。
+        </div>
+      </div>
+
+      <div class="part-badge adv">進階篇：抗毒輔導</div>
+      <div class="source-box">
+        <strong>整理自香港青年協會青年違法防治中心 2024 年 3 月 20 日的文章：</strong><br />
+        青年違法防治中心在 2019 年推行一項輔導計劃，透過幫助青年探索人生意義、處理人際關係和建立正向態度，提升他們的抗毒意識。部分個案取得理想成果。例如阿明曾經為了吸毒而債台高築，眾叛親離，並出現嚴重幻覺、自殘行為。後來阿明參加輔導計劃，社工協助他訂立戒毒目標，並幫助他意識到建立穩定人際關係及得到他人認同的重要性。最後，阿明成功戒毒，改善了與母親及女友的關係和找到穩定工作。
+      </div>
+
+      <div class="q-block">
+        <div class="q-stem">1. 資料中的計劃是以甚麼方法預防青少年吸毒？</div>
+        <textarea placeholder="寫下你的答案……"></textarea>
+        <div class="q-actions"><button type="button" class="toggle-btn" onclick="toggleSimple(this)">顯示參考答案</button></div>
+        <div class="feedback"><strong>參考答案：</strong>透過「裝備自己」，幫助青年探索人生意義、處理人際關係和建立正向態度（如訂立戒毒目標、意識到建立穩定人際關係及得到他人認同的重要性），提升他們的抗毒意識。</div>
+      </div>
+
+      <div class="q-block" data-mc="s2_adv2" data-answer="B">
+        <div class="q-stem">2. 根據資料，以下哪些是吸毒為阿明帶來的負面影響？</div>
+        <div class="options">
+          <label class="option-label"><input type="radio" name="s2_adv2" value="A" /> A. 出現尿頻</label>
+          <label class="option-label"><input type="radio" name="s2_adv2" value="B" /> B. 患上精神病</label>
+          <label class="option-label"><input type="radio" name="s2_adv2" value="C" /> C. 脾氣變得暴躁</label>
+          <label class="option-label"><input type="radio" name="s2_adv2" value="D" /> D. 患上愛滋病</label>
+        </div>
+        <div class="q-actions"><button type="button" class="toggle-btn" onclick="toggleMC('s2_adv2', this)">核對答案</button></div>
+        <div class="feedback" id="fb-s2_adv2"></div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-stem">3. 試從兩方面指出資料中的計劃服務如何協助吸毒人士重回正軌，並加以說明。</div>
+        <textarea placeholder="寫下你的答案……"></textarea>
+        <div class="q-actions"><button type="button" class="toggle-btn" onclick="toggleSimple(this)">顯示參考答案</button></div>
+        <div class="feedback"><strong>參考答案：</strong>首先，輔導計劃可以協助吸毒人士<strong>建立目標</strong>。根據資料，阿明在社工輔導下訂立戒毒目標，從而成功戒毒。其次，輔導計劃可以協助吸毒人士<strong>建立正確價值觀</strong>。根據資料，阿明經輔導了解到建立穩定人際關係和得到他人認同的重要性，改善了與母親及女友的關係並找到穩定工作，有助重投社會。</div>
+      </div>
+
+      <!-- SECTION 3: UNIT REVIEW -->
+      <div class="unit-title" id="sec3">單元複習</div>
+      <div class="q-block">
+        <div class="q-stem">【填表】全人健康的四個層面</div>
+        <table>
+          <thead><tr><th style="width: 24%;">層面</th><th>說明</th></tr></thead>
+          <tbody>
+            <tr><td style="text-align:center;">生理健康</td><td>身體 <input class="blank-input" data-ans="機能" /> 運作良好。</td></tr>
+            <tr><td style="text-align:center;"><input class="blank-input" data-ans="心智" /> 健康</td><td>有能力記憶、<input class="blank-input" data-ans="推理" />、分析及作出合理的決定。</td></tr>
+            <tr><td style="text-align:center;">情緒健康</td><td>有能力分辨、<input class="blank-input" data-ans="表達" /> 及管理情緒，以及應付日常生活的 <input class="blank-input" data-ans="壓力" /> 和擔憂。</td></tr>
+            <tr><td style="text-align:center;"><input class="blank-input" data-ans="社交" /> 健康</td><td>能有效地與人溝通，建立及維繫良好的人際關係。</td></tr>
+          </tbody>
+        </table>
+        <div class="q-actions"><button type="button" class="toggle-btn" onclick="toggleBlanks(this)">核對答案</button></div>
+        <div class="feedback">參考答案：生理（機能）；心智（心智、推理）；情緒（表達、壓力）；社交（社交）。</div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-stem">【配對】A. 欺凌 B. 性騷擾 C. 吸毒 D. 吸煙 E. 賭博 F. 網絡成癮 G. 沉迷色情資訊 H. 援交 I. 裸聊</div>
+        <table>
+          <thead><tr><th style="width: 20%;">英文代號</th><th>相關內容</th></tr></thead>
+          <tbody>
+            <tr><td><input class="blank-input" data-ans="H" /></td><td>這行為有機會觸犯唆使他人作不道德行為等罪行。</td></tr>
+            <tr><td><input class="blank-input" data-ans="D" /></td><td>一些傳媒將這行為塑造成「成熟」、「有魅力」的表現。</td></tr>
+            <tr><td><input class="blank-input" data-ans="F" /></td><td>部分人為了在虛擬世界尋求成就感，而染上這不良行為。</td></tr>
+            <tr><td><input class="blank-input" data-ans="I" /></td><td>互聯網的匿名特性使青少年以為裸露影像不會被公開，而作出這行為。</td></tr>
+            <tr><td><input class="blank-input" data-ans="B" /></td><td>青少年可能缺乏對這行為的認識，因此不當地接觸他人身體。</td></tr>
+            <tr><td><input class="blank-input" data-ans="C" /></td><td>有些人進行這行為時會與他人共用針筒，以致增加感染愛滋病等傳染病的風險。</td></tr>
+            <tr><td><input class="blank-input" data-ans="G" /></td><td>青少年進行這行為時，可能會吸收到錯誤的性觀念。</td></tr>
+            <tr><td><input class="blank-input" data-ans="E" /></td><td>有些機構會以收益用作慈善用途來吸引別人參與這種行為。</td></tr>
+            <tr><td><input class="blank-input" data-ans="A" /></td><td>有些青少年可能因遭受父母體罰，而以為武力可以解決問題，從而作出這種行為。</td></tr>
+          </tbody>
+        </table>
+        <div class="q-actions"><button type="button" class="toggle-btn" onclick="toggleBlanks(this)">核對答案</button></div>
+        <div class="feedback">參考答案：H、D、F、I、B、C、G、E、A。</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function toggleMC(name, btn) {
+      const qEl = document.querySelector(`.q-block[data-mc="${name}"]`);
+      const fb = document.getElementById(`fb-${name}`);
+      if (fb.classList.contains('visible')) {
+        qEl.classList.remove('correct', 'wrong');
+        fb.classList.remove('ok', 'bad', 'visible');
+        btn.textContent = '核對答案';
+        return;
+      }
+      const correct = qEl.dataset.answer;
+      const selected = qEl.querySelector(`input[name="${name}"]:checked`);
+      qEl.classList.remove('correct', 'wrong');
+      fb.classList.remove('ok', 'bad');
+      if (selected && selected.value === correct) {
+        qEl.classList.add('correct');
+        fb.classList.add('ok', 'visible');
+        fb.textContent = `✓ 正確！答案是 ${correct}。`;
+      } else {
+        qEl.classList.add('wrong');
+        fb.classList.add('bad', 'visible');
+        fb.textContent = selected
+          ? `✗ 不正確（你的選擇：${selected.value}）。正確答案是 ${correct}。`
+          : `尚未作答。正確答案是 ${correct}。`;
+      }
+      btn.textContent = '隱藏答案';
+    }
+
+    function toggleBlanks(btn) {
+      const block = btn.closest('.q-block');
+      const fb = block.querySelector('.feedback');
+      const inputs = block.querySelectorAll('.blank-input');
+      if (fb.classList.contains('visible')) {
+        inputs.forEach((inp) => inp.classList.remove('correct', 'wrong'));
+        fb.classList.remove('visible');
+        btn.textContent = '核對答案';
+        return;
+      }
+      inputs.forEach((inp) => {
+        inp.classList.remove('correct', 'wrong');
+        const val = inp.value.trim();
+        if (val === inp.dataset.ans) {
+          inp.classList.add('correct');
+        } else {
+          inp.classList.add('wrong');
+        }
+      });
+      fb.classList.add('visible');
+      btn.textContent = '隱藏答案';
+    }
+
+    function toggleSimple(btn) {
+      const block = btn.closest('.q-block');
+      const fb = block.querySelector('.feedback');
+      const isVisible = fb.classList.toggle('visible');
+      btn.textContent = isVisible ? '隱藏參考答案' : '顯示參考答案';
+    }
+
+    function showAll() {
+      document.querySelectorAll('.q-block[data-mc]').forEach((qEl) => {
+        const fb = document.getElementById(`fb-${qEl.dataset.mc}`);
+        if (!fb.classList.contains('visible')) toggleMC(qEl.dataset.mc, qEl.querySelector('.toggle-btn'));
+      });
+      document.querySelectorAll('.q-block:not([data-mc])').forEach((block) => {
+        const fb = block.querySelector('.feedback');
+        const btn = block.querySelector('.toggle-btn');
+        if (fb && !fb.classList.contains('visible')) btn.click();
+      });
+    }
+
+    function hideAll() {
+      document.querySelectorAll('.q-block[data-mc]').forEach((qEl) => {
+        const fb = document.getElementById(`fb-${qEl.dataset.mc}`);
+        if (fb.classList.contains('visible')) toggleMC(qEl.dataset.mc, qEl.querySelector('.toggle-btn'));
+      });
+      document.querySelectorAll('.q-block:not([data-mc])').forEach((block) => {
+        const fb = block.querySelector('.feedback');
+        const btn = block.querySelector('.toggle-btn');
+        if (fb && fb.classList.contains('visible')) btn.click();
+      });
+    }
+
+    function resetForm() {
+      document.querySelectorAll('input[type="radio"]').forEach((r) => (r.checked = false));
+      document.querySelectorAll('input:not([type="radio"]), textarea').forEach((el) => {
+        el.value = '';
+        el.classList.remove('correct', 'wrong');
+      });
+      hideAll();
+    }
+  </script>
+</body>
+</html>

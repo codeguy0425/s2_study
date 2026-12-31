@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>中二公民、經濟與社會科 — 第一學期考試精讀筆記</title>
+  <style>
+    :root {
+      --bg: #f3f6fb;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #d1d5db;
+      --primary: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --teal: #0f766e;
+      --teal-soft: #f0fdfa;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --rose: #be123c;
+      --rose-soft: #fff1f2;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 20px 16px 64px;
+      font-family: "PingFang HK", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .toolbar {
+      position: sticky;
+      top: 10px;
+      z-index: 30;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.88rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .nav-links a:hover {
+      background: #dbeafe;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    button {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      font-family: inherit;
+    }
+
+    button.primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    button.primary:hover {
+      background: #1e40af;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a, #1d4ed8);
+      color: #fff;
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-bottom: 22px;
+      box-shadow: 0 6px 18px rgba(29, 78, 216, 0.18);
+    }
+
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: 1.55rem;
+    }
+
+    .hero p {
+      margin: 4px 0;
+      opacity: 0.92;
+      font-size: 0.96rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px 28px;
+      margin-bottom: 22px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    }
+
+    @media (max-width: 640px) {
+      .card, .hero {
+        padding: 18px 16px;
+      }
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: 1.25rem;
+      color: #1e3a8a;
+      border-bottom: 2px solid #dbeafe;
+      padding-bottom: 6px;
+    }
+
+    h3 {
+      margin: 20px 0 10px;
+      font-size: 1.06rem;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .badge.hot {
+      background: var(--rose-soft);
+      color: var(--rose);
+    }
+
+    .callout {
+      border-left: 4px solid var(--primary);
+      background: var(--primary-soft);
+      padding: 12px 16px;
+      border-radius: 0 8px 8px 0;
+      margin: 12px 0;
+      font-size: 0.95rem;
+    }
+
+    .callout.warn {
+      border-left-color: var(--amber);
+      background: var(--amber-soft);
+    }
+
+    .callout.tip {
+      border-left-color: var(--teal);
+      background: var(--teal-soft);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 18px;
+      font-size: 0.94rem;
+    }
+
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 9px 12px;
+      vertical-align: top;
+      text-align: left;
+    }
+
+    th {
+      background: #f1f5f9;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    ul, ol {
+      margin: 6px 0 12px;
+      padding-left: 22px;
+    }
+
+    li {
+      margin-bottom: 4px;
+    }
+
+    /* Memory cloze keywords */
+    .kw {
+      font-weight: 700;
+      color: #1d4ed8;
+      background: #eff6ff;
+      padding: 1px 5px;
+      border-radius: 4px;
+      border-bottom: 1.5px solid #93c5fd;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    body.cloze-mode .kw {
+      color: transparent;
+      background: #dbeafe;
+      border-bottom-color: #1d4ed8;
+      user-select: none;
+    }
+
+    body.cloze-mode .kw.revealed {
+      color: #15803d;
+      background: #dcfce7;
+      border-bottom-color: #15803d;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    @media (max-width: 700px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .mini-box {
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px 14px;
+      background: #f8fafc;
+    }
+
+    .mini-box h4 {
+      margin: 0 0 6px;
+      font-size: 0.98rem;
+      color: #1e3a8a;
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        padding: 0;
+      }
+      .toolbar {
+        display: none;
+      }
+      .card, .hero {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="toolbar">
+      <div class="nav-links">
+        <a href="#exam-info">考試攻略</a>
+        <a href="#unit21">單元 2.1 跨越成長挑戰</a>
+        <a href="#unit22">單元 2.2 香港特區的管治</a>
+        <a href="#skills">答題技巧</a>
+      </div>
+      <div class="toolbar-actions">
+        <button class="primary" id="clozeBtn" onclick="toggleCloze()">開啟背誦遮罩（考自己）</button>
+        <button onclick="window.print()">列印／儲存 PDF</button>
+      </div>
+    </div>
+
+    <div class="hero">
+      <h1>中二公民、經濟與社會科 — 第一學期考試精讀筆記</h1>
+      <p>涵蓋範圍：單元 2.1《跨越成長挑戰》（P.1–56）及 單元 2.2《香港特區的管治》（P.1–49），連工作紙及作業重點</p>
+      <p style="font-size: 0.88rem; opacity: 0.85;">💡 提示：點擊右上角「開啟背誦遮罩」可隱藏所有<span style="background: rgba(255,255,255,0.2); padding: 1px 6px; border-radius: 4px;">藍字重點詞語</span>，再逐個點擊核對記憶！</p>
+    </div>
+
+    <!-- Section 0: Exam Scope & Tips -->
+    <div class="card" id="exam-info">
+      <h2>零、考試範圍、形式與注意事項</h2>
+      <div class="grid-2">
+        <div class="mini-box">
+          <h4>考試形式及分數（50 分鐘，滿分 60 分）</h4>
+          <ul>
+            <li><strong>選擇題</strong>：10 分</li>
+            <li><strong>填表題／填充題</strong>：14 分</li>
+            <li><strong>資料題／短答題</strong>：36 分</li>
+            <li><strong>挑戰題</strong>：4 分（額外加分／挑戰）</li>
+          </ul>
+        </div>
+        <div class="mini-box">
+          <h4>四大應試提醒</h4>
+          <ul>
+            <li>選擇題小心字眼陷阱（如「只有」、「不正確」）。</li>
+            <li>短答題必須用<strong>完整句子</strong>作答，並<strong>解釋清楚</strong>。</li>
+            <li>切勿使用代名詞（如「他」、「她」、「它」），須寫出具體人物或對象。</li>
+            <li>資料題必須<strong>根據資料</strong>作答並<strong>引用資料內容</strong>支持論點。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Unit 2.1 -->
+    <div class="card" id="unit21">
+      <h2>單元 2.1《跨越成長挑戰》精讀</h2>
+
+      <h3>1. 全人健康的概念 <span class="badge hot">必考填表</span></h3>
+      <p>全人健康包含四個互相影響的層面：</p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 22%;">層面</th>
+            <th>定義</th>
+            <th style="width: 34%;">實踐方法例子</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>生理健康</strong></td>
+            <td><span class="kw">身體機能</span>運作良好。</td>
+            <td>均衡飲食、適量運動、充足睡眠、注重個人衞生。</td>
+          </tr>
+          <tr>
+            <td><strong>心智健康</strong></td>
+            <td>有能力<span class="kw">記憶</span>、推理、分析及作出合理的<span class="kw">決定</span>。</td>
+            <td>閱讀、思考問題、保持學習好奇心。</td>
+          </tr>
+          <tr>
+            <td><strong>情緒健康</strong></td>
+            <td>能管理<span class="kw">情緒</span>，及應付<span class="kw">壓力</span>和擔憂。</td>
+            <td>適當放鬆、向人傾訴、正面排解壓力。</td>
+          </tr>
+          <tr>
+            <td><strong>社交健康</strong></td>
+            <td>能與人<span class="kw">溝通</span>，建立及維繫良好的<span class="kw">人際關係</span>。</td>
+            <td>尊重他人、主動關心親友、參與群體活動。</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>2. 培養正向心理 <span class="badge hot">必考填表</span></h3>
+      <p>正向心理包括「<span class="kw">正向思想</span>」和「<span class="kw">正向性格</span>」，能幫助青少年以積極樂觀的態度克服挫折。</p>
+      <div class="grid-2">
+        <div class="mini-box">
+          <h4>正向思想</h4>
+          <p><strong>定義：</strong>將自己的思想導向「<span class="kw">正面</span>」的方向。</p>
+          <ul>
+            <li>選擇從<span class="kw">光明的一面</span>去觀察事物；</li>
+            <li>喜歡自己及其他人，對周圍的人及事抱持<span class="kw">熱誠</span>及興趣；</li>
+            <li>少<span class="kw">憂慮</span>，多享受；</li>
+            <li>刻意選擇開心而非不如意；</li>
+            <li>讓腦子充滿着好的一面而非愁雲慘霧。</li>
+          </ul>
+        </div>
+        <div class="mini-box">
+          <h4>正向性格的特徵（八大特質）</h4>
+          <ul>
+            <li><span class="kw">樂觀</span>、<span class="kw">熱情</span></li>
+            <li><span class="kw">信念</span>、<span class="kw">正直</span></li>
+            <li><span class="kw">勇氣</span>、<span class="kw">信心</span></li>
+            <li><span class="kw">決心</span>、<span class="kw">耐心</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>3. 青少年不良行為：定義、類別與影響</h3>
+      <div class="callout">
+        <strong>不良行為的定義：</strong>作出與<span class="kw">家庭</span>、<span class="kw">學校</span>或<span class="kw">社會規範或紀律</span>相違背的行為。<br />
+        其中一些屬於<span class="kw">成癮行為</span>（例如：吸煙、賭博、上網）。
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 18%;">不良行為</th>
+            <th style="width: 38%;">常見成因／特徵</th>
+            <th style="width: 44%;">主要影響／相關法例</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>欺凌</strong></td>
+            <td>身體欺凌、言語欺凌、社交欺凌（排斥／孤立）、網絡欺凌；出於炫耀權力、朋輩影響。</td>
+            <td>受害者出現心理創傷、恐懼上學；欺凌者可能觸犯襲擊、刑事恐嚇等罪行。</td>
+          </tr>
+          <tr>
+            <td><strong>性騷擾</strong> <span class="badge hot">重點</span></td>
+            <td><strong>類別：</strong><span class="kw">言語騷擾</span>（如表達愛意並要求性行為、發放猥褻訊息）、<span class="kw">身體接觸</span>（如拉扯胸圍帶、扯頭髮）、視覺騷擾。</td>
+            <td>
+              <strong>法例：</strong>違反《<span class="kw">性別歧視條例</span>》。<br />
+              <strong>心理影響：</strong>造成<span class="kw">精神損傷</span>、<span class="kw">生理傷害</span>（緊張、抑鬱症症狀、體重下降）。<br />
+              <strong>社交影響：</strong><span class="kw">損害人際關係</span>（對異性失去信任、遭孤立）。
+            </td>
+          </tr>
+          <tr>
+            <td><strong>賭博</strong></td>
+            <td>受朋輩或媒體影響、想「賺快錢」、心存僥倖。</td>
+            <td>導致<span class="kw">入不敷支</span>、常向朋友借錢或欠債，影響學業及家庭關係。</td>
+          </tr>
+          <tr>
+            <td><strong>援交</strong></td>
+            <td>受物質誘惑（突然化妝、配戴名牌飾物）、經常使用<span class="kw">交友應用程式</span>。</td>
+            <td>人身安全受威脅、染上性病風險、產生心理陰影及觸犯法例。</td>
+          </tr>
+          <tr>
+            <td><strong>裸聊</strong></td>
+            <td>滿足好奇心、誤信網上匿名安全、資訊科技普及。</td>
+            <td>
+              <strong>裸聊勒索三部曲：</strong><br />
+              1. <span class="kw">偷拍裸露影片</span> → 2. <span class="kw">偷取通訊錄資料</span> → 3. <span class="kw">進行金錢勒索</span>。<br />
+              導致網絡安全風險、焦慮驚恐等負面情緒、妨礙社交發展。
+            </td>
+          </tr>
+          <tr>
+            <td><strong>吸煙／吸毒／沉迷色情資訊／網絡成癮</strong></td>
+            <td>好奇心、減壓方式不當、受朋輩慫恿、缺乏自制力。</td>
+            <td>損害生理及精神健康、成癮難以戒除、影響學業及前途；吸毒及管有毒品屬嚴重刑事罪行。</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>4. 預防不良行為及重回正軌的方法</h3>
+      <ul>
+        <li><strong>裝備自己（五方面）：</strong>學習正確知識、掌握生活技能、審慎擇友（遠離損友）、培養健康生活方式、建立正確價值觀。</li>
+        <li><strong>「NOT」拒絕技巧 <span class="badge hot">必考</span>：</strong>
+          <ol>
+            <li><strong><span class="kw">No — 不要</span>：</strong>面對引誘，勇敢表明立場，以確定的語氣和言詞拒絕。</li>
+            <li><strong><span class="kw">Off — 立即離開</span>：</strong>不宜高估個人抵抗誘惑的能力，盡快離開高風險環境。</li>
+            <li><strong><span class="kw">Tell — 告訴可信任的人</span>：</strong>把擔憂及問題跟可信任的人（<span class="kw">父母</span>、<span class="kw">師長</span>或<span class="kw">社工</span>）傾訴，獲得協助及輔導。</li>
+          </ol>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Unit 2.2 -->
+    <div class="card" id="unit22">
+      <h2>單元 2.2《香港特區的管治》精讀</h2>
+
+      <h3>1. 國家、中央與地方、單一制</h3>
+      <ul>
+        <li><strong>國家主權：</strong>國家對內擁有最高權力，對外獨立自主。</li>
+        <li><strong>國家的結構形式：</strong>中國是<span class="kw">單一制</span>國家，只有一部《憲法》、一個中央人民政府；地方行政區域（包括特別行政區）的權力來自<span class="kw">中央授權</span>。</li>
+      </ul>
+
+      <h3>2. 香港特區的憲制基礎與「一國兩制」 <span class="badge hot">必考</span></h3>
+      <div class="callout">
+        <strong>憲制基礎：</strong>《<span class="kw">中華人民共和國憲法</span>》（《憲法》）和《<span class="kw">中華人民共和國香港特別行政區基本法</span>》（《基本法》）共同構成香港特區的憲制基礎。<br />
+        • 《憲法》是國家的根本大法（母法），全國人大根據《憲法》第 31 條設立香港特區並制定《基本法》。
+      </div>
+      <ul>
+        <li><strong>「一國兩制」：</strong>「<span class="kw">一國</span>」是實行「<span class="kw">兩制</span>」的前提和基礎。國家主體實行社會主義制度，香港保持原有的<span class="kw">資本主義制度</span>和生活方式，50 年不變。</li>
+      </ul>
+
+      <h3>3. 中央全面管治權 vs 香港特區高度自治權 <span class="badge hot">常考選擇/短答</span></h3>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 50%;">中央直接行使的權力</th>
+            <th style="width: 50%;">香港特區享有的高度自治權（中央授權）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <ul>
+                <li><span class="kw">設立香港特區</span>及其制度；</li>
+                <li><span class="kw">組建政權機關</span>（任命行政長官及主要官員）；</li>
+                <li>負責<span class="kw">外交</span>和<span class="kw">防務</span>（派駐<span class="kw">中國人民解放軍</span>負責香港防務）；</li>
+                <li><span class="kw">解釋</span>及<span class="kw">修改</span>《基本法》（全國人大常委會解釋；全國人大修改）；</li>
+                <li>審查香港特區制定的法律（須向<span class="kw">全國人大常委會</span>備案）；</li>
+                <li>決定香港特區進入緊急狀態。</li>
+              </ul>
+            </td>
+            <td>
+              <ul>
+                <li><strong>行政管理權</strong>：自行處理特區行政事務；</li>
+                <li><strong>立法權</strong>：立法會制定、修改和廢除法律（須報全國人大常委會備案）；</li>
+                <li><strong>獨立的司法權和終審權</strong>：法院獨立審判，不受任何干涉；終審權屬於香港特區<span class="kw">終審法院</span>。</li>
+              </ul>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>4. 香港特區的政治體制（行政主導）</h3>
+      <p>香港特區實行以<span class="kw">行政長官</span>為核心的<span class="kw">行政主導</span>制，行政與立法既相互制衡又相互配合，司法獨立。</p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 24%;">機構／職位</th>
+            <th>主要職責與產生方式</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>行政長官</strong></td>
+            <td>
+              • 「雙首長」：既是<span class="kw">香港特區</span>首長，也是<span class="kw">特區政府</span>首長。<br />
+              • 「雙負責」：向<span class="kw">中央人民政府</span>和<span class="kw">香港特區</span>負責。<br />
+              • 由選舉委員會選出，中央人民政府<span class="kw">任命</span>。
+            </td>
+          </tr>
+          <tr>
+            <td><strong>行政機關（特區政府）</strong></td>
+            <td>設政務司、財政司、律政司及各決策局和部門；主要官員由行政長官提名並報請中央人民政府任命。負責制定並執行政策、編制財政預算及提出法案。</td>
+          </tr>
+          <tr>
+            <td><strong>行政會議</strong></td>
+            <td>協助行政長官決策的機構。</td>
+          </tr>
+          <tr>
+            <td><strong>立法機關（立法會）</strong></td>
+            <td>制定、修改和廢除法律；審核、通過財政預算；批准稅收和公共開支；對政府工作提出質詢（監察政府）。</td>
+          </tr>
+          <tr>
+            <td><strong>司法機關（各級法院）</strong></td>
+            <td>獨立行使審判權，不受任何干涉；<span class="kw">終審法院</span>享有終審權。</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>5. 維護國家安全 &amp; 居民的權利與義務</h3>
+      <div class="grid-2">
+        <div class="mini-box">
+          <h4>維護國家安全</h4>
+          <ul>
+            <li>《<span class="kw">香港國安法</span>》四類罪行：
+              <ol>
+                <li><span class="kw">分裂國家罪</span></li>
+                <li><span class="kw">顛覆國家政權罪</span></li>
+                <li><span class="kw">恐怖活動罪</span></li>
+                <li><span class="kw">勾結外國或境外勢力危害國家安全罪</span></li>
+              </ol>
+            </li>
+            <li>《<span class="kw">維護國家安全條例</span>》（履行《基本法》第 23 條憲制責任）。</li>
+            <li>維護國家安全是每一位香港居民的責任。</li>
+          </ul>
+        </div>
+        <div class="mini-box">
+          <h4>居民的權利與義務</h4>
+          <ul>
+            <li><strong>基本權利：</strong>法律面前一律平等、選舉權與被選舉權、言論/新聞/出版/集會自由、宗教信仰自由、人身自由等。</li>
+            <li><strong>重要原則：</strong>權利並非絕對，行使時須受<span class="kw">法律的合理限制</span>（不得損害國家安全、公共秩序或他人權利）。</li>
+            <li><strong>基本義務：</strong>遵守香港特區實行的<span class="kw">法律</span>、維護國家安全、統一和領土完整。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Answering Skills -->
+    <div class="card" id="skills">
+      <h2>三、資料題與短答題高分框架</h2>
+      <div class="callout tip">
+        <strong>資料題「兩步曲」作答法（參考測驗一評分標準）：</strong><br />
+        1. <strong>點出概念／行為／影響</strong>（1 分）：先用教科書準確詞語寫出答案（例如：「言語騷擾」、「精神損傷」）。<br />
+        2. <strong>根據資料說明</strong>（2 分）：寫「根據資料，……」並直接引用資料中的具體事例或數據（例如：「男生不斷發放猥褻訊息，令女生感到冒犯」）。
+      </div>
+      <div class="callout warn">
+        <strong>避坑清單（考試注意事項）：</strong>
+        <ul>
+          <li>❌ 不可寫「他／她／它」 → ✅ 寫明「涉案男生」、「受害女生」、「中央人民政府」。</li>
+          <li>❌ 不可只寫詞語不寫句子 → ✅ 每題用完整句子寫清楚因果關係。</li>
+          <li>❌ 挑戰題不要留空 → ✅ 按「做法（1 分）＋ 對身心健康的具體好處說明（2 分）」作答。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function toggleCloze() {
+      const isCloze = document.body.classList.toggle('cloze-mode');
+      const btn = document.getElementById('clozeBtn');
+      btn.textContent = isCloze ? '關閉背誦遮罩（顯示全部）' : '開啟背誦遮罩（考自己）';
+      document.querySelectorAll('.kw').forEach((el) => el.classList.remove('revealed'));
+    }
+
+    document.querySelectorAll('.kw').forEach((el) => {
+      el.addEventListener('click', () => {
+        if (document.body.classList.contains('cloze-mode')) {
+          el.classList.toggle('revealed');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
