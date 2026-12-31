@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>S.2 History — The Big Story Timeline (Topic 5)</title>
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --surface: #ffffff;
+      --text: #1e2433;
+      --muted: #5c667a;
+      --border: #e2e6f0;
+      --medieval: #64748b;
+      --u1: #7048e8;   /* Renaissance */
+      --u2: #d9480f;   /* Reformation */
+      --u3: #0c8599;   /* Age of Reason */
+      --u4: #2b8a3e;   /* Industrial Revolution */
+      --radius: 14px;
+      --shadow: 0 4px 16px rgba(20, 30, 58, 0.06);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang HK", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+
+    header {
+      background: linear-gradient(135deg, #1f3a5f 0%, #3b5bdb 55%, #7048e8 100%);
+      color: #fff;
+      padding: 30px 20px 26px;
+    }
+    h1 { margin: 0 0 6px; font-size: 1.7rem; letter-spacing: -0.02em; }
+    .subtitle { margin: 0; opacity: 0.92; font-size: 0.98rem; }
+    .bigline {
+      margin-top: 16px; background: rgba(255,255,255,0.14);
+      border-radius: 12px; padding: 12px 16px; font-size: 1.02rem;
+      backdrop-filter: blur(4px);
+    }
+    .bigline b { color: #ffe066; }
+
+    main { padding: 26px 0 70px; }
+
+    /* ===== The Chain (horizontal flow) ===== */
+    .chain {
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch;
+      margin: 18px 0 8px;
+    }
+    .chain-node {
+      flex: 1; min-width: 128px; border-radius: 12px; color: #fff;
+      padding: 10px 12px; text-align: center; position: relative;
+    }
+    .chain-node .verb { font-size: 1.25rem; font-weight: 800; display: block; }
+    .chain-node .era { font-size: 0.78rem; opacity: 0.92; display: block; margin-top: 2px; }
+    .chain-arrow { align-self: center; font-size: 1.3rem; color: var(--muted); font-weight: 700; }
+    .c-medieval { background: var(--medieval); }
+    .c-u1 { background: var(--u1); }
+    .c-u2 { background: var(--u2); }
+    .c-u3 { background: var(--u3); }
+    .c-u4 { background: var(--u4); }
+    .chain-note { font-size: 0.88rem; color: var(--muted); margin: 6px 0 0; }
+
+    /* ===== Timeline ===== */
+    .timeline { position: relative; margin: 30px 0 0; padding-left: 34px; }
+    .timeline::before {
+      content: ""; position: absolute; left: 12px; top: 6px; bottom: 6px;
+      width: 4px; border-radius: 2px;
+      background: linear-gradient(180deg, var(--medieval), var(--u1), var(--u2), var(--u3), var(--u4));
+    }
+    .era {
+      position: relative; background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); box-shadow: var(--shadow);
+      padding: 18px 20px; margin-bottom: 22px;
+    }
+    .era::before {
+      content: ""; position: absolute; left: -29px; top: 22px;
+      width: 16px; height: 16px; border-radius: 50%;
+      background: var(--dot, var(--medieval)); border: 3px solid #fff;
+      box-shadow: 0 0 0 2px var(--dot, var(--medieval));
+    }
+    .era-medieval { --dot: var(--medieval); }
+    .era-u1 { --dot: var(--u1); }
+    .era-u2 { --dot: var(--u2); }
+    .era-u3 { --dot: var(--u3); }
+    .era-u4 { --dot: var(--u4); }
+
+    .era-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; margin-bottom: 4px; }
+    .era-when {
+      font-size: 0.78rem; font-weight: 700; color: #fff;
+      background: var(--dot); padding: 3px 10px; border-radius: 999px;
+      letter-spacing: 0.03em;
+    }
+    .era h2 { margin: 0; font-size: 1.25rem; }
+    .era .nick { font-size: 0.9rem; color: var(--muted); font-style: italic; }
+    .shift {
+      background: var(--surface); border: 1.5px dashed var(--dot);
+      border-radius: 10px; padding: 8px 14px; margin: 10px 0;
+      font-size: 0.95rem; font-weight: 600;
+    }
+    .shift .from { color: var(--muted); }
+    .shift .to { color: var(--dot); }
+    .era h3 {
+      margin: 14px 0 4px; font-size: 0.85rem; text-transform: uppercase;
+      letter-spacing: 0.05em; color: var(--dot);
+    }
+    .era ul { margin: 4px 0 8px; padding-left: 20px; }
+    .era li { margin-bottom: 4px; font-size: 0.95rem; }
+    .seed {
+      margin-top: 12px; border-radius: 10px; padding: 10px 14px;
+      background: #fff9db; border-left: 4px solid #f59f00;
+      font-size: 0.93rem;
+    }
+    .seed b { color: #e67700; }
+    .recall {
+      margin-top: 10px; border-radius: 10px; padding: 10px 14px;
+      background: #edf2ff; border-left: 4px solid #3b5bdb;
+      font-size: 0.9rem;
+    }
+    .recall b { color: #3b5bdb; }
+
+    /* ===== Causal chain section ===== */
+    .section-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); box-shadow: var(--shadow);
+      padding: 20px 22px; margin: 26px 0;
+    }
+    .section-card h2 { margin: 0 0 12px; font-size: 1.25rem; }
+    .link-item { display: flex; gap: 12px; margin-bottom: 12px; align-items: flex-start; }
+    .link-num {
+      flex: 0 0 28px; height: 28px; border-radius: 50%;
+      background: #1e2433; color: #fff; font-weight: 700; font-size: 0.85rem;
+      display: flex; align-items: center; justify-content: center; margin-top: 2px;
+    }
+    .link-item p { margin: 0; font-size: 0.95rem; }
+
+    /* ===== Quick table ===== */
+    table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+    th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
+    th { background: #eef1fb; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    td .tag { font-weight: 700; }
+
+    .callout {
+      background: #edf2ff; border-left: 4px solid #3b5bdb;
+      padding: 12px 16px; border-radius: 8px; margin: 14px 0; font-size: 0.93rem;
+    }
+
+    footer { text-align: center; color: var(--muted); font-size: 0.85rem; margin-top: 30px; }
+
+    @media (max-width: 640px) {
+      .chain { flex-direction: column; }
+      .chain-arrow { transform: rotate(90deg); align-self: center; }
+      .timeline { padding-left: 28px; }
+    }
+    @media print {
+      .chain-note, .recall { display: none; }
+      .era, .section-card { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <h1>🕰️ The Big Story: From Faith to Machines</h1>
+    <p class="subtitle">S.2 History · Topic 5 — the end-to-end timeline of how modern Europe was born</p>
+    <div class="bigline">
+      One story, five chapters: Europe moves from an age where <b>the Church explained everything</b>,
+      to an age where <b>people used their own minds</b> — and finally put that thinking into
+      <b>machines that changed the world</b>.
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- ===== THE CHAIN ===== -->
+  <div class="section-card">
+    <h2>⛓️ The Chain in 5 Words</h2>
+    <div class="chain">
+      <div class="chain-node c-medieval"><span class="verb">BELIEVE</span><span class="era">Medieval · Age of Faith</span></div>
+      <div class="chain-arrow">→</div>
+      <div class="chain-node c-u1"><span class="verb">ASK</span><span class="era">Renaissance · 14th–17th C.</span></div>
+      <div class="chain-arrow">→</div>
+      <div class="chain-node c-u2"><span class="verb">BREAK</span><span class="era">Reformation · 16th–17th C.</span></div>
+      <div class="chain-arrow">→</div>
+      <div class="chain-node c-u3"><span class="verb">REASON</span><span class="era">Age of Reason · 17th–18th C.</span></div>
+      <div class="chain-arrow">→</div>
+      <div class="chain-node c-u4"><span class="verb">BUILD</span><span class="era">Industrial Revolution · 18th–19th C.</span></div>
+    </div>
+    <p class="chain-note">
+      Memory hook: people first <b>believed</b>, then started to <b>ask</b> questions, then <b>broke</b> away from the Church,
+      then learned to <b>reason</b> for themselves — and finally used that reasoning to <b>build</b> machines.
+      Every era answers one question: <em>“Who explains the world — the Church, or my own mind?”</em>
+    </p>
+  </div>
+
+  <!-- ===== TIMELINE ===== -->
+  <div class="timeline">
+
+    <!-- MEDIEVAL -->
+    <div class="era era-medieval">
+      <div class="era-head">
+        <span class="era-when">Before the 14th Century</span>
+        <h2>Medieval Times</h2>
+        <span class="nick">“The Age of Faith” 宗教信仰時代</span>
+      </div>
+      <div class="shift"><span class="from">The starting point:</span> <span class="to">the Church explains everything</span></div>
+      <h3>What life was like</h3>
+      <ul>
+        <li><strong>Feudal society:</strong> peasants lived and worked on manors (莊園); very little freedom or spare time.</li>
+        <li><strong>The Roman Catholic Church</strong> explained the world — events, salvation, knowledge. People relied on it for everything.</li>
+        <li><strong>Latin</strong> was the language of books (only priests and scholars could read them).</li>
+        <li><strong>Art</strong> had religious themes only: two-dimensional, not realistic, lifeless figures.</li>
+      </ul>
+      <div class="seed"><b>Why this matters:</b> everything that follows is a reaction AGAINST this starting point. To understand any later era, ask: “How is this different from the Age of Faith?”</div>
+      <div class="recall"><b>🧠 Recall check:</b> Name 2 things that made medieval life different from what comes next. (Hint: who explains the world? what language? what kind of art?)</div>
+    </div>
+
+    <!-- RENAISSANCE -->
+    <div class="era era-u1">
+      <div class="era-head">
+        <span class="era-when">14th – 17th Centuries</span>
+        <h2>The Renaissance</h2>
+        <span class="nick">“Rebirth” 文藝復興 — rebirth of ancient Greco-Roman learning</span>
+      </div>
+      <div class="shift"><span class="from">From:</span> <span class="to">God-centred (Church explains all) → human-centred (think for yourself)</span></div>
+      <h3>What happened</h3>
+      <ul>
+        <li>A <strong>revival of ancient Greco-Roman civilization</strong> — art, literature and science changed forever. A <strong>transitional period</strong> from Medieval Times to Modern Times.</li>
+        <li><strong>Humanism 人文主義:</strong> humans are the centre of the universe; focus on worldly affairs 世俗事務; independent thinking.</li>
+        <li><strong>Challenging tradition:</strong> spirit of inquiry and rational thinking; people questioned Church teachings.</li>
+      </ul>
+      <h3>Why it started (5 causes)</h3>
+      <ul>
+        <li>① <strong>Decline of feudal society</strong> — peasants moved to towns → more freedom, more time for art and learning.</li>
+        <li>② <strong>Crusades</strong> — brought back Arab books and Greco-Roman knowledge (e.g. Arabic numerals).</li>
+        <li>③ <strong>Wealthy Italian city-states</strong> — merchants and bankers funded art and science.</li>
+        <li>④ <strong>Rise of universities</strong> — students studied beyond biblical teachings; kept classical books.</li>
+        <li>⑤ <strong>Decline of Church influence</strong> — failure of the Crusades undermined the Church’s prestige.</li>
+      </ul>
+      <h3>What changed in practice</h3>
+      <ul>
+        <li><strong>Art:</strong> realistic, three-dimensional — perspective, shadowing, lighting (Mona Lisa, David, School of Athens).</li>
+        <li><strong>Architecture:</strong> Greco-Roman style returned — pillars, domes, arches (St. Peter’s) instead of Gothic pointed style.</li>
+        <li><strong>Literature:</strong> written in the NATIVE language, not Latin — ordinary people could read (Shakespeare).</li>
+        <li><strong>Science began to question:</strong> geocentrism (Earth-centred) vs heliocentrism (Sun-centred — Copernicus, Galileo).</li>
+      </ul>
+      <div class="seed"><b>🌱 Seeds for the next era:</b> people learned to <b>ask questions</b> and <b>question the Church</b>. The Renaissance didn’t break from the Church yet — but it made questioning normal. That prepared the ground for the Reformation.</div>
+      <div class="recall"><b>🧠 Recall check:</b> In one sentence: what did the Renaissance change about WHO should explain the world? Then name 2 of the 5 causes without looking.</div>
+    </div>
+
+    <!-- REFORMATION -->
+    <div class="era era-u2">
+      <div class="era-head">
+        <span class="era-when">16th – 17th Centuries</span>
+        <h2>The Reformation</h2>
+        <span class="nick">The Break — the Church splits 教會分裂</span>
+      </div>
+      <div class="shift"><span class="from">From:</span> <span class="to">one Church controls faith → many sects; individual faith, not Church authority</span></div>
+      <h3>What happened</h3>
+      <ul>
+        <li><strong>Background causes:</strong> inaccuracies in the Latin Bible; rulers wanted power back from the Church; Church corruption.</li>
+        <li><strong>Immediate cause:</strong> massive selling of <strong>indulgences 贖罪券</strong> — “tickets to heaven” 贖罪券.</li>
+        <li><strong>1517 — Martin Luther</strong> (German priest) nails his <strong>95 Theses</strong> to the Castle Church door in Wittenberg: salvation comes by <strong>faith in God alone</strong>; only God forgives sins; the Pope cannot sell forgiveness.</li>
+        <li>Luther is <strong>excommunicated</strong> → founds <strong>Lutheranism</strong>; later <strong>Calvinism</strong> and the <strong>Anglican Church</strong> split off — together = <strong>Protestantism 新教</strong>.</li>
+        <li><strong>Printing press</strong> translated and spread the theses — ordinary people could read the message for the first time.</li>
+        <li><strong>Counter-Reformation:</strong> the Catholic Church fights back to restore prestige — bans indulgences, teaches money cannot buy salvation.</li>
+        <li>Religious differences → political instability → the <strong>Thirty Years’ War (1618–1648)</strong>.</li>
+      </ul>
+      <h3>Two big consequences</h3>
+      <ul>
+        <li><strong>Political:</strong> rulers separated religion from politics, took back power → <strong>absolute rule</strong> with the “divine right of kings” 君權神授 (e.g. Louis XIV). People must obey — even when they’re unhappy.</li>
+        <li><strong>Economic/social:</strong> Protestantism stressed worldly life — glorify God by working hard → helped develop the economy; public meetings sowed seeds of liberty; schools taught in simple languages.</li>
+      </ul>
+      <div class="seed"><b>🌱 Seeds for the next era:</b> the Church’s authority was broken — Europeans no longer had ONE institution telling them what to think. Rulers’ absolute power made citizens unhappy → they would soon use <b>reason</b> to ask: “Where does a government’s right to rule really come from?”</div>
+      <div class="recall"><b>🧠 Recall check:</b> What was an indulgence, and why was its sale the IMMEDIATE cause? Then: what political system did rulers build after taking power from the Church?</div>
+    </div>
+
+    <!-- AGE OF REASON -->
+    <div class="era era-u3">
+      <div class="era-head">
+        <span class="era-when">17th – 18th Centuries</span>
+        <h2>The Age of Reason</h2>
+        <span class="nick">理性時代 — two movements: the Scientific Revolution + the Enlightenment</span>
+      </div>
+      <div class="shift"><span class="from">From:</span> <span class="to">faith explains the world → reason and observation explain the world</span></div>
+
+      <h3>Part 1 · The Scientific Revolution (nature)</h3>
+      <ul>
+        <li><strong>Causes:</strong> ① Renaissance + printing press (more books, more educated people); ② Voyages of Discovery (new sea routes and lands widened horizons); ③ support from kings (science weakened the Church and gave kings more power).</li>
+        <li><strong>The scientific method:</strong> skeptical attitude → observations → experiments → natural laws.</li>
+        <li><strong>Key figures:</strong> Newton (universal gravitation — the apple story IS the method), Kepler (laws of planetary motion), Harvey (heart and blood flow), Boyle (gas laws, vacuum). The Royal Society was founded to carry out research.</li>
+      </ul>
+
+      <h3>Part 2 · The Enlightenment (society and politics)</h3>
+      <ul>
+        <li>An <strong>intellectual and cultural movement</strong> — a milestone in the political progress of modern Europe.</li>
+        <li><strong>Natural rights 自然權利:</strong> all people are born with rights to <strong>equality and liberty</strong>; nobody can give or take them away.</li>
+        <li><strong>Social contract 社會契約:</strong> people set up government to protect their rights — if the government breaks the contract, people can fight against it.</li>
+        <li><strong>Separation of powers 權力分立:</strong> legislative 立法 · executive 行政 · judiciary 司法 — no one person should hold all power.</li>
+        <li><strong>The clash:</strong> Louis XIV — “God gave me the right to rule, I share no power” (absolutism) VS Rousseau — “liberty is at the root of being human; each person has the right to take part in politics.”</li>
+        <li><strong>Impacts:</strong> an awakening — Europeans saw the unfairness of their political systems → contributed to the <strong>American Revolution</strong> and the <strong>French Revolution</strong>.</li>
+      </ul>
+      <div class="seed"><b>🌱 Seeds for the next era:</b> the Scientific Revolution proved that <b>observation + experiment + new theories</b> could master nature — and those very theories would soon be applied to <b>production</b>. A growth mindset + scientific knowledge = the Industrial Revolution.</div>
+      <div class="recall"><b>🧠 Recall check:</b> Name the 3 steps of the scientific method. Then: what is the social contract, and what can people do if the government breaks it?</div>
+    </div>
+
+    <!-- INDUSTRIAL REVOLUTION -->
+    <div class="era era-u4">
+      <div class="era-head">
+        <span class="era-when">18th – 19th Centuries (from Britain)</span>
+        <h2>The Industrial Revolution</h2>
+        <span class="nick">“The Age of Machines” 工業革命 — reasoning becomes machines</span>
+      </div>
+      <div class="shift"><span class="from">From:</span> <span class="to">hand tools at home (domestic system) → machines in factories (factory system)</span></div>
+      <h3>Why Britain first</h3>
+      <ul>
+        <li>① <strong>Resources &amp; overseas markets:</strong> coal and iron at home; colonies supplied cheap raw materials (cotton) and bought finished goods.</li>
+        <li>② <strong>Labour force &amp; population growth:</strong> the Enclosure Movement 圈地運動 pushed farmers off land → moved to cities → surplus of low-cost labour; bigger population = more workers AND more customers.</li>
+        <li>③ <strong>Government support:</strong> patent system protected inventors; government sponsored the Royal Society.</li>
+      </ul>
+      <h3>What changed (6 areas)</h3>
+      <ul>
+        <li><strong>Textiles:</strong> the first mechanized industry — domestic system → factory system.</li>
+        <li><strong>Energy:</strong> improved steam engine fueled by coal — reliable power (humans/animals/wind/water were limited and unstable).</li>
+        <li><strong>Coal &amp; iron:</strong> steam pumps drained mines; wrought iron — cheaper, stronger, easier to shape.</li>
+        <li><strong>Transportation:</strong> Macadam roads, steam trains and railways, canals, steamships (more weight, longer distances, faster).</li>
+        <li><strong>Communication:</strong> Morse code, telegraph, telephone networks — messages traveled far faster.</li>
+        <li><strong>Medicine:</strong> vaccines (smallpox, cholera, rabies), X-ray machines, radium to treat cancer.</li>
+      </ul>
+      <h3>How society changed</h3>
+      <ul>
+        <li><strong>Capitalism:</strong> capitalists owned the means of production; joint-stock companies raised money from shareholders.</li>
+        <li><strong>New classes:</strong> capitalists (wealthy, influenced government) · middle class (educated professionals — lawyers, doctors, engineers) · working class (low pay, slums, bottom of society).</li>
+        <li><strong>Labour problems:</strong> 14–15 hour days, child labour, dangerous machines, dirty slums, disease → workers formed <strong>trade unions</strong>; 1830s laws improved conditions and made child labour illegal.</li>
+        <li><strong>New ideas:</strong> socialism — means of production publicly owned, wealth shared equally; Marx &amp; Engels’ <strong>Communist Manifesto (1848)</strong>.</li>
+      </ul>
+      <div class="seed"><b>🔗 The full circle:</b> the Scientific Revolution’s growth mindset and new theories were <b>applied to industrial production</b> — that is how the Age of Reason literally built the Age of Machines. Reason → knowledge → technology → a transformed society.</div>
+      <div class="recall"><b>🧠 Recall check:</b> Name the 3 features (mechanization, industrialization, urbanization) and explain ONE. Then: how did the Enclosure Movement supply factory labour?</div>
+    </div>
+  </div>
+
+  <!-- ===== END-TO-END CAUSAL CHAIN ===== -->
+  <div class="section-card">
+    <h2>🔗 The End-to-End Causal Chain (for long questions)</h2>
+    <p style="font-size:0.93rem; color:var(--muted); margin-top:0;">Exam long questions often ask “how did X lead to Y?” — the answer is always a chain like this. Learn the links, not just the facts.</p>
+
+    <div class="link-item"><div class="link-num">1</div><p><strong>Medieval:</strong> the Church explains everything (Age of Faith) — but towns, trade and universities slowly grow independent of it.</p></div>
+    <div class="link-item"><div class="link-num">2</div><p><strong>Renaissance:</strong> revived classical learning + humanism → people focus on worldly life and <strong>question tradition and Church teachings</strong>.</p></div>
+    <div class="link-item"><div class="link-num">3</div><p><strong>Decline of Church prestige</strong> (failure of the Crusades + new knowledge from universities/Arab world) + corruption (indulgences) + rulers wanting power → <strong>the Reformation becomes possible</strong>.</p></div>
+    <div class="link-item"><div class="link-num">4</div><p><strong>Reformation:</strong> Church authority broken → rulers take back power and build <strong>absolute rule</strong> (“divine right of kings”) — people must obey, but are increasingly unhappy.</p></div>
+    <div class="link-item"><div class="link-num">5</div><p><strong>Age of Reason:</strong> unhappy citizens + a society that now values questioning → Europeans apply <strong>rational thinking</strong>: scientists decode nature (Scientific Revolution), thinkers redesign government (Enlightenment: natural rights, social contract, separation of powers).</p></div>
+    <div class="link-item"><div class="link-num">6</div><p><strong>Scientific Revolution → Industrial Revolution:</strong> scientific method + new theories + a growth mindset that challenges authority → knowledge is <strong>applied to production</strong> → machines, factories, and a transformed society.</p></div>
+
+    <div class="callout">
+      <b>✍️ Exam formula for “how did X lead to Y?” questions:</b><br>
+      ① State what X changed (belief / power / knowledge). → ② State the reaction it caused. → ③ Connect to Y with “because / as a result / this led to”.<br>
+      Example: <em>The Reformation weakened the Church’s authority. Rulers then took back power and built absolute rule, which made citizens unhappy. As a result, Enlightenment thinkers used reason to propose natural rights and limit government power.</em>
+    </div>
+  </div>
+
+  <!-- ===== QUICK TABLE ===== -->
+  <div class="section-card">
+    <h2>📋 One-Table Quick Reference</h2>
+    <table>
+      <tr>
+        <th>Period</th><th>Dates</th><th>Nickname</th><th>Keyword</th><th>Key people</th><th>The big change</th>
+      </tr>
+      <tr>
+        <td class="tag">Medieval Times</td><td>before 14th C.</td><td>Age of Faith</td><td>Faith 信仰</td><td>—</td>
+        <td>The Church explains everything</td>
+      </tr>
+      <tr>
+        <td class="tag" style="color:var(--u1)">Renaissance</td><td>14th–17th C.</td><td>Rebirth</td><td>Humanism 人文主義</td><td>da Vinci, Michelangelo, Raphael, Shakespeare, Copernicus, Galileo, Lorenzo de’ Medici</td>
+        <td>Humans at the centre; question tradition; Greco-Roman learning revived</td>
+      </tr>
+      <tr>
+        <td class="tag" style="color:var(--u2)">Reformation</td><td>16th–17th C.</td><td>The Break</td><td>Individual faith 個人信仰</td><td>Martin Luther; Pope (Counter-Reformation)</td>
+        <td>Church splits; salvation by faith alone; rulers gain absolute power</td>
+      </tr>
+      <tr>
+        <td class="tag" style="color:var(--u3)">Age of Reason</td><td>17th–18th C.</td><td>Age of Reason</td><td>Reason &amp; Natural rights 理性/自然權利</td><td>Newton, Kepler, Harvey, Boyle, Rousseau, Louis XIV (opposite!)</td>
+        <td>Scientific method explains nature; social contract &amp; separation of powers explain government</td>
+      </tr>
+      <tr>
+        <td class="tag" style="color:var(--u4)">Industrial Revolution</td><td>18th–19th C.</td><td>Age of Machines</td><td>Machines 機械</td><td>Marx &amp; Engels (socialism)</td>
+        <td>Hand tools → factory machines; new classes; urbanization</td>
+      </tr>
+    </table>
+    <p class="chain-note">⚠️ Note the overlaps: the Renaissance (14th–17th C.) and Reformation (16th–17th C.) overlap; the Scientific Revolution and Enlightenment are TWO parts of the same Age of Reason. Exams love asking about these overlaps.</p>
+  </div>
+
+  <footer>
+    S.2 History · Topic 5 timeline summary · companion to revision.html &amp; practice_questions.html · 第一學期考試
+  </footer>
+</main>
+
+</body>
+</html>
