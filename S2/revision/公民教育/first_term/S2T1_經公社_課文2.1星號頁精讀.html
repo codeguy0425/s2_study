@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中二公民、經濟與社會科 — 課文2.1 星號頁面精讀</title>
+<style>
+    :root {
+      --bg: #f3f6fb;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #d1d5db;
+      --primary: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --teal: #0f766e;
+      --teal-soft: #f0fdfa;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --rose: #be123c;
+      --rose-soft: #fff1f2;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 20px 16px 64px;
+      font-family: "PingFang HK", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .toolbar {
+      position: sticky;
+      top: 10px;
+      z-index: 30;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.88rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .nav-links a:hover {
+      background: #dbeafe;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    button {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      font-family: inherit;
+    }
+
+    button.primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    button.primary:hover {
+      background: #1e40af;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a, #1d4ed8);
+      color: #fff;
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-bottom: 22px;
+      box-shadow: 0 6px 18px rgba(29, 78, 216, 0.18);
+    }
+
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: 1.55rem;
+    }
+
+    .hero p {
+      margin: 4px 0;
+      opacity: 0.92;
+      font-size: 0.96rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px 28px;
+      margin-bottom: 22px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    }
+
+    @media (max-width: 640px) {
+      .card, .hero {
+        padding: 18px 16px;
+      }
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: 1.25rem;
+      color: #1e3a8a;
+      border-bottom: 2px solid #dbeafe;
+      padding-bottom: 6px;
+    }
+
+    h3 {
+      margin: 20px 0 10px;
+      font-size: 1.06rem;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .badge.hot {
+      background: var(--rose-soft);
+      color: var(--rose);
+    }
+
+    .callout {
+      border-left: 4px solid var(--primary);
+      background: var(--primary-soft);
+      padding: 12px 16px;
+      border-radius: 0 8px 8px 0;
+      margin: 12px 0;
+      font-size: 0.95rem;
+    }
+
+    .callout.warn {
+      border-left-color: var(--amber);
+      background: var(--amber-soft);
+    }
+
+    .callout.tip {
+      border-left-color: var(--teal);
+      background: var(--teal-soft);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 18px;
+      font-size: 0.94rem;
+    }
+
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 9px 12px;
+      vertical-align: top;
+      text-align: left;
+    }
+
+    th {
+      background: #f1f5f9;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    ul, ol {
+      margin: 6px 0 12px;
+      padding-left: 22px;
+    }
+
+    li {
+      margin-bottom: 4px;
+    }
+
+    /* Memory cloze keywords */
+    .kw {
+      font-weight: 700;
+      color: #1d4ed8;
+      background: #eff6ff;
+      padding: 1px 5px;
+      border-radius: 4px;
+      border-bottom: 1.5px solid #93c5fd;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    body.cloze-mode .kw {
+      color: transparent;
+      background: #dbeafe;
+      border-bottom-color: #1d4ed8;
+      user-select: none;
+    }
+
+    body.cloze-mode .kw.revealed {
+      color: #15803d;
+      background: #dcfce7;
+      border-bottom-color: #15803d;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    @media (max-width: 700px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .mini-box {
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px 14px;
+      background: #f8fafc;
+    }
+
+    .mini-box h4 {
+      margin: 0 0 6px;
+      font-size: 0.98rem;
+      color: #1e3a8a;
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        padding: 0;
+      }
+      .toolbar {
+        display: none;
+      }
+      .card, .hero {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a href="../index.html" style="display:inline-block; color:#1e3a8a; text-decoration:none; font-weight:600; font-size:0.95rem; margin:12px 0;">← 返回公民教育複習頁</a>
+    <div class="toolbar">
+      <div class="nav-links">
+        <a href="#p4">P.4 建立豐盛人生</a>
+        <a href="#p8">P.8 過有意義的生活</a>
+        <a href="#p13">P.13 不良行為與成癮</a>
+        <a href="#p22">P.22 吸毒</a>
+        <a href="#p27">P.27 吸煙</a>
+        <a href="#p33">P.33 網絡成癮</a>
+        <a href="#p47">P.47 NOT技巧與求助</a>
+      </div>
+      <div class="toolbar-actions">
+        <button class="primary" id="clozeBtn" onclick="toggleCloze()">開啟背誦遮罩（考自己）</button>
+        <button onclick="window.print()">列印／儲存 PDF</button>
+      </div>
+    </div>
+
+    <div class="hero">
+      <h1>中二公民、經濟與社會科 — 課文2.1 星號頁面精讀</h1>
+      <p>課本標星頁面：P.4・P.8・P.13・P.22・P.27・P.33・P.47 ｜ 配合第一學期考試溫習</p>
+      <p style="font-size: 0.88rem; opacity: 0.85;">💡 提示：點擊右上角「開啟背誦遮罩」可隱藏所有<span style="background: rgba(255,255,255,0.2); padding: 1px 6px; border-radius: 4px;">藍字重點詞語</span>，再逐個點擊核對記憶！</p>
+    </div>
+
+    <!-- P.4 建立豐盛人生 -->
+    <div class="card" id="p4">
+      <h2>P.4 建立豐盛人生（chapter opener）</h2>
+      <p><strong>引言：</strong>青少年在成長的路途上會面對各種挑戰。培養<span class="kw">健康</span>、<span class="kw">有意義的生活</span>方式和<span class="kw">樂觀、堅毅、積極、正面</span>的信念，有助青少年抵抗不良行為，跨越成長挑戰。</p>
+      <div class="callout">
+        <strong>1.1 健康的概念（世界衛生組織）：</strong>健康「不僅是沒有疾病或者身體不虛弱，而是指<span class="kw">身體上</span>、<span class="kw">精神上</span>和<span class="kw">社會適應</span>上的完好狀態」。即除了維持個人的生理健康，也要維持心智、情緒和社交健康，亦即「<span class="kw">全人健康</span>」。 <span class="badge hot">必考填表</span>
+      </div>
+      <h4>全人健康的四個層面</h4>
+      <table>
+        <thead>
+          <tr><th style="width: 18%;">層面</th><th>定義</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong><span class="kw">生理健康</span></strong></td><td><span class="kw">身體機能</span>運作良好。</td></tr>
+          <tr><td><strong><span class="kw">心智健康</span></strong></td><td>有能力<span class="kw">記憶</span>、推理、分析及作出合理的<span class="kw">決定</span>。</td></tr>
+          <tr><td><strong><span class="kw">情緒健康</span></strong></td><td>有能力分辨、表達及管理<span class="kw">情緒</span>，以及應付日常生活的<span class="kw">壓力</span>和擔憂。</td></tr>
+          <tr><td><strong><span class="kw">社交健康</span></strong></td><td>能有效地與人溝通，建立及維繫良好的<span class="kw">人際關係</span>。</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- P.8 過有意義的生活 -->
+    <div class="card" id="p8">
+      <h2>P.8 過有意義的生活</h2>
+      <p><strong>引言：</strong>每個人對豐盛人生都有不同的期許，認清人生的意義能使我們活得更充實、更有價值。青少年若未能找到人生的意義，往往會失去生活目標和方向，甚至染上不良行為。因此，青少年應過有意義的生活，活出豐盛人生。</p>
+      <div class="callout">
+        <strong>📖 名人名言（人生的意義）：</strong>作家巴金曾說：「<span class="kw">生命的意義在於付出，在於給予</span>，而不是在於接受，也不是在於爭取。」
+      </div>
+      <h4>實現有意義生活的方法</h4>
+      <table>
+        <thead>
+          <tr><th style="width: 22%;">方法</th><th>內容</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong><span class="kw">勇於探索自我</span></strong></td><td>充分認識自己，了解自己內心的追求，設定<span class="kw">充實而有意義的人生目標</span>。</td></tr>
+          <tr><td><strong><span class="kw">發揮個人潛能</span></strong></td><td>準確評估自己的能力和長處，發揮潛能，並且不斷學習，充實自己，實現人生目標。</td></tr>
+          <tr><td><strong><span class="kw">維繫人際關係</span></strong></td><td>努力維繫有凝聚力的家庭，保持良好的友誼關係，滿足情感需要。</td></tr>
+          <tr><td><strong><span class="kw">做有意義的事</span></strong></td><td>把時間和精力花在有意義的事情上，<span class="kw">貢獻社會</span>，為他人福祉而努力，展現生命的價值。</td></tr>
+        </tbody>
+      </table>
+      <div class="callout tip">
+        💬 <strong>例子：</strong>「我要努力讀書，將來成為醫生，拯救生命」「我也要努力讀書，希望將來成為教師，培育下一代」——同一份努力，不同的奉獻對象，同樣有意義。
+      </div>
+    </div>
+
+    <!-- P.13 青少年與不良行為 -->
+    <div class="card" id="p13">
+      <h2>P.13 青少年與不良行為（chapter opener）</h2>
+      <p><strong>探究問題：</strong>青少年可怎樣應對不良行為的誘惑?</p>
+      <p><strong>引言：</strong>在成長期間，青少年與不同媒體的接觸增加，容易受外界引誘而染上不良行為。青少年必須掌握應對誘惑的方法，才能跨越成長的挑戰。</p>
+      <div class="callout">
+        <strong>甚麼是不良行為？</strong>作出與<span class="kw">家庭</span>、<span class="kw">學校</span>或<span class="kw">社會規範或紀律</span>相對立的行為。種類繁多，包括<span class="kw">欺凌、性騷擾、吸毒、吸煙、賭博、網絡成癮、沉迷色情資訊、援交、裸聊</span>等。其中一些屬於<span class="kw">成癮行為</span>（例如吸毒、吸煙、賭博、上網、瀏覽色情資訊等）。 <span class="badge hot">必考</span>
+      </div>
+      <h4>成癮的三種元素（P.13 詞彙速讀）</h4>
+      <p><strong>成癮：</strong>長期且過度沉溺於某種物質或行為中，即使當事人知道自己的行為問題，但卻無法自制。</p>
+      <table>
+        <thead>
+          <tr><th style="width: 22%;">元素</th><th>說明</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>1. <span class="kw">生理渴求</span></strong></td><td>對某些物質或行為有<span class="kw">強烈而持久的渴望</span>。</td></tr>
+          <tr><td><strong>2. <span class="kw">脫癮症狀</span></strong></td><td>嘗試減少成癮物質或停止成癮行為，會產生負面的<span class="kw">情緒</span>和<span class="kw">生理反應</span>。</td></tr>
+          <tr><td><strong>3. <span class="kw">耐受性</span></strong></td><td>對成癮物質或行為的渴求持續增加，需要<span class="kw">更多</span>的成癮物質或行為以達到同等程度的滿足感。</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- P.22 吸毒 -->
+    <div class="card" id="p22">
+      <h2>P.22 吸毒（2.3）</h2>
+      <div class="callout">
+        <strong>定義：</strong>吸食<span class="kw">麻醉鎮痛劑</span>或<span class="kw">非為醫療用途</span>而服用危害精神的<span class="kw">毒品</span>。毒品會影響使用者的<span class="kw">五官感覺、認知和判斷能力、意識、情緒和行為</span>，並使人產生<span class="kw">生理</span>及<span class="kw">心理</span>上的依賴，導致成癮。 <span class="badge hot">必考</span>
+      </div>
+      <p><strong>統計（保安局禁毒處・藥物濫用資料中央檔案室）：</strong>本港青少年吸毒人數有所減少，2021至2023年間跌幅達<span class="kw">25%</span>；但吸毒問題有<span class="kw">隱蔽化</span>跡象——普遍只在<span class="kw">自己或朋友家中</span>吸食，外界難以覺察，增加社會打擊青少年吸毒問題的困難。</p>
+      <h4>本港常見毒品及俗稱</h4>
+      <div class="callout warn">⚠️ 吸毒會對身體造成<span class="kw">不可彌補</span>的傷害，大家切勿嘗試！</div>
+      <table>
+        <thead><tr><th>毒品</th><th>俗稱</th><th>毒品</th><th>俗稱</th></tr></thead>
+        <tbody>
+          <tr><td><span class="kw">大麻</span></td><td>草</td><td><span class="kw">冰毒</span></td><td>冰</td></tr>
+          <tr><td><span class="kw">可卡因</span></td><td>可樂、汽水</td><td><span class="kw">海洛英</span></td><td>白粉</td></tr>
+          <tr><td><span class="kw">氯胺酮</span></td><td>K仔</td><td><span class="kw">搖頭丸</span></td><td>—</td></tr>
+          <tr><td><span class="kw">鎮靜劑</span></td><td>白瓜子、藍精靈</td><td><span class="kw">咳藥水</span></td><td>咳頭丸、忘我</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- P.27 吸煙 -->
+    <div class="card" id="p27">
+      <h2>P.27 吸煙（2.4）</h2>
+      <div class="callout">
+        <strong>定義：</strong>吸食各類<span class="kw">煙草產品</span>（如捲煙、雪茄等）。煙草煙霧含有<span class="kw">尼古丁</span>、<span class="kw">焦油</span>和<span class="kw">一氧化碳</span>等有害物質；其中<span class="kw">尼古丁</span>會刺激<span class="kw">中樞神經</span>，令人上癮。 <span class="badge hot">必考</span>
+      </div>
+      <p><strong>另類吸煙產品：</strong><span class="kw">電子煙、加熱煙、草本煙</span>等。它們與傳統煙一樣含有大量有害物質和致癌物，在高溫<span class="kw">加熱</span>及<span class="kw">氣化</span>後，甚至釋放傳統煙不常見的有害化學物質，危害人體健康。</p>
+      <h4>傳統煙與另類吸煙產品比較</h4>
+      <table>
+        <thead><tr><th style="width: 16%;">產品</th><th>製作／吸食方式</th></tr></thead>
+        <tbody>
+          <tr><td><strong><span class="kw">傳統煙</span></strong></td><td>以<span class="kw">煙紙</span>捲起煙草，透過<span class="kw">燃燒</span>煙草釋放煙霧，讓使用者吸入。</td></tr>
+          <tr><td><strong><span class="kw">電子煙</span></strong></td><td><span class="kw">不會使用煙草</span>，利用電子裝置將<span class="kw">煙油（化學溶液）</span>加熱轉化成煙霧。</td></tr>
+          <tr><td><strong><span class="kw">加熱煙</span></strong></td><td>透過電子裝置將煙草<span class="kw">高溫加熱（而非點火燃燒）</span>產生煙霧。</td></tr>
+          <tr><td><strong><span class="kw">草本煙</span></strong></td><td>由<span class="kw">植物、香草或水果</span>製成，不含煙草成分，外觀與傳統香煙無異，也要經過<span class="kw">燃燒</span>過程吸食。</td></tr>
+        </tbody>
+      </table>
+      <div class="callout tip">
+        ⚖️ <strong>法例：</strong>由<span class="kw">2022年4月30日</span>起，禁止<span class="kw">進口、推廣、製造、售賣</span>及為商業目的而管有另類吸煙產品。
+      </div>
+    </div>
+
+    <!-- P.33 網絡成癮 -->
+    <div class="card" id="p33">
+      <h2>P.33 網絡成癮（2.6）</h2>
+      <div class="callout">
+        <strong>定義：</strong>個人無法<span class="kw">克制</span>自己上網的衝動，以致<span class="kw">過度使用互聯網</span>，影響日常生活。很多青少年成為機不離手的<span class="kw">「低頭族」</span>。 <span class="badge hot">必考</span>
+      </div>
+      <p><strong>統計（路德會社會服務處・2021年調查）：</strong><span class="kw">51.8%</span>受訪中二及中三學生每日課外上網時間多達<span class="kw">4小時或以上</span>，當中<span class="kw">13.9%</span>更多達<span class="kw">7小時以上</span>，情況令人關注。</p>
+      <h4>探究：你有網絡成癮傾向嗎？（8題自評）</h4>
+      <p style="font-size:0.9rem; color:#6b7280;">改编自 Young, Kimberly 網絡成癮自評量表／港澳青少年網絡成癮調查（2011）</p>
+      <table>
+        <thead><tr><th style="width: 8%;">#</th><th>自評題目（回答「是／否」）</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>我發現自己的<span class="kw">上網時間通常比預計的長</span>。</td></tr>
+          <tr><td>2</td><td>我上網時通常都能全神貫注，停止後仍會想看網上的內容。</td></tr>
+          <tr><td>3</td><td>我要花<span class="kw">更多時間</span>在網絡上才感到滿足。</td></tr>
+          <tr><td>4</td><td>我<span class="kw">多次想控制或停止</span>使用網絡，但總是失敗。</td></tr>
+          <tr><td>5</td><td>我上網是為了<span class="kw">逃避問題和舒緩低落的情緒</span>。</td></tr>
+          <tr><td>6</td><td>當我減少或停止上網時，我會覺得<span class="kw">不安及暴躁</span>。</td></tr>
+          <tr><td>7</td><td>我常向別人<span class="kw">隱瞞</span>自己的上網程度。</td></tr>
+          <tr><td>8</td><td>為了上網，我願意承擔<span class="kw">失去重要人際關係、工作或進修機會</span>的風險。</td></tr>
+        </tbody>
+      </table>
+      <div class="callout warn">📊 判別：<span class="kw">5題或以上</span>回答「是」，即有網絡成癮傾向。</div>
+    </div>
+
+    <!-- P.47 NOT技巧與重回正軌 -->
+    <div class="card" id="p47">
+      <h2>P.47 應對不良行為 + 重回正軌</h2>
+      <h4>「NOT」拒絕技巧（應對不良行為三部曲）</h4>
+      <table>
+        <thead><tr><th style="width: 16%;">步驟</th><th style="width: 22%;">行動</th><th>做法</th></tr></thead>
+        <tbody>
+          <tr><td><strong>N</strong> — No</td><td><span class="kw">不要</span></td><td>面對引誘，必須<span class="kw">勇敢表明立場</span>；以<span class="kw">確定的語氣和言詞</span>拒絕。</td></tr>
+          <tr><td><strong>O</strong> — Off</td><td><span class="kw">立即離開</span></td><td>不宜<span class="kw">高估個人抵抗誘惑的能力</span>，應盡快離開<span class="kw">高風險的環境</span>。</td></tr>
+          <tr><td><strong>T</strong> — Tell</td><td><span class="kw">告訴可信任的人</span></td><td>把<span class="kw">擔憂及問題</span>跟可信任的人傾訴，從而獲得<span class="kw">協助及輔導</span>。</td></tr>
+        </tbody>
+      </table>
+      <div class="callout tip">🧠 <strong>口訣：</strong>NOT ＝ 說「不」→ 走（Off）→ 同人講（Tell）。遇到引誘三步齊做，唔好孤軍作戰！ <span class="badge hot">必考</span></div>
+      <h4>3.2 重回正軌的策略 — 向他人求助</h4>
+      <p><strong>父母、師長：</strong>人生閱歷豐富、處理事情較成熟，能給予青少年<span class="kw">適切的建議</span>。</p>
+      <p><strong>社工：</strong>擁有<span class="kw">專業的輔導知識</span>，能為青少年提供<span class="kw">輔導服務</span>。</p>
+      <p>青少年可向身旁的<span class="kw">合適的人</span>求助，<span class="kw">不用孤獨一人</span>面對困難。</p>
+    </div>
+
+    <div class="card" style="background: var(--primary-soft); border-left: 4px solid var(--primary);">
+      <h2 style="color: var(--primary);">📝 溫習小貼士</h2>
+      <p>1. 先開「背誦遮罩」逐頁考自己（P.4 → P.47）；<br>
+      2. 默書：全人健康四個層面、成癮三元素、NOT 技巧、8種毒品俗稱；<br>
+      3. 配合「⭐ 第一學期考試精讀筆記」的資料題框架一起溫習。</p>
+    </div>
+  </div>
+<script>
+let clozeOn = false;
+function toggleCloze() {
+  clozeOn = !clozeOn;
+  document.querySelectorAll('.kw').forEach(el => el.classList.toggle('revealed', !clozeOn));
+  document.getElementById('clozeBtn').textContent = clozeOn ? '關閉背誦遮罩（睇答案）' : '開啟背誦遮罩（考自己）';
+}
+document.querySelectorAll('.kw').forEach(el => {
+  el.addEventListener('click', () => { if (clozeOn) el.classList.toggle('revealed'); });
+  el.classList.add('revealed');
+});
+</script>
+</body>
+</html>
