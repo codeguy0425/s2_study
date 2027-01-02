@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中二公民、經濟與社會科 — 課文2.2 星號頁面精讀</title>
+<style>
+    :root {
+      --bg: #f3f6fb;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #d1d5db;
+      --primary: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --teal: #0f766e;
+      --teal-soft: #f0fdfa;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --rose: #be123c;
+      --rose-soft: #fff1f2;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 20px 16px 64px;
+      font-family: "PingFang HK", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .toolbar {
+      position: sticky;
+      top: 10px;
+      z-index: 30;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.88rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .nav-links a:hover {
+      background: #dbeafe;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    button {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      font-family: inherit;
+    }
+
+    button.primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    button.primary:hover {
+      background: #1e40af;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a, #1d4ed8);
+      color: #fff;
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-bottom: 22px;
+      box-shadow: 0 6px 18px rgba(29, 78, 216, 0.18);
+    }
+
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: 1.55rem;
+    }
+
+    .hero p {
+      margin: 4px 0;
+      opacity: 0.92;
+      font-size: 0.96rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px 28px;
+      margin-bottom: 22px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    }
+
+    @media (max-width: 640px) {
+      .card, .hero {
+        padding: 18px 16px;
+      }
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: 1.25rem;
+      color: #1e3a8a;
+      border-bottom: 2px solid #dbeafe;
+      padding-bottom: 6px;
+    }
+
+    h3 {
+      margin: 20px 0 10px;
+      font-size: 1.06rem;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .badge.hot {
+      background: var(--rose-soft);
+      color: var(--rose);
+    }
+
+    .callout {
+      border-left: 4px solid var(--primary);
+      background: var(--primary-soft);
+      padding: 12px 16px;
+      border-radius: 0 8px 8px 0;
+      margin: 12px 0;
+      font-size: 0.95rem;
+    }
+
+    .callout.warn {
+      border-left-color: var(--amber);
+      background: var(--amber-soft);
+    }
+
+    .callout.tip {
+      border-left-color: var(--teal);
+      background: var(--teal-soft);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 18px;
+      font-size: 0.94rem;
+    }
+
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 9px 12px;
+      vertical-align: top;
+      text-align: left;
+    }
+
+    th {
+      background: #f1f5f9;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    ul, ol {
+      margin: 6px 0 12px;
+      padding-left: 22px;
+    }
+
+    li {
+      margin-bottom: 4px;
+    }
+
+    /* Memory cloze keywords */
+    .kw {
+      font-weight: 700;
+      color: #1d4ed8;
+      background: #eff6ff;
+      padding: 1px 5px;
+      border-radius: 4px;
+      border-bottom: 1.5px solid #93c5fd;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    body.cloze-mode .kw {
+      color: transparent;
+      background: #dbeafe;
+      border-bottom-color: #1d4ed8;
+      user-select: none;
+    }
+
+    body.cloze-mode .kw.revealed {
+      color: #15803d;
+      background: #dcfce7;
+      border-bottom-color: #15803d;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    @media (max-width: 700px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .mini-box {
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px 14px;
+      background: #f8fafc;
+    }
+
+    .mini-box h4 {
+      margin: 0 0 6px;
+      font-size: 0.98rem;
+      color: #1e3a8a;
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        padding: 0;
+      }
+      .toolbar {
+        display: none;
+      }
+      .card, .hero {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a href="../index.html" style="display:inline-block; color:#1e3a8a; text-decoration:none; font-weight:600; font-size:0.95rem; margin:12px 0;">← 返回公民教育複習頁</a>
+    <div class="toolbar">
+      <div class="nav-links">
+        <a href="#p4">P.4 憲制基礎</a>
+        <a href="#p5">P.5 憲法與基本法</a>
+        <a href="#p6">P.6 一國兩制</a>
+        <a href="#p10">P.10 高度自治</a>
+        <a href="#p17">P.17 行政機關</a>
+        <a href="#p26">P.26 特首產生辦法</a>
+        <a href="#p28">P.28 立法會選舉</a>
+        <a href="#p36">P.36 國安責任</a>
+        <a href="#p37">P.37 國安重要性</a>
+        <a href="#p40">P.40 特區職責</a>
+      </div>
+      <div class="toolbar-actions">
+        <button class="primary" id="clozeBtn" onclick="toggleCloze()">開啟背誦遮罩（考自己）</button>
+        <button onclick="window.print()">列印／儲存 PDF</button>
+      </div>
+    </div>
+    <div class="hero">
+      <h1>中二公民、經濟與社會科 — 課文2.2 星號頁面精讀</h1>
+      <p>課本標星頁面：P.4・5・6・10・17・26・28・36・37・40 ｜ 配合第一學期考試溫習</p>
+      <p style="font-size: 0.88rem; opacity: 0.85;">💡 點擊「開啟背誦遮罩」可隱藏所有<span style="background: rgba(255,255,255,0.2); padding: 1px 6px; border-radius: 4px;">藍字重點詞語</span>，再逐個點擊核對記憶！</p>
+    </div>
+
+    <div class="card" id="p4">
+      <h2>P.4 中央與特別行政區的關係（chapter opener）</h2>
+      <p><strong>探究問題：</strong>根據《憲法》和《基本法》，中央和香港特區分別享有哪[些]管治權力?</p>
+      <div class="callout">
+        <strong>憲制關係：</strong>中央與香港特別行政區的憲制關係，是由<span class="kw">《中華人民共和國憲法》</span>和<span class="kw">《香港特別行政區基本法》</span>所共同構成的。
+      </div>
+      <h4>1.1 《憲法》和《基本法》的法律地位</h4>
+      <p>《憲法》是國家的<span class="kw">根本法</span>，具有<span class="kw">最高的法律地位和法律效力</span>，適用於全國；《基本法》是特區<span class="kw">憲制性文件</span>，擁有比本地法律更高的法律地位。兩者<span class="kw">共同構成</span>香港的憲制基礎。 <span class="badge hot">必考</span></p>
+      <div class="callout tip">
+        💭 <strong>思考點：</strong>《憲法》與《基本法》法律地位相同嗎？——<span class="kw">不相同</span>：《憲法》是母法、根本法；《基本法》是子法、憲制性文件（詳見 P.5）。
+      </div>
+      <div class="callout">
+        📚 <strong>知識速遞 —《憲法》與《基本法》的誕生：</strong>憲法是現代國家的立國基礎。第一部《憲法》在<span class="kw">1954年</span>通過，現行《憲法》在<span class="kw">1982年</span>通過（其後曾通過數次修正案）；《基本法》根據《憲法》<span class="kw">第三十一條</span>制定，於<span class="kw">1990年</span>通過，<span class="kw">1997年7月1日</span>生效，保障回歸後落實「一國兩制」。
+      </div>
+    </div>
+
+    <div class="card" id="p5">
+      <h2>P.5 1.2 《憲法》和《基本法》的關係</h2>
+      <div class="callout">
+        《基本法》序言列明：國家決定在對香港恢復行使主權時，根據《憲法》<span class="kw">第三十一條</span>的規定，設立香港特別行政區；<span class="kw">全國人大</span>根據《憲法》製定《基本法》，作為特區的憲制性文件。
+      </div>
+      <p>由此可見：《憲法》是《基本法》的<span class="kw">立法依據</span>——<span class="kw">先有《憲法》，才有《基本法》</span>；兩者是「<span class="kw">母法</span>」和「<span class="kw">子法</span>」的關係。 <span class="badge hot">必考</span></p>
+      <h4>《憲法》與《基本法》的法律位階</h4>
+      <table>
+        <thead><tr><th style="width: 30%;">層級</th><th>內容</th></tr></thead>
+        <tbody>
+          <tr><td><strong><span class="kw">母法</span></strong></td><td>《憲法》→ 其他全國性法律</td></tr>
+          <tr><td><strong><span class="kw">子法</span></strong></td><td>香港《基本法》→ 其他內地法規／香港特區法律</td></tr>
+        </tbody>
+      </table>
+      <div class="callout tip">
+        ✏️ <strong>探究題（分辨描述屬《憲法》／《基本法》／兩者）：</strong>①由全國人大制定 ②自回歸起開始生效 ③屬於全國性法律 ④在香港具有最高的法律地位
+      </div>
+    </div>
+
+    <div class="card" id="p6">
+      <h2>P.6 2.1 「一國兩制」的理念和精神</h2>
+      <div class="callout">
+        <strong>理念：</strong>《基本法》保障回歸後實行「<span class="kw">一國兩制</span>」「<span class="kw">港人治港</span>」「<span class="kw">高度自治</span>」。一國兩制即「一個國家，兩種制度」——在<span class="kw">一個中國的前提下</span>，內地實行<span class="kw">社會主義</span>制度，港澳臺保持原有的<span class="kw">資本主義</span>制度。 <span class="badge hot">必考</span>
+      </div>
+      <p><strong>實行原因（知識速遞）：</strong>「一國兩制」是<span class="kw">鄧小平</span>為實現國家<span class="kw">和平統一</span>而提出的構想；理念是維護國家<span class="kw">主權、統一和領土完整</span>，同時保留原有資本主義制度和生活方式，讓繼續繁榮穩定、維持國際貿易金融中心地位、保持信心。</p>
+      <div class="callout">
+        📖 <strong>詞彙速讀：</strong><span class="kw">社會主義</span>——生產資料和財富分配由國家統籌及安排，實現社會平等；<span class="kw">資本主義</span>——個人可擁有和支配私有財產，經濟活動由市場供求調節，而非受國家控制。
+      </div>
+      <h4>「一國兩制」的精神</h4>
+      <p>「一國兩制」是一個完整的概念：<span class="kw">「一國」是實行「兩制」的前提和基礎</span>，「兩制」<span class="kw">從屬於</span>「一國」。沒有「一國」，就沒有「兩制」。在堅守「一國」的原則下，才可保持原有資本主義制度和生活方式不變，並享有高度自治權。 <span class="badge hot">必考</span></p>
+      <div class="callout tip">
+        🗣️ <strong>國家主席習近平曾說：</strong>「<span class="kw">一國是根，根深才能葉茂；一國是本，本固才能枝榮。</span>」
+      </div>
+    </div>
+
+    <div class="card" id="p10">
+      <h2>P.10 中央授予香港的權力</h2>
+      <div class="callout">
+        在全國人大的授權下，特區依照《基本法》實行<span class="kw">高度自治</span>，享有<span class="kw">行政管理權</span>、<span class="kw">立法權</span>、<span class="kw">獨立的司法權</span>和<span class="kw">終審權</span>。 <span class="badge hot">必考</span>
+      </div>
+      <div class="callout warn">
+        ⚠️ 「高度自治」<span class="kw">並非完全自治，更不是獨立</span>——只是比內地其他城市有<span class="kw">更廣泛的自治權</span>。
+      </div>
+      <h4>高度自治的原則（4點）</h4>
+      <table>
+        <thead><tr><th style="width: 8%;">#</th><th>原則</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>全國人大授權特區依照《基本法》的規定實行高度自治，享有行政管理權、立法權、獨立的司法權和終審權</td></tr>
+          <tr><td>2</td><td>特區是中華人民共和國一個享有高度自治權的<span class="kw">地方行政區域</span>，<span class="kw">直轄於中央人民政府</span></td></tr>
+          <tr><td>3</td><td>特區享有行政管理權，依照《基本法》的有關規定<span class="kw">自行處理</span>特區的行政事務</td></tr>
+          <tr><td>4</td><td>特區在行使有關權力時，須依照《基本法》的規定並<span class="kw">接受中央的監督</span></td></tr>
+        </tbody>
+      </table>
+      <h4>行政管理權（《基本法》第十六條）</h4>
+      <ul>
+        <li>依照《基本法》有關規定<span class="kw">自行處理</span>特區的行政事務</li>
+        <li>保持<span class="kw">財政獨立</span>：財政收入<span class="kw">毋須上繳</span>中央人民政府；可自行製定<span class="kw">貨幣金融政策</span></li>
+        <li>行政長官有權<span class="kw">提名</span>並報請中央人民政府<span class="kw">任命或免除</span>主要官員</li>
+        <li>依<span class="kw">法定程序任免公職人員</span></li>
+      </ul>
+      <div class="callout tip">
+        💵 圖：香港擁有自己的<span class="kw">法定貨幣（港元）</span>。
+      </div>
+    </div>
+
+    <div class="card" id="p17">
+      <h2>P.17 行政機關的職權</h2>
+      <p>特區政府是特區的<span class="kw">行政機關</span>，以<span class="kw">行政長官</span>為首，下設<span class="kw">政務司司長</span>、<span class="kw">財政司司長</span>、<span class="kw">律政司司長</span>及其副司長，以及多個<span class="kw">決策局</span>、<span class="kw">處署</span>等；分別負責製定或執行特定範疇的政策。</p>
+      <h4>四大職權範疇</h4>
+      <table>
+        <thead><tr><th style="width: 22%;">範疇</th><th>職權</th></tr></thead>
+        <tbody>
+          <tr><td><strong><span class="kw">行政管理</span></strong></td><td>制定並執行政策，管理各項行政事務</td></tr>
+          <tr><td><strong><span class="kw">議會事務</span></strong></td><td>擬定並提出<span class="kw">法案、議案、附屬法規</span>；委派官員列席立法會並代表政府發言</td></tr>
+          <tr><td><strong><span class="kw">運用公帑</span></strong></td><td>編制並提出<span class="kw">財政預算、決算</span></td></tr>
+          <tr><td><strong><span class="kw">對外聯繫</span></strong></td><td>辦理《基本法》規定的<span class="kw">中央人民政府授權</span>的對外事務</td></tr>
+        </tbody>
+      </table>
+      <h4>主要行政機關（三司司長）</h4>
+      <table>
+        <thead><tr><th style="width: 26%;">职位</th><th>職責</th></tr></thead>
+        <tbody>
+          <tr><td><strong><span class="kw">政務司司長</span></strong></td><td>協助行政長官工作；督導轄下部門的工作；協助制定和推行政策</td></tr>
+          <tr><td><strong><span class="kw">財政司司長</span></strong></td><td>督導<span class="kw">財經、金融、經濟、貿易</span>等政策的制定和實施；編製財政預算案等</td></tr>
+          <tr><td><strong><span class="kw">律政司司長</span></strong></td><td>政府的<span class="kw">首席法律顧問</span>；主管<span class="kw">刑事檢察</span>工作</td></tr>
+        </tbody>
+      </table>
+      <div class="callout">
+        🏛️ <strong>15個決策局：</strong>隸屬<span class="kw">政務司司長</span>（9局）：公務員事務局、政制及內地事務局、文化體育及旅遊局、教育局、環境及生態局、醫務衛生局、民政及青年事務局、勞工及福利局、保安局；隸屬<span class="kw">財政司司長</span>（6局）：商務及經濟發展局、發展局、財經事務及庫務局、房屋局、創新科技及工業局、運輸及物流局。其下設不同政府部門，負責執行具體政策措施。
+      </div>
+    </div>
+
+    <div class="card" id="p26">
+      <h2>P.26 行政長官產生辦法（流程圖）</h2>
+      <table>
+        <thead><tr><th style="width: 22%;">步驟</th><th>內容</th></tr></thead>
+        <tbody>
+          <tr><td><strong>1. <span class="kw">爭取提名</span></strong></td><td>候選人須獲得不少於<span class="kw">188名</span>選委會委員<span class="kw">聯合提名</span>，每個界別參與提名的委員不少於<span class="kw">15人</span>（沒有足夠提名→無法入閘）</td></tr>
+          <tr><td><strong>2. <span class="kw">報名參選</span></strong></td><td>報名參選並<span class="kw">簽署聲明</span>，示明<span class="kw">擁護《基本法》</span>和<span class="kw">效忠香港特區</span></td></tr>
+          <tr><td><strong>3. <span class="kw">確認資格</span></strong></td><td>獲<span class="kw">資格審查委員會</span>確認其提名有效</td></tr>
+          <tr><td><strong>4. <span class="kw">拉票</span></strong></td><td>發表<span class="kw">政綱</span>，爭取選委支持</td></tr>
+          <tr><td><strong>5. <span class="kw">投票</span></strong></td><td>選委會<span class="kw">不記名投票</span>；得票較多者勝出，但須獲<span class="kw">全體選委過半數（即超過750名選委）</span>支持才可當選 <span class="badge hot">必考</span></td></tr>
+          <tr><td><strong>6. <span class="kw">任命和就職</span></strong></td><td>候任人經過<span class="kw">中央政府任命</span>，正式<span class="kw">宣誓就職</span>，成為行政長官</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:0.85rem; color:#6b7280;">示意圖根據「完善選舉制度」網頁及選舉事務處行政長官選舉網頁的資料整理</p>
+    </div>
+
+    <div class="card" id="p28">
+      <h2>P.28 立法會選舉辦法</h2>
+      <div class="callout">
+        <strong>誰可參選？</strong>①年滿<span class="kw">21歲</span> ②特區<span class="kw">永久性居民</span> ③在緊接提名前的<span class="kw">3年</span>內通常居住 ④登記為相關界別或地方選區的<span class="kw">選民</span> ⑤獲<span class="kw">資格審查委員會</span>確認資格
+      </div>
+      <h4>三種選舉方式（共<span class="kw">90席</span>）</h4>
+      <table>
+        <thead><tr><th style="width: 22%;">選舉方式</th><th style="width: 12%;">席數</th><th>誰可投票／當選</th></tr></thead>
+        <tbody>
+          <tr><td><strong><span class="kw">分區直選</span></strong></td><td><span class="kw">20席</span></td><td>全港分<span class="kw">10個地方選區</span>，每區選出<span class="kw">2名</span>議員；該選區選民投票，每區得票最高者當選</td></tr>
+          <tr><td><strong><span class="kw">功能團體選舉</span></strong></td><td><span class="kw">30席</span></td><td>與相關界別有關的<span class="kw">團體或個人</span>（已登記為該界別選民）投票；該界別得票最高者當選（<span class="kw">勞工界選出3人</span>，其他界別各選1人，共28個界別）</td></tr>
+          <tr><td><strong><span class="kw">選舉委員會選舉</span></strong></td><td><span class="kw">40席</span></td><td><span class="kw">1500名</span>選委委員投票；<span class="kw">得票最高的40人</span>當選 <span class="badge hot">必考</span></td></tr>
+        </tbody>
+      </table>
+      <div class="callout tip">
+        🗳️ 立法會全部議席由<span class="kw">選舉</span>產生，以<span class="kw">不記名方式</span>投票。（20＋30＋40＝90席）
+      </div>
+    </div>
+
+    <div class="card" id="p36">
+      <h2>P.36 2.2 特區 Responsibility + 23條立法</h2>
+      <div class="callout">
+        <strong>憲制責任：</strong>特區是中國一個<span class="kw">地方行政區域</span>，負有<span class="kw">維護國家安全</span>的憲制責任。《基本法》<span class="kw">第二十三條</span>規定：特區應<span class="kw">自行立法</span>禁止危害國家安全的行為；《國安法》也列明特區應當履行維護國家安全的責任。 <span class="badge hot">必考</span>
+      </div>
+      <div class="callout">
+        📚 <strong>知識速遞 —《基本法》第二十三條立法历程：</strong>特區政府曾於<span class="kw">2002至2003年</span>進行23條立法，但未能完成、其後一直擱置 → <span class="kw">2024年3月8日</span>提交《維護國家安全條例草案》→ <span class="kw">3月19日</span>立法會通過草案 → <span class="kw">3月22日</span>行政長官簽署法案 → <span class="kw">次日刊憲生效</span>。至此，完成23條本地立法的責任。（圖：行政長官李家超簽署《維護國家安全條例》）
+      </div>
+      <h4>2.3 國家安全人人有責</h4>
+      <p>維護國家安全是<span class="kw">每一位公民的義務</span>。《國安法》列明：<span class="kw">中華人民共和國公民</span>、一切<span class="kw">國家機關和武裝力量</span>、各<span class="kw">政黨和人民團體</span>、<span class="kw">企業事業組織</span>和其他社會組織，都有維護國家安全的<span class="kw">責任和義務</span>。其中更特別提到：維護國家<span class="kw">主權、統一和領土完整</span>，是包括<span class="kw">港澳台同胞</span>在內的<span class="kw">全中國人民的共同義務</span>。</p>
+      <div class="callout tip">
+        💡 我們身為國家的一分子，有義務保護國家；維護國家安全，同時也是<span class="kw">維護我們自身的利益</span>——國民身分認同、責任感。
+      </div>
+    </div>
+
+    <div class="card" id="p37">
+      <h2>P.37 2.4 維護國家安全的重要性（3點）</h2>
+      <table>
+        <thead><tr><th style="width: 26%;">要點</th><th>內容</th></tr></thead>
+        <tbody>
+          <tr><td><strong>A. <span class="kw">維護人民利益</span></strong></td><td>國家安全與人民利益<span class="kw">息息相關</span>。假如社會動盪，或某些領域的國家安全受到威脅，個人的利益、以至<span class="kw">基本權利、尊嚴</span>都會受損。只有國家處於安全狀態，人民才能<span class="kw">安居樂業</span>，生命財產得到保障，享有幸福生活。</td></tr>
+          <tr><td><strong>B. <span class="kw">控制當前風險</span></strong></td><td>國家安全的風險<span class="kw">常在，隨時會發生</span>。國家必須建立維護國家安全的<span class="kw">機制</span>，讓政府和國民<span class="kw">時刻保持警惕</span>，使國家持續處於安全狀態；即使遇到突發危機，也可<span class="kw">及時應對，減少禍害</span>。</td></tr>
+          <tr><td><strong>C. <span class="kw">保障持續發展</span></strong></td><td>國家安全和發展是<span class="kw">互相關連</span>的。只有在國家安全、社會穩定的情況下，國家才能持續發展；相反，若未能應對<span class="kw">天災、戰亂</span>等問題，則會妨礙國家進步，甚至令國家發展<span class="kw">倒退</span>。</td></tr>
+        </tbody>
+      </table>
+      <div class="callout tip">
+        👮 圖：警察是保障社會安全的重要力量（圖為國慶節期間上海警察在街上巡邏）。
+      </div>
+    </div>
+
+    <div class="card" id="p40">
+      <h2>P.40 3.3 特區維護國家安全的職責</h2>
+      <p style="font-size:0.85rem; color:#6b7280;">以下內容是節錄《香港國安法》第二章相關內容的要點</p>
+      <div class="callout">
+        <strong>合力維護國家安全（5點）：</strong> <span class="badge hot">必考</span>
+        <ol style="margin: 8px 0 0 0; padding-left: 20px;">
+          <li><span class="kw">儘早完成</span>《基本法》規定的維護國家安全<span class="kw">立法</span></li>
+          <li>在特區政府的領導下，<span class="kw">防範、制止和懲治</span>危害國家安全的行為</li>
+          <li>對<span class="kw">學校、社會團體、媒體、網絡</span>等涉及國家安全的事宜，加強<span class="kw">宣傳、指導、監督和管理</span></li>
+          <li>展開<span class="kw">國家安全教育</span>，提高特區居民的<span class="kw">國家安全意識和守法意識</span></li>
+          <li>特區維護國家安全事務向<span class="kw">中央人民政府負責</span>，並就履職情況提交<span class="kw">年度報告</span>；如中央提出要求，行政長官應當就特定事項<span class="kw">及時提交報告</span></li>
+        </ol>
+      </div>
+      <div class="callout tip">
+        🗣️ 只要大家<span class="kw">齊心協力、一致團結</span>，定能捍衛國家主權和國家安全。（圖：4.15全民國家安全教育日、《國安法》頒布三周年網上虛擬展覽、市民參加2023年全民國家安全教育日活動）
+      </div>
+      <p style="font-size:0.88rem; color:#6b7280;">課堂活動：小組討論「維護國家安全齊參與」——分享你最近一次參與國家安全教育活動的概況及感受。</p>
+    </div>
+
+    <div class="card" style="background: var(--primary-soft); border-left: 4px solid var(--primary);">
+      <h2 style="color: var(--primary);">📝 溫習小貼士</h2>
+      <p>1. 先開「背誦遮罩」逐頁考自己（P.4 → P.40）；<br>
+      2. 默書：母法子法關係、一國兩制精神、高度自治4原則＋4權力、特首6步驟（188/15/750）、立法會90席（20+30+40）、23條立法日期、國安重要性3點、特區職責5點；<br>
+      3. 配合「⭐ 第一學期考試精讀筆記」的資料題框架一起溫習。</p>
+    </div>
+  </div>
+<script>
+let clozeOn = false;
+function toggleCloze() {
+  clozeOn = !clozeOn;
+  document.querySelectorAll('.kw').forEach(el => el.classList.toggle('revealed', !clozeOn));
+  document.getElementById('clozeBtn').textContent = clozeOn ? '關閉背誦遮罩（睇答案）' : '開啟背誦遮罩（考自己）';
+}
+document.querySelectorAll('.kw').forEach(el => {
+  el.addEventListener('click', () => { if (clozeOn) el.classList.toggle('revealed'); });
+  el.classList.add('revealed');
+});
+</script>
+</body>
+</html>
